@@ -108,6 +108,8 @@ body{background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-s
 .f-input::placeholder{color:var(--td)}
 input[type=range]{width:100%;accent-color:var(--pu);margin-top:5px}
 .rv{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--pu);margin-left:5px}
+.rv-num{width:62px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);padding:2px 4px;text-align:center;outline:none}
+.rv-num:focus{border-color:var(--pu)}
 .user-block{background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);padding:10px 12px}
 .user-block summary{cursor:pointer;list-style:none}
 .user-block summary::-webkit-details-marker{display:none}
@@ -309,6 +311,7 @@ const other=uid=>uid==='kirill'?'ilya':'kirill';
 const ST={
   none:{l:'Не видел',c:'#7a7a98',b:'rgba(80,80,100,.14)'},
   planned:{l:'В планах',c:'#f0aa2e',b:'rgba(240,170,46,.13)'},
+  try_ep1:{l:'Глянуть 1 серию',c:'#2ec4d6',b:'rgba(46,196,214,.13)'},
   watching:{l:'Смотрит',c:'#4a9eff',b:'rgba(74,158,255,.13)'},
   rewatching:{l:'Пересматривает',c:'#a78bfa',b:'rgba(167,139,250,.13)'},
   completed:{l:'Просмотрено',c:'#2bcf96',b:'rgba(43,207,150,.13)'},
@@ -317,10 +320,10 @@ const ST={
   dropped:{l:'Брошено',c:'#f05050',b:'rgba(240,80,80,.13)'},
   skip:{l:'Не интересно',c:'#f08030',b:'rgba(240,128,48,.13)'}
 };
-const ST_ORDER=['none','planned','watching','rewatching','completed','rewatch_planned','on_hold','dropped','skip'];
+const ST_ORDER=['none','planned','try_ep1','watching','rewatching','completed','rewatch_planned','on_hold','dropped','skip'];
 const SEEN=new Set(['completed','rewatching','rewatch_planned']);
 const ACTIVE=new Set(['watching','rewatching']);
-const UNSEEN=new Set(['none','planned']);
+const UNSEEN=new Set(['none','planned','try_ep1']);
 const NOPE=new Set(['dropped','skip']);
 const FOUND={kirill:'Нашёл Кирилл',ilya:'Нашёл Илья',both:'Нашли вместе','':'Независимо'};
 
@@ -440,6 +443,9 @@ const USER_FIELDS=['status','rating','ep','comment'];
 function emptyUser(){return{status:'none',rating:null,ep:null,comment:'',at:null}}
 function defProfile(uid){return{name:USERS[uid].name,favGenres:[],disGenres:[],favThemes:[],disThemes:[],notes:''}}
 function numOrNull(v){return v==null||v===''||isNaN(+v)?null:+v}
+// Оценка 1–10 с десятыми
+function roundR(v){v=numOrNull(v);return v==null?null:Math.min(10,Math.max(1,Math.round(v*10)/10))}
+const fmtR=v=>v==null?'—':String(Math.round(v*10)/10);
 function normAnime(a,id){
   a=a||{};const u=a.u||{};
   const out={id,title:String(a.title||'Без названия'),genres:arr(a.genres),themes:arr(a.themes),
@@ -447,7 +453,7 @@ function normAnime(a,id){
     poster:a.poster||null,franchise:a.franchise||null,note:a.note||'',sourceUrl:a.sourceUrl||null,priority:+a.priority||0,
     foundBy:FOUND[a.foundBy]?a.foundBy:'',addedBy:USERS[a.addedBy]?a.addedBy:null,addedAt:numOrNull(a.addedAt),
     deleted:!!a.deleted,deletedBy:a.deletedBy||null,deletedAt:numOrNull(a.deletedAt),u:{}};
-  UIDS.forEach(k=>{const x=u[k]||{};out.u[k]={status:ST[x.status]?x.status:'none',rating:numOrNull(x.rating),ep:numOrNull(x.ep),comment:x.comment||'',at:numOrNull(x.at)}});
+  UIDS.forEach(k=>{const x=u[k]||{};out.u[k]={status:ST[x.status]?x.status:'none',rating:roundR(x.rating),ep:numOrNull(x.ep),comment:x.comment||'',at:numOrNull(x.at)}});
   return out;
 }
 function normStore(v){
@@ -924,7 +930,7 @@ function renderList(){
   return bar+newBar+addForm+cards;
 }
 function badge(st){const c=ST[st]||ST.none;return`<span class="u-status" style="background:${c.b};color:${c.c}">${c.l}</span>`}
-function stars(n){return Array.from({length:10},(_,i)=>`<span style="color:${i<n?'#f0aa2e':'#2a2a40'};font-size:11px">★</span>`).join('')}
+function stars(n){return Array.from({length:10},(_,i)=>`<span style="color:${i<Math.round(n)?'#f0aa2e':'#2a2a40'};font-size:11px">★</span>`).join('')}
 function avatar(uid,small){return`<span class="u-av ${USERS[uid].cls} ${uid===me?'me':''}" title="${USERS[uid].name}${uid===me?' (ты)':''}">${USERS[uid].av}</span>`}
 function statusSelect(id,s){
   const c=ST[s];
@@ -1027,11 +1033,19 @@ function emptyAnime(){return normAnime({foundBy:me||'',u:{}},null)}
 function fset(path,val){const ks=path.split('.');let o=ui.form;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val}
 function openAdd(){ui.editId=null;ui.form=emptyAnime();ui.showForm=true;ui.tab='list';render();setTimeout(()=>{const el=document.querySelector('[data-title-input]');if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'})}},50)}
 function openEdit(id){const a=store.anime[id];if(!a)return;ui.editId=id;ui.form=clone(a);ui.formBase=clone(a);ui.showForm=true;render();requestAnimationFrame(()=>{const el=document.querySelector('.form-panel');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})})}
+function setFormRating(uid,v){
+  const n=$('rn-'+uid),g=$('rr-'+uid);
+  const r=roundR(String(v).trim().replace(',','.'));
+  if(r==null){if(n)n.value=fmtR(ui.form.u[uid].rating);return}
+  fset('u.'+uid+'.rating',r);
+  if(n)n.value=fmtR(r);
+  if(g)g.value=r;
+}
 function closeForm(){ui.showForm=false;render()}
 function userBlock(uid){
   const x=ui.form.u[uid],mine=uid===me,cls=USERS[uid].cls;
   const rating=x.rating!=null
-    ?`<span class="rv" id="rv-${uid}">${x.rating}</span>/10<input type="range" min="1" max="10" step="1" value="${x.rating}" oninput="fset('u.${uid}.rating',+this.value);$('rv-${uid}').textContent=this.value">`
+    ?`<input class="rv rv-num" id="rn-${uid}" type="text" inputmode="decimal" autocomplete="off" value="${fmtR(x.rating)}" onchange="setFormRating('${uid}',this.value)">/10<input type="range" id="rr-${uid}" min="1" max="10" step="0.1" value="${x.rating}" oninput="setFormRating('${uid}',this.value)">`
     :`<span style="font-size:11px;color:var(--td)">без оценки</span>`;
   const inner=`<div class="ub-grid">
       <div><label class="f-label">Статус</label><select class="f-input sel" onchange="fset('u.${uid}.status',this.value)">${ST_ORDER.map(k=>`<option value="${k}" ${x.status===k?'selected':''}>${ST[k].l}</option>`).join('')}</select></div>
@@ -1362,6 +1376,7 @@ function matchScore(a){
     });
     if(rated(a,uid)&&x.rating>=8){score+=x.rating-7;why[uid].push('оценил на '+x.rating)}
     if(x.status==='planned'||x.status==='rewatch_planned'){score+=3;why[uid].push(x.status==='planned'?'хочет':'хочет пересмотреть')}
+    if(x.status==='try_ep1'){score+=2;why[uid].push('хочет глянуть 1 серию')}
     if(x.status==='on_hold'){score+=1;why[uid].push('отложил')}
   });
   if(a.malScore&&a.malScore>=7)score+=Math.round((a.malScore-7)*3);
@@ -1574,7 +1589,7 @@ function renderAnalytics(){
     </div>
     ${genreCard('kirill')}${genreCard('ilya')}
     ${perfect.length?`<div class="a-card"><div class="a-title">💎 Идеальные совпадения <span class="a-title-sub">оба 8+</span></div>${perfect.slice(0,8).map(a=>pairRow(a,'<span class="score-match">оба 👍</span>')).join('')}</div>`:''}
-    ${mism.length?`<div class="a-card"><div class="a-title">⚠️ Расхождения <span class="a-title-sub">разница 3+</span></div>${mism.slice(0,8).map(a=>{const d=a.u.kirill.rating-a.u.ilya.rating;return pairRow(a,`<span class="score-diff">${d>0?'К +'+d:'И +'+(-d)}</span>`)}).join('')}</div>`:''}
+    ${mism.length?`<div class="a-card"><div class="a-title">⚠️ Расхождения <span class="a-title-sub">разница 3+</span></div>${mism.slice(0,8).map(a=>{const d=Math.round((a.u.kirill.rating-a.u.ilya.rating)*10)/10;return pairRow(a,`<span class="score-diff">${d>0?'К +'+d:'И +'+(-d)}</span>`)}).join('')}</div>`:''}
     ${renderTastePattern(both)}
     ${stuck.some(s=>s.items.length)?`<div class="a-card analytics-full"><div class="a-title">🚧 Советы, которые зависли <span class="a-title-sub">один нашёл — второй бросил или ещё не начал</span></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
@@ -1665,7 +1680,7 @@ function renderTools(){
 }
 
 // ─── Синхра, экспорт ─────────────────────────────────────────
-const CLAUDE_NOTE='АнимеБаза v6 — общая база аниме двух друзей, Кирилла и Ильи. Они на равных: оба находят тайтлы и советуют их друг другу. У каждого тайтла общие поля: название, жанры и темы по системе Шикимори, данные MyAnimeList (year, type, episodes, malScore, malId, poster), franchise, note (общая заметка — правят оба; в старых записях там вперемешку слова обоих), sourceUrl (где смотреть), priority 0–5 (приоритет совместного просмотра), foundBy — кто нашёл (kirill / ilya / both / пусто — независимо). Личные поля каждого — в u.kirill и u.ilya: status (none — не видел, planned — в планах, watching, rewatching, completed, rewatch_planned — хочет пересмотреть, on_hold, dropped — бросил, skip — не интересно), rating 1–10 (при статусе none/planned это ожидание, а не оценка), ep — серия, на которой остановился, comment — личный комментарий. В profiles — любимые и нелюбимые жанры и темы каждого и пожелания своими словами. Используй для рекомендаций обоим: совпадающие высокие оценки — эталон общего вкуса, комментарии — что именно зашло или раздражало; предлагай тайтлы, которых нет в базе.';
+const CLAUDE_NOTE='АнимеБаза v6 — общая база аниме двух друзей, Кирилла и Ильи. Они на равных: оба находят тайтлы и советуют их друг другу. У каждого тайтла общие поля: название, жанры и темы по системе Шикимори, данные MyAnimeList (year, type, episodes, malScore, malId, poster), franchise, note (общая заметка — правят оба; в старых записях там вперемешку слова обоих), sourceUrl (где смотреть), priority 0–5 (приоритет совместного просмотра), foundBy — кто нашёл (kirill / ilya / both / пусто — независимо). Личные поля каждого — в u.kirill и u.ilya: status (none — не видел, planned — в планах, try_ep1 — хочет глянуть первую серию и решить, watching, rewatching, completed, rewatch_planned — хочет пересмотреть, on_hold, dropped — бросил, skip — не интересно), rating 1–10, можно с десятыми, например 7.5 (при статусе none/planned это ожидание, а не оценка), ep — серия, на которой остановился, comment — личный комментарий. В profiles — любимые и нелюбимые жанры и темы каждого и пожелания своими словами. Используй для рекомендаций обоим: совпадающие высокие оценки — эталон общего вкуса, комментарии — что именно зашло или раздражало; предлагай тайтлы, которых нет в базе.';
 function exportFile(){
   const L=live();
   const avg=uid=>{const r=L.filter(a=>rated(a,uid));return r.length?+(r.reduce((s,a)=>s+a.u[uid].rating,0)/r.length).toFixed(1):null};
