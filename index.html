@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>АнимеБаза</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c16;--s1:#121220;--s2:#1a1a2c;--s3:#222236;
+  --b1:#252538;--b2:#333350;
+  --tx:#dcdcf0;--tm:#7878a0;--td:#44445a;
+  --pu:#7b6cf5;--pu2:#2e2860;--put:#b8b0ff;
+  --go:#f0aa2e;--gr:#2bcf96;--bl:#4a9eff;--re:#f05050;
+  --grd:#082a1c;--bld:#0a1e38;--red:#2a0c0c;
+  --k-col:#b8b0ff;--i-col:#7dd4fc;
+  --r:10px;--rs:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.6;min-height:100vh;background-image:radial-gradient(circle at 15% 15%,#1a1040 0%,transparent 45%),radial-gradient(circle at 85% 85%,#0a1828 0%,transparent 45%)}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 18px 60px}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--b1);gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{font-size:24px}
+.logo-text{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;color:var(--tx)}
+.logo-sub{font-size:10px;color:var(--tm);margin-top:-1px}
+.hdr-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 11px;border-radius:20px;border:1px solid var(--b1);background:var(--s1);color:var(--tm);cursor:pointer;font-family:inherit;white-space:nowrap}
+.pill:hover{border-color:var(--b2);color:var(--tx)}
+.pill b{color:var(--tx);font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--td);flex-shrink:0}
+.dot.on{background:var(--gr);box-shadow:0 0 6px var(--gr)}.dot.off{background:var(--re)}.dot.wait{background:var(--go)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.stat{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:10px 12px}
+.stat-label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--tx)}
+.tabs-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.tabs{display:flex;gap:3px;background:var(--s1);padding:3px;border-radius:var(--r);border:1px solid var(--b1)}
+.tab-btn{padding:5px 13px;border:none;background:transparent;color:var(--tm);border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.tab-btn.active{background:var(--pu2);color:var(--put)}
+.tab-btn:hover:not(.active){color:var(--tx)}
+.tab-count{display:inline-block;min-width:16px;padding:0 5px;margin-left:5px;border-radius:10px;background:var(--go);color:#1a1000;font-size:10px;font-weight:700;line-height:16px;text-align:center}
+.btn{padding:6px 13px;border:1px solid var(--b2);background:transparent;color:var(--tx);border-radius:var(--rs);cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.btn:hover{background:var(--s2)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn-primary{background:var(--pu);border-color:var(--pu);color:#fff;font-weight:500}
+.btn-primary:hover{background:#6558e0;border-color:#6558e0}
+.btn-sm{padding:3px 9px;font-size:11px}
+.btn-ghost{border-color:transparent}.btn-ghost:hover{background:var(--s2);border-color:var(--b1)}
+.btn-danger{color:var(--re)}.btn-danger:hover{background:var(--red);border-color:var(--re)}
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search-input{padding:6px 11px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;width:185px;outline:none;transition:border-color .15s}
+.search-input:focus{border-color:var(--pu)}
+.search-input::placeholder{color:var(--td)}
+.sel{padding:6px 9px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;outline:none}
+.chip{padding:3px 11px;border:1px solid var(--b1);background:transparent;color:var(--tm);border-radius:20px;cursor:pointer;font-size:11px;font-family:'DM Sans',sans-serif;transition:all .15s}
+.chip.active{background:var(--pu2);color:var(--put);border-color:var(--b2)}
+.chip:hover:not(.active){color:var(--tx)}
+.anime-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:13px 15px;margin-bottom:7px;transition:border-color .15s;display:flex;gap:12px;flex-wrap:wrap}
+.anime-card.is-new{border-color:rgba(240,170,46,.45)}
+.poster-picker{width:100%;margin-top:10px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--pu2)}
+.anime-card:hover{border-color:var(--b2)}
+.card-poster{width:54px;height:78px;border-radius:var(--rs);object-fit:cover;flex-shrink:0;background:var(--s3);border:1px solid var(--b1)}
+.card-poster-ph{width:54px;height:78px;border-radius:var(--rs);flex-shrink:0;background:var(--s3);border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;color:var(--td);font-size:22px}
+.card-body{flex:1;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.card-info{flex:1;min-width:0}
+.card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.anime-title{font-weight:500;font-size:14px;color:var(--tx);text-decoration:none;border-bottom:1px dashed var(--b2)}
+.anime-title:hover{color:var(--put)}
+.anime-year{font-size:11px;color:var(--tm);font-family:'Syne',sans-serif}
+.intro-badge{font-size:10px;padding:1px 8px;border-radius:20px;background:var(--s3);color:var(--tm);border:1px solid var(--b1)}
+.intro-badge.k{background:var(--pu2);color:var(--put);border-color:var(--b2)}
+.intro-badge.i{background:var(--bld);color:var(--i-col);border-color:#1a3a5a}
+.intro-badge.both{background:rgba(43,207,150,.1);color:var(--gr);border-color:#1a5a3a}
+.new-pill{font-size:10px;padding:1px 7px;border-radius:20px;background:rgba(240,170,46,.14);color:var(--go);border:1px solid rgba(240,170,46,.4)}
+.card-users{display:flex;flex-direction:column;gap:3px;margin-bottom:5px}
+.user-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.u-av{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:9px;font-weight:700;flex-shrink:0}
+.u-av.k{background:var(--pu2);color:var(--k-col)}.u-av.i{background:var(--bld);color:var(--i-col)}
+.u-av.me{box-shadow:0 0 0 1px currentColor}
+.u-stars{font-size:11px;letter-spacing:.5px}
+.u-score{font-family:'Syne',sans-serif;font-size:11px;color:var(--tm);margin-right:4px;min-width:28px}
+.u-exp{font-size:10px;color:var(--tm);font-style:italic;margin-right:4px}
+.u-status{font-size:10px;padding:1px 7px;border-radius:20px}
+.st-sel{border:1px dashed rgba(255,255,255,.15);outline:none;cursor:pointer;font-family:inherit;appearance:none;-webkit-appearance:none;padding:1px 8px}
+.st-sel option{background:var(--s2);color:var(--tx)}
+.u-dash{font-size:11px;color:var(--td);margin-right:4px}
+.mal-score{font-size:10px;color:var(--go);font-family:'Syne',sans-serif;margin-left:6px}
+.genres-row{margin-bottom:4px}
+.gtag{display:inline-block;padding:1px 7px;border-radius:20px;background:var(--s3);color:var(--tm);border:1px solid var(--b1);font-size:10px;margin:1px}
+.gtag.theme{background:#082a1c;color:#7dd9b0;border-color:#1a5a3a}
+.gtag.clickable{cursor:pointer;transition:all .15s}
+.gtag.sel-on{background:var(--pu2);color:var(--put);border-color:var(--b2)}
+.gtag.neg-on{background:var(--red);color:#f09090;border-color:#5a2020}
+.gtag.th-on{background:#082a1c;color:#7dd9b0;border-color:#1a5a3a}
+.gtag.th-neg{background:#1a1008;color:#c09050;border-color:#504020}
+.reaction{font-size:11px;color:var(--tm);margin-top:3px;line-height:1.5}
+.reaction .u-av{width:15px;height:15px;font-size:8px;margin-right:4px;vertical-align:1px}
+.card-actions{display:flex;gap:3px;flex-shrink:0}
+.form-panel{background:var(--s1);border:1px solid var(--pu2);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.form-title{font-size:13px;font-weight:500;color:var(--put);margin-bottom:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.form-full{grid-column:1/-1}
+.f-label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);margin-bottom:3px;display:block}
+.f-input{width:100%;padding:6px 10px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s}
+.f-input:focus{border-color:var(--pu)}
+.f-input::placeholder{color:var(--td)}
+input[type=range]{width:100%;accent-color:var(--pu);margin-top:5px}
+.rv{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--pu);margin-left:5px}
+.user-block{background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);padding:10px 12px}
+.user-block summary{cursor:pointer;list-style:none}
+.user-block summary::-webkit-details-marker{display:none}
+.ub-title{font-size:11px;font-weight:500;margin-bottom:8px}
+.ub-title.k{color:var(--k-col)}.ub-title.i{color:var(--i-col)}
+.ub-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ihr-row{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:11px;color:var(--tm);cursor:pointer}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.sec-label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);margin:12px 0 5px;font-weight:500}
+.sec-label.neg{color:#804040}.sec-label.theme{color:#308070}.sec-label.theme-neg{color:#807030}
+.autocomplete-wrap{position:relative}
+.ac-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--s2);border:1px solid var(--b2);border-radius:var(--rs);margin-top:3px;max-height:280px;overflow-y:auto;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ac-dropdown:empty{display:none}
+.ac-item{display:flex;gap:10px;padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--b1);transition:background .1s}
+.ac-item:last-child{border-bottom:none}
+.ac-item:hover{background:var(--s3)}
+.ac-poster{width:36px;height:52px;object-fit:cover;border-radius:4px;flex-shrink:0;background:var(--s3)}
+.ac-info{flex:1;min-width:0;overflow:hidden}
+.ac-title{font-size:12px;color:var(--tx);font-weight:500;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-meta{font-size:10px;color:var(--tm);display:flex;gap:6px;flex-wrap:wrap}
+.ac-loading{padding:10px;text-align:center;color:var(--tm);font-size:11px}
+.ac-score{color:var(--go);font-family:'Syne',sans-serif}
+.fetch-indicator{font-size:10px;color:var(--gr);margin-top:3px;font-style:italic}
+.profiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.profile-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:15px}
+.profile-hdr{display:flex;align-items:center;gap:11px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--b1)}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;flex-shrink:0}
+.avatar.k{background:var(--pu2);color:var(--put)}.avatar.i{background:var(--bld);color:var(--i-col)}
+.profile-name{font-weight:500;font-size:15px;color:var(--tx)}
+.profile-meta{font-size:11px;color:var(--tm)}
+.profile-notes{width:100%;padding:6px 9px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:12px;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:56px;margin-top:4px}
+.profile-notes:focus{border-color:var(--pu)}
+.profile-notes[readonly]{opacity:.8}
+.ro .gtag.clickable{cursor:default}
+.sync-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sync-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px}
+.sync-icon{font-size:26px;margin-bottom:8px}
+.sync-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:5px}
+.sync-desc{font-size:12px;color:var(--tm);margin-bottom:12px;line-height:1.6}
+.claude-note{background:var(--pu2);border:1px solid var(--b2);border-radius:var(--r);padding:13px;margin-top:12px;font-size:12px;color:var(--put);line-height:1.7}
+.empty{text-align:center;padding:2.5rem 0;color:var(--tm);font-size:13px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--pu);color:#fff;padding:7px 18px;border-radius:20px;font-size:12px;font-weight:500;pointer-events:none;opacity:0;transition:opacity .2s;z-index:999;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.analytics-full{grid-column:1/-1}
+.a-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px}
+.a-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:12px;color:var(--tx);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.a-title-sub{font-size:10px;color:var(--tm);font-weight:400;font-family:'DM Sans',sans-serif}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px}
+.bar-label{width:110px;color:var(--tm);flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:14px;background:var(--s3);border-radius:7px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:7px;transition:width .4s}
+.bar-fill.k{background:linear-gradient(90deg,var(--pu),var(--put))}
+.bar-fill.i{background:linear-gradient(90deg,var(--bl),var(--i-col))}
+.bar-val{width:42px;text-align:right;color:var(--tx);font-family:'Syne',sans-serif;font-size:11px;flex-shrink:0}
+.compat-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--s2);border-radius:var(--rs);margin-bottom:5px;font-size:11px}
+.compat-title{flex:1;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.compat-scores{display:flex;gap:4px;align-items:center;font-family:'Syne',sans-serif;font-size:11px;flex-shrink:0}
+.score-k{color:var(--k-col)}.score-i{color:var(--i-col)}.score-diff{color:var(--tm);font-size:10px;margin-left:4px}
+.score-match{background:rgba(43,207,150,.13);color:var(--gr);padding:1px 6px;border-radius:4px;font-size:9px;margin-left:6px;font-family:'DM Sans',sans-serif}
+.compat-big{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.compat-num{font-family:'Syne',sans-serif;font-size:42px;font-weight:700;color:var(--put);line-height:1}
+.compat-max{font-family:'Syne',sans-serif;font-size:14px;color:var(--tm)}
+.compat-desc{font-size:11px;color:var(--tm);line-height:1.5;margin-top:6px}
+.dropout-item{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--s2);border-radius:var(--rs);margin-bottom:4px;font-size:11px}
+.dropout-title{flex:1;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dropout-why{color:var(--re);font-size:10px;flex-shrink:0}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+.link-pill{font-size:10px;color:var(--bl);text-decoration:none;border:1px solid rgba(74,158,255,.35);border-radius:20px;padding:1px 7px;background:rgba(74,158,255,.08)}
+.link-pill:hover{background:rgba(74,158,255,.16)}
+.prio-badge{font-size:10px;color:var(--go);border:1px solid rgba(240,170,46,.45);background:rgba(240,170,46,.1);border-radius:20px;padding:1px 7px}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tool-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px}
+.tool-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--tx)}
+.tool-sub{font-size:11px;color:var(--tm);margin-bottom:12px;line-height:1.6}
+.issue-row{display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--s2);border-radius:var(--rs);margin-bottom:5px;font-size:11px}
+.issue-row b{color:var(--tx)}
+.ai-box{width:100%;min-height:170px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);padding:10px;font-size:12px;line-height:1.55;font-family:'DM Sans',system-ui,sans-serif;resize:vertical}
+.mini-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.ep-ctl{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--tm);margin-left:6px}
+.ep-btn{width:20px;height:20px;border-radius:5px;border:1px solid var(--b2);background:var(--s2);color:var(--tx);cursor:pointer;font-size:12px;line-height:1;padding:0;transition:all .12s}
+.ep-btn:hover{background:var(--s3);border-color:var(--pu)}
+.ep-num{font-family:'Syne',sans-serif;color:var(--tx);min-width:14px;text-align:center}
+.ep-track{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;flex:1;width:70px;max-width:70px;margin-left:4px;display:inline-block}
+.ep-fill{height:100%;border-radius:2px;transition:width .25s;display:block}
+.fr-group{border:1px solid var(--b2);border-radius:var(--r);margin-bottom:10px;overflow:hidden;background:rgba(123,108,245,.03)}
+.fr-head{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--s2);border-bottom:1px solid var(--b1);cursor:pointer;user-select:none}
+.fr-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--put)}
+.fr-meta{font-size:10px;color:var(--tm)}
+.fr-body{padding:8px 8px 1px}
+.watch-grid{display:flex;flex-direction:column;gap:14px}
+.w-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px}
+.w-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px}
+.w-sub{font-size:11px;color:var(--tm);margin-bottom:12px}
+.w-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--b1);border-radius:var(--rs);margin-bottom:6px;background:var(--s2);flex-wrap:wrap}
+.w-poster{width:38px;height:54px;border-radius:4px;object-fit:cover;flex-shrink:0;background:var(--s3)}
+.w-info{flex:1;min-width:140px}
+.w-name{font-size:13px;font-weight:500;color:var(--tx)}
+.w-why{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.why-tag{font-size:9px;padding:1px 7px;border-radius:20px;border:1px solid transparent}
+.why-tag.k{background:rgba(123,108,245,.12);color:var(--put)}
+.why-tag.i{background:rgba(125,212,252,.1);color:var(--i-col)}
+.why-tag.n{background:rgba(240,80,80,.1);color:var(--re)}
+.score-pill{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--gr);min-width:34px;text-align:right}
+.roulette-box{text-align:center;padding:10px 0 4px}
+.roulette-display{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;min-height:30px;color:var(--tx);margin:10px 0;transition:opacity .1s}
+.roulette-result{border:1px solid var(--pu);border-radius:var(--r);padding:14px;margin-top:12px;background:rgba(123,108,245,.06);animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+.feed-day{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);margin:14px 0 6px}
+.feed-row{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);margin-bottom:5px;font-size:12px;line-height:1.5}
+.feed-row.unread{border-color:rgba(240,170,46,.5);background:rgba(240,170,46,.05)}
+.feed-row .u-av{margin-top:1px}
+.feed-time{margin-left:auto;font-size:10px;color:var(--td);white-space:nowrap;padding-left:8px}
+.feed-title{color:var(--tx);cursor:pointer;border-bottom:1px dashed var(--b2)}
+.feed-text{color:var(--tm)}
+.onb{position:fixed;inset:0;background:rgba(6,6,14,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:900;padding:20px}
+.onb-card{background:var(--s1);border:1px solid var(--b2);border-radius:16px;padding:26px;max-width:420px;width:100%;text-align:center}
+.onb-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px}
+.onb-sub{font-size:12px;color:var(--tm);margin-bottom:18px;line-height:1.6}
+.onb-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.onb-btn{padding:18px 10px;border-radius:12px;border:1px solid var(--b2);background:var(--s2);color:var(--tx);cursor:pointer;font-family:inherit;font-size:14px;transition:all .15s}
+.onb-btn:hover{border-color:var(--pu);background:var(--pu2)}
+.onb-btn .avatar{margin:0 auto 8px}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:11px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);padding:8px 10px;word-break:break-all;color:var(--put);white-space:pre-wrap;user-select:all}
+.steps{font-size:12px;color:var(--tm);line-height:1.75;padding-left:18px;margin-bottom:10px}
+.steps li{margin-bottom:3px}.steps b{color:var(--tx)}
+.steps a{color:var(--bl)}
+.warn{background:rgba(240,170,46,.08);border:1px solid rgba(240,170,46,.35);color:#f0c070;border-radius:var(--rs);padding:9px 11px;font-size:12px;margin-bottom:10px;line-height:1.6}
+.ok-box{background:rgba(43,207,150,.07);border:1px solid rgba(43,207,150,.35);color:#7dd9b0;border-radius:var(--rs);padding:9px 11px;font-size:12px;margin-bottom:10px;line-height:1.6}
+@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
+@media(max-width:620px){
+  .wrap{padding:14px 10px 50px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:6px}
+  .stat{padding:8px 10px}
+  .stat-val{font-size:18px}
+  .profiles-grid,.sync-grid,.form-grid,.ub-grid,.analytics-grid,.tools-grid{grid-template-columns:1fr}
+  .form-full{grid-column:1}
+  .card-poster,.card-poster-ph{width:48px;height:70px}
+  .tabs-bar{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+  .tabs{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab-btn{padding:8px 13px}
+  #add-btn .btn{width:100%;padding:9px}
+  .search-input{width:100%;flex:1 1 100%}
+  .chip{padding:6px 12px;font-size:12px}
+  .btn-sm{padding:6px 11px}
+  .ep-btn{width:24px;height:24px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="logo">
+      <span class="logo-icon">⛩</span>
+      <div>
+        <div class="logo-text">АнимеБаза <span style="font-size:11px;color:var(--tm);font-weight:400">v6</span></div>
+        <div class="logo-sub">Кирилл &amp; Илья · общая база</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <button class="pill" id="sync-pill" onclick="setTab('sync')"></button>
+      <button class="pill" id="me-pill" onclick="switchMe()"></button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs-bar">
+    <div class="tabs" id="tabs"></div>
+    <div id="add-btn"></div>
+  </div>
+  <div id="content"></div>
+</div>
+<input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importFile(event)">
+<input type="file" id="imp-shiki" accept=".json,application/json" style="display:none" onchange="importShikiFile(event)">
+<div id="onb"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+// ─── Настройки ───────────────────────────────────────────────
+const APP_VER='6.0';
+const FB_VER='12.6.0';
+// Публичный конфиг Firebase (он не секретный: доступ к данным даёт только код комнаты).
+// Конфиг из вкладки «Синхра» (localStorage) важнее встроенного — так можно временно подключиться к другой базе.
+const BUILTIN_FB_CONFIG={
+  apiKey:"AIzaSyALeK4gtl6A22ypvlGzgnS4Ww6UCtOhZxc",
+  authDomain:"anime-base-c6bfb.firebaseapp.com",
+  databaseURL:"https://anime-base-c6bfb-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"anime-base-c6bfb",
+  storageBucket:"anime-base-c6bfb.firebasestorage.app",
+  messagingSenderId:"529346189554",
+  appId:"1:529346189554:web:3091987f6755222167186b"
+};
+
+const USERS={kirill:{name:'Кирилл',av:'К',cls:'k'},ilya:{name:'Илья',av:'И',cls:'i'}};
+const UIDS=['kirill','ilya'];
+const other=uid=>uid==='kirill'?'ilya':'kirill';
+
+const ST={
+  none:{l:'Не видел',c:'#7a7a98',b:'rgba(80,80,100,.14)'},
+  planned:{l:'В планах',c:'#f0aa2e',b:'rgba(240,170,46,.13)'},
+  watching:{l:'Смотрит',c:'#4a9eff',b:'rgba(74,158,255,.13)'},
+  rewatching:{l:'Пересматривает',c:'#a78bfa',b:'rgba(167,139,250,.13)'},
+  completed:{l:'Просмотрено',c:'#2bcf96',b:'rgba(43,207,150,.13)'},
+  rewatch_planned:{l:'Пересмотреть',c:'#f07aaa',b:'rgba(240,122,170,.13)'},
+  on_hold:{l:'Отложено',c:'#8a9ab8',b:'rgba(138,154,184,.13)'},
+  dropped:{l:'Брошено',c:'#f05050',b:'rgba(240,80,80,.13)'},
+  skip:{l:'Не интересно',c:'#f08030',b:'rgba(240,128,48,.13)'}
+};
+const ST_ORDER=['none','planned','watching','rewatching','completed','rewatch_planned','on_hold','dropped','skip'];
+const SEEN=new Set(['completed','rewatching','rewatch_planned']);
+const ACTIVE=new Set(['watching','rewatching']);
+const UNSEEN=new Set(['none','planned']);
+const NOPE=new Set(['dropped','skip']);
+const FOUND={kirill:'Нашёл Кирилл',ilya:'Нашёл Илья',both:'Нашли вместе','':'Независимо'};
+
+// Миграция со старых версий (v2–v5)
+const K5={'Просмотрел':'completed','Пересматриваю':'rewatching','Смотрю':'watching','Хочу посмотреть':'planned','Хочу пересмотреть':'rewatch_planned','Брошено':'dropped','Не смотрел':'none'};
+const I5={'Просмотрел':'completed','Смотрит':'watching','Хочет посмотреть':'planned','Брошено':'dropped','Отказался':'skip','Ещё не видел':'none'};
+const INTRO5={'Кирилл открыл Илье':'kirill','Илья открыл Кириллу':'ilya','Илья нашёл сам':'ilya','Вместе нашли':'both','Смотрели независимо':''};
+const SHIKI_ST={planned:'planned',watching:'watching',rewatching:'rewatching',completed:'completed',on_hold:'on_hold',dropped:'dropped'};
+
+const GENRES_S=["Авангард","Гурман","Драма","Комедия","Повседневность","Приключения","Романтика","Сверхъестественное","Спорт","Тайна","Триллер","Ужасы","Фантастика","Фэнтэзи","Экшен","Этти"];
+const THEMES_S=["Антропоморфизм","Боевые искусства","Вампиры","Взрослые персонажи","Видеоигры","Военное","Выживание","Гарем","Гонки","Городское фэнтези","Гэг-юмор","Детектив","Жестокость","Забота о детях","Злодейка","Игра с высокими ставками","Идолы (Жен.)","Идолы (Муж.)","Изобразительное искусство","Исекай","Исполнительское искусство","Исторический","CGDCT","Командный спорт","Космос","Культура отаку","Любовный многоугольник","Магическая смена пола","Махо-сёдзё","Медицина","Меха","Мифология","Музыка","Образовательное","Организованная преступность","Пародия","Питомцы","Психологическое","Путешествие во времени","Работа","Реверс-гарем","Реинкарнация","Романтический подтекст","Самураи","Спортивные единоборства","Стратегические игры","Супер сила","Удостоено наград","Хулиганы","Школа","Шоу-бизнес"];
+const JIKAN_GENRE_MAP={
+  "Action":"Экшен","Adventure":"Приключения","Avant Garde":"Авангард","Award Winning":null,
+  "Boys Love":null,"Comedy":"Комедия","Drama":"Драма","Ecchi":"Этти","Erotica":null,
+  "Fantasy":"Фэнтэзи","Girls Love":null,"Gourmet":"Гурман","Hentai":null,
+  "Horror":"Ужасы","Mystery":"Тайна","Romance":"Романтика","Sci-Fi":"Фантастика",
+  "Slice of Life":"Повседневность","Sports":"Спорт","Supernatural":"Сверхъестественное",
+  "Suspense":"Триллер",
+  "Adult Cast":"Взрослые персонажи","Anthropomorphic":"Антропоморфизм","CGDCT":"CGDCT",
+  "Childcare":"Забота о детях","Combat Sports":"Спортивные единоборства","Crossdressing":null,
+  "Delinquents":"Хулиганы","Detective":"Детектив","Educational":"Образовательное",
+  "Gag Humor":"Гэг-юмор","Gore":"Жестокость","Harem":"Гарем","High Stakes Game":"Игра с высокими ставками",
+  "Historical":"Исторический","Idols (Female)":"Идолы (Жен.)","Idols (Male)":"Идолы (Муж.)",
+  "Isekai":"Исекай","Iyashikei":null,"Love Polygon":"Любовный многоугольник","Magical Sex Shift":"Магическая смена пола",
+  "Mahou Shoujo":"Махо-сёдзё","Martial Arts":"Боевые искусства","Mecha":"Меха","Medical":"Медицина",
+  "Military":"Военное","Music":"Музыка","Mythology":"Мифология","Organized Crime":"Организованная преступность",
+  "Otaku Culture":"Культура отаку","Parody":"Пародия","Performing Arts":"Исполнительское искусство",
+  "Pets":"Питомцы","Psychological":"Психологическое","Racing":"Гонки","Reincarnation":"Реинкарнация",
+  "Reverse Harem":"Реверс-гарем","Romantic Subtext":"Романтический подтекст","Samurai":"Самураи",
+  "School":"Школа","Showbiz":"Шоу-бизнес","Space":"Космос","Strategy Game":"Стратегические игры",
+  "Super Power":"Супер сила","Survival":"Выживание","Time Travel":"Путешествие во времени",
+  "Vampire":"Вампиры","Video Game":"Видеоигры","Visual Arts":"Изобразительное искусство",
+  "Workplace":"Работа"
+};
+const RU_EN_HINTS={
+  'повелитель тьмы':'Maou Gakuin no Futekigousha','повелитель тьмы на подработке':'Hataraku Maou-sama','повелитель':'Overlord',
+  'восхождение в тени':'Kage no Jitsuryokusha ni Naritakute','этот замечательный мир':'Kono Subarashii Sekai ni Shukufuku wo',
+  'перерождение дяди':'Ojisan','о моём перерождении в слизь':'Tensei Shitara Slime Datta Ken','о моём перерождении в меч':'Tensei shitara Ken Deshita',
+  'нет игры — нет жизни':'No Game No Life','нет игры нет жизни':'No Game No Life','лунное путешествие':'Tsukimichi Moonlit Fantasy',
+  'кулинарные скитания':'Tondemo Skill de Isekai Hourou Meshi','да, я паук':'Kumo Desu ga Nani ka','осторожный герой':'Shinchou Yuusha',
+  'реинкарнация в отомэ':'Otome Game no Hametsu Flag','подручный луизы':'Zero no Tsukaima','мужчины средних лет в дочь':'Chichi Toshite Koushaku Reijou',
+  'мастер на все руки сайто':'Zero no Tsukaima','дисквалифицирован по жизни':'Mahouka Koukou no Rettousei','тяжкий труд в подземелье':'Dungeon ni Deai wo Motomeru',
+  'непобедимый святой':'Saikyou Onmyouji no Isekai Tenseiki','комбатанты будут высланы':'Sentouin, Hakenshimasu','внук мудреца':'Kenja no Mago',
+  'торговым автоматом':'Jidou Hanbaiki ni Umarekawatta','звериная тропа':'Kemono Michi','в другом мире со смартфоном':'Isekai wa Smartphone',
+  'сильнейшая профессия':'Saikyou Shokugyou','мгновенной смерти':'Isekai wa Sokushi','реинкарнация безработного':'Mushoku Tensei',
+  'врата: там бьются':'Gate Jieitai','фермерская жизнь в ином мире':'Isekai Nonbiri Nouka','неправильный способ использования':'Chiyu Mahou no Machigatta Tsukaikata',
+  'герой-рационал':'Genjitsu Shugi Yuusha','арифурэта':'Arifureta','рыцарь-скелет':'Skeleton Knight in Another World','маг воды':'Mizu Zoku',
+  'непринуждённая жизнь':'Level 2 kara Cheat','перерождение: монстр':'Re:Monster','перерождение монстр':'Re:Monster',
+  'обручальных кольцах':'Yubisaki to Renren','невзрачный боец':'Shijou Saikyou no Daimaou','плод эволюции':'Shinka no Mi',
+  'маг-обманщик':'Itai no wa Iya nano de Bougyoryoku','старшая школа dxd':'High School DxD','любовные неприятности':'To Love-Ru',
+  'лучший в мире ассасин':'Sekai Saikou no Ansatsusha','сэкирэй':'Sekirei','скучный мир':'Shimoneta','у меня мало друзей':'Boku wa Tomodachi ga Sukunai',
+  'школа мертвецов':'Highschool of the Dead','повседневная жизнь с девушкой-монстром':'Monster Musume','второй размер':'Sora no Otoshimono',
+  'по велению адской сестры':'To Aru Majutsu no Index','князь тьмы с задней парты':'Ichiban Ushiro no Daimaou','сад тысячи цветов':'Nana Maru San Batsu',
+  'розарио + вампир':'Rosario to Vampire','сила тысячи':'Sentai Daishikkaku','кузнец святого меча':'Seiken no Blacksmith',
+  'эстетика изгнанного героя':'Hagure Yuusha no Aesthetica','любимчик принцесс':'Ouji no Honmei','мост в звёздное небо':'Hoshizora e Kakaru Hashi',
+  'у меня не встаёт':'Nande Koko ni Sensei ga','с первого удара':'Ippatsu-hyou','домашняя подружка':'Nakaimo','давайте играть':'Gamers',
+  'железнодорожные войны':'Rail Wars','канокон':'Kanokon','жаркое лето':'Amaama to Inazuma','монстр s-класса бегемот':'S-Rank Monster no Behemoth',
+  'монолог фармацевта':'Kusuriya no Hitorigoto','моб психо 100':'Mob Psycho 100','моб психо':'Mob Psycho 100','адский уровень':'Gamers!',
+  'поднятие уровня в одиночку':'Solo Leveling','деятельность бога':'Kamisama Hajimemashita','целитель, которого исключили':'Party kara Tsuihou',
+  'гениальный целитель':'Tsuihou Sareta Kaifuku Mahoutsukai','мастера меча онлайн':'Sword Art Online','необъятный океан':'Grand Blue',
+  'гарем рабов':'Isekai Meikyuu de Harem wo','хроники горизонта':'Log Horizon','нукитаси':'Nukitashi','доктор стоун':'Dr. Stone',
+  'маг-целитель':'Kaifuku Jutsushi','маг-целитель: новый старт':'Kaifuku Jutsushi no Yarinaoshi','гроб принцессы чайки':'Hitsugi no Chaika',
+  'раб спецотряда':'Mato Seihei no Slave','восхождение героя щита':'Tate no Yuusha no Nariagari','failure frame':'Hazure Waku no Joutai Ijou Skill',
+  'этот замечательный мир!':'KonoSuba'
+};
+
+const FB_RULES=`{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "$room.length >= 20",
+        ".write": "$room.length >= 20"
+      }
+    }
+  }
+}`;
+
+// ─── Утилиты ─────────────────────────────────────────────────
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+let toastTimer=null;
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+function rnd(n,alphabet='abcdefghijkmnpqrstuvwxyz23456789'){const r=new Uint8Array(n);crypto.getRandomValues(r);return Array.from(r,b=>alphabet[b%alphabet.length]).join('')}
+function newId(p){return p+Date.now().toString(36)+rnd(5)}
+function clone(o){return o==null?o:JSON.parse(JSON.stringify(o))}
+function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch{return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){console.warn('localStorage',e)}}
+function extractFirstUrl(text){const m=String(text||'').match(/https?:\/\/[^\s)]+/i);return m?m[0].replace(/[.,;!?]+$/,''):null}
+function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'')}
+function arr(v){return Array.isArray(v)?v.filter(x=>x!=null&&x!==''):(v&&typeof v==='object'?Object.values(v).filter(x=>x!=null&&x!==''):[])}
+function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
+function ago(ts){
+  if(!ts)return'';
+  const d=(Date.now()-ts)/1000;
+  if(d<60)return'только что';
+  if(d<3600)return Math.floor(d/60)+' мин назад';
+  if(d<86400)return Math.floor(d/3600)+' ч назад';
+  if(d<172800)return'вчера';
+  return new Date(ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+}
+function dayLabel(ts){
+  const d=new Date(ts),t=new Date();
+  const k=x=>x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();
+  if(k(d)===k(t))return'Сегодня';
+  const y=new Date(t);y.setDate(t.getDate()-1);
+  if(k(d)===k(y))return'Вчера';
+  return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:d.getFullYear()===t.getFullYear()?undefined:'numeric'});
+}
+
+// ─── Хранилище ───────────────────────────────────────────────
+const LS={data:'ab6_data',me:'ab6_me',cfg:'ab6_fbcfg',room:'ab6_room',outbox:'ab6_outbox',backup:'ab6_backups'};
+const SHARED_FIELDS=['title','note','genres','themes','year','type','episodes','malScore','malId','poster','franchise','sourceUrl','priority','foundBy'];
+const USER_FIELDS=['status','rating','ep','comment'];
+function emptyUser(){return{status:'none',rating:null,ep:null,comment:'',at:null}}
+function defProfile(uid){return{name:USERS[uid].name,favGenres:[],disGenres:[],favThemes:[],disThemes:[],notes:''}}
+function numOrNull(v){return v==null||v===''||isNaN(+v)?null:+v}
+function normAnime(a,id){
+  a=a||{};const u=a.u||{};
+  const out={id,title:String(a.title||'Без названия'),genres:arr(a.genres),themes:arr(a.themes),
+    year:numOrNull(a.year),type:a.type||null,episodes:numOrNull(a.episodes),malScore:numOrNull(a.malScore),malId:numOrNull(a.malId),
+    poster:a.poster||null,franchise:a.franchise||null,note:a.note||'',sourceUrl:a.sourceUrl||null,priority:+a.priority||0,
+    foundBy:FOUND[a.foundBy]?a.foundBy:'',addedBy:USERS[a.addedBy]?a.addedBy:null,addedAt:numOrNull(a.addedAt),
+    deleted:!!a.deleted,deletedBy:a.deletedBy||null,deletedAt:numOrNull(a.deletedAt),u:{}};
+  UIDS.forEach(k=>{const x=u[k]||{};out.u[k]={status:ST[x.status]?x.status:'none',rating:numOrNull(x.rating),ep:numOrNull(x.ep),comment:x.comment||'',at:numOrNull(x.at)}});
+  return out;
+}
+function normStore(v){
+  v=v||{};
+  const anime={};
+  Object.entries(v.anime||{}).forEach(([id,a])=>{if(a&&typeof a==='object')anime[id]=normAnime(a,id)});
+  const profiles={};
+  UIDS.forEach(k=>{const p=(v.profiles||{})[k]||{};profiles[k]={...defProfile(k),...p,favGenres:arr(p.favGenres),disGenres:arr(p.disGenres),favThemes:arr(p.favThemes),disThemes:arr(p.disThemes),notes:p.notes||''}});
+  const meta=v.meta&&typeof v.meta==='object'?clone(v.meta):{};
+  if(!meta.readAt||typeof meta.readAt!=='object')meta.readAt={};
+  return{anime,profiles,activity:v.activity&&typeof v.activity==='object'?v.activity:{},meta,presence:v.presence&&typeof v.presence==='object'?v.presence:{}};
+}
+function setPath(obj,path,val){
+  const ks=path.split('/');let o=obj;
+  for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=='object')o[ks[i]]={};o=o[ks[i]]}
+  const last=ks[ks.length-1];
+  if(val===null||val===undefined)delete o[last];else o[last]=clone(val);
+}
+function sanitize(updates){const out={};Object.entries(updates).forEach(([k,v])=>{out[k]=v===undefined?null:(v!==null&&typeof v==='object'?clone(v):v)});return out}
+
+let store=normStore(lsGet(LS.data));
+let me=localStorage.getItem(LS.me);if(!USERS[me])me=null;
+let outbox=lsGet(LS.outbox)||[];
+let saveTimer=null;
+function saveLocal(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>lsSet(LS.data,{anime:store.anime,profiles:store.profiles,activity:store.activity,meta:store.meta}),150)}
+
+const live=()=>Object.values(store.anime).filter(a=>!a.deleted);
+const rated=(a,uid)=>a.u[uid].rating!=null&&!UNSEEN.has(a.u[uid].status);
+const readAt=()=>(me&&store.meta.readAt[me])||0;
+function isNew(a){
+  if(!me)return false;const f=other(me);
+  const t=Math.max(a.u[f].at||0,a.addedBy===f?(a.addedAt||0):0);
+  return t>readAt();
+}
+function unreadEvents(){if(!me)return[];const f=other(me),r=readAt();return Object.values(store.activity).filter(e=>e&&e.who===f&&e.at>r)}
+
+// Все изменения идут через commit: локально сразу, в комнату — по отдельным полям
+function commit(updates,act,opts={}){
+  updates=sanitize(updates);
+  if(act&&me){updates['activity/'+newId('e')]={who:me,at:Date.now(),kind:act.kind||'edit',anime:act.anime||null,title:act.title||null,text:act.text||''}}
+  Object.entries(updates).forEach(([p,v])=>setPath(store,p,v));
+  store=normStore(store);
+  saveLocal();
+  syncPush(updates);
+  if(!opts.silent)render();else{renderStats();renderTabs()}
+}
+
+// ─── Миграция и импорт ───────────────────────────────────────
+function fromLegacy(list,profiles){
+  const anime={};
+  (list||[]).forEach(o=>{
+    if(!o||!o.title)return;
+    let id='v5_'+String(o.id??rnd(8)).replace(/[^a-zA-Z0-9_-]/g,'');
+    while(anime[id])id+='x';
+    const ks=K5[o.kStatus]||'none',is=I5[o.iStatus]||'none';
+    anime[id]=normAnime({
+      title:o.title,genres:o.genres,themes:o.themes,year:o.year,type:o.type,episodes:o.episodes,malScore:o.malScore,malId:o.malId,poster:o.poster,
+      franchise:o.franchise,priority:o.priority,note:o.notes||'',
+      sourceUrl:o.sourceUrl||extractFirstUrl(o.notes)||extractFirstUrl(o.iReaction)||null,
+      foundBy:INTRO5[o.intro]??'',
+      addedAt:typeof o.id==='number'&&o.id>1e12?o.id:null,
+      u:{
+        kirill:{status:ks,rating:ks==='none'?null:(o.kRating??null),ep:o.kEp??null,comment:''},
+        ilya:{status:is,rating:o.iHasRating?(o.iRating??null):null,ep:o.iEp??null,comment:o.iReaction||''}
+      }
+    },id);
+  });
+  const prof={};
+  UIDS.forEach(k=>{const p=(profiles||{})[k]||{};prof[k]={...defProfile(k),favGenres:arr(p.favGenres),disGenres:arr(p.disGenres),favThemes:arr(p.favThemes),disThemes:arr(p.disThemes),notes:p.notes||''}});
+  return{anime,profiles:prof};
+}
+function parseAnyBase(data){
+  if(data&&Array.isArray(data.anime)&&String(data._version||'').startsWith('6')){
+    const anime={};data.anime.forEach(a=>{const id=String(a.id||newId('a'));anime[id]=normAnime(a,id)});
+    return{anime,profiles:normStore({profiles:data.profiles}).profiles};
+  }
+  if(data&&Array.isArray(data.animeList))return fromLegacy(data.animeList,data.profiles);
+  return null;
+}
+function legacyLocal(){
+  for(const k of['ab5_list','ab4_list','ab3_list','ab2_list']){
+    const list=lsGet(k);
+    if(Array.isArray(list)&&list.length){
+      const pk=k.replace('_list','_prof');
+      return{list,profiles:lsGet(pk)||lsGet('ab5_prof')||lsGet('ab4_prof'),key:k};
+    }
+  }
+  return null;
+}
+function replaceAll(s,text){
+  makeBackup('перед заменой базы');
+  commit({anime:s.anime,profiles:s.profiles},{kind:'import',text:text+` (${Object.keys(s.anime).length} тайтлов)`});
+}
+function importLegacyLocal(){
+  const l=legacyLocal();if(!l)return;
+  replaceAll(fromLegacy(l.list,l.profiles),'перенёс базу v5 из браузера');
+  toast('Перенесено: '+l.list.length+' тайтлов');
+}
+function importFile(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(Array.isArray(data)&&data[0]&&'target_id' in data[0]){toast('Это список Шикимори — его грузи в «Инструментах»');return}
+      const s=parseAnyBase(data);
+      if(!s){toast('Не похоже на файл АнимеБазы');return}
+      const n=Object.keys(s.anime).length,cur=live().length;
+      if(cur&&!confirm(`Заменить общую базу (${cur} тайтлов) содержимым файла (${n} тайтлов)?\n\nТекущая база сохранится в локальный бэкап (Инструменты → Бэкапы).${fb.roomRef?'\nЗамена уйдёт и другу.':''}`))return;
+      replaceAll(s,'загрузил базу из файла '+file.name);
+      toast('Загружено: '+n+' тайтлов');
+    }catch(err){console.error(err);toast('Ошибка чтения файла')}
+  };
+  reader.readAsText(file);ev.target.value='';
+}
+
+// Импорт списка с Шикимори (экспорт профиля в JSON)
+function findMatch(malId,titles){
+  const L=live();
+  if(malId){const m=L.find(a=>a.malId===malId);if(m)return m}
+  const ns=titles.map(norm).filter(Boolean);
+  return L.find(a=>ns.includes(norm(a.title)))||null;
+}
+function importShikiFile(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const who=($('shiki-who')&&$('shiki-who').value)||me;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    let list;
+    try{list=JSON.parse(e.target.result)}catch{toast('Ошибка чтения файла');return}
+    if(!Array.isArray(list)||!list.length||!('target_id' in list[0])){toast('Это не экспорт списка Шикимори');return}
+    const up={},now=Date.now();let upd=0,add=0,same=0;
+    list.forEach(s=>{
+      if(s.target_type&&s.target_type!=='Anime')return;
+      const st=SHIKI_ST[s.status]||'planned';
+      const rating=s.score>0?s.score:null;
+      const ep=s.episodes>0?s.episodes:null;
+      const m=findMatch(s.target_id,[s.target_title_ru,s.target_title]);
+      if(m){
+        const p=`anime/${m.id}/`,x=m.u[who];let ch=false;
+        if(x.status!==st){up[p+`u/${who}/status`]=st;ch=true}
+        if(rating!=null&&x.rating!==rating){up[p+`u/${who}/rating`]=rating;ch=true}
+        if(ep!=null&&x.ep!==ep){up[p+`u/${who}/ep`]=ep;ch=true}
+        if(s.text&&!x.comment){up[p+`u/${who}/comment`]=s.text;ch=true}
+        if(!m.malId)up[p+'malId']=s.target_id;
+        if(ch){up[p+`u/${who}/at`]=now;upd++}else same++;
+      }else{
+        const id=newId('a');
+        const a=normAnime({title:s.target_title_ru||s.target_title,malId:s.target_id,foundBy:who,addedBy:me,addedAt:now,
+          u:{[who]:{status:st,rating,ep,comment:s.text||'',at:now}}},id);
+        up['anime/'+id]=a;add++;
+      }
+    });
+    if(!upd&&!add){toast(`Ничего нового: все ${same} уже совпадают`);return}
+    if(!confirm(`Список Шикимори → ${USERS[who].name}\n\nОбновится: ${upd}\nДобавится новых: ${add}\nБез изменений: ${same}\n\nСтатусы, оценки и серии ${USERS[who].name==='Кирилл'?'Кирилла':'Ильи'} возьмутся из Шикимори. Продолжить?`))return;
+    makeBackup('перед импортом Шикимори');
+    commit(up,{kind:'import',text:`импортировал список Шикимори (${USERS[who].name}): +${add} новых, ${upd} обновлено`});
+    toast(`Готово: +${add}, обновлено ${upd}. Постеры можно подтянуть во вкладке «Синхра»`);
+  };
+  reader.readAsText(file);ev.target.value='';
+}
+
+// ─── Бэкапы (локально в браузере) ────────────────────────────
+function getBackups(){return lsGet(LS.backup)||[]}
+function makeBackup(reason){
+  if(!Object.keys(store.anime).length)return;
+  const b=getBackups();
+  b.unshift({at:Date.now(),reason,anime:store.anime,profiles:store.profiles});
+  while(b.length>3)b.pop();
+  lsSet(LS.backup,b);
+}
+function restoreBackup(i){
+  const b=getBackups()[i];if(!b)return;
+  if(!confirm(`Откатить общую базу к бэкапу от ${new Date(b.at).toLocaleString('ru-RU')}?${fb.roomRef?'\nОткат уйдёт и другу.':''}`))return;
+  replaceAll({anime:b.anime,profiles:b.profiles},'откатил базу к бэкапу');
+}
+
+// ─── Синхронизация (Firebase Realtime Database) ─────────────
+const fb={D:null,db:null,roomRef:null,room:null,state:'local',connected:false,err:null,first:true,emptyRoom:false,joining:false,sent:new Set(),pruned:false};
+function getCfg(){return lsGet(LS.cfg)||BUILTIN_FB_CONFIG}
+function getRoom(){return localStorage.getItem(LS.room)||null}
+
+(function parseHash(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  const j=h.get('join');
+  if(!j)return;
+  if(j.length>=20)localStorage.setItem(LS.room,j);
+  const c=h.get('cfg');
+  if(c){try{lsSet(LS.cfg,JSON.parse(b64d(c)))}catch(e){console.warn('cfg',e)}}
+  fb.joining=true;
+  history.replaceState(null,'',location.pathname+location.search);
+})();
+// Ссылка-приглашение открыта во вкладке, где приложение уже загружено: меняется только хэш, перезагружаемся сами
+window.addEventListener('hashchange',()=>{if(location.hash.includes('join='))location.reload()});
+
+async function startSync(seed){
+  const cfg=getCfg(),room=getRoom();
+  if(!cfg||!room){fb.state='local';updateSyncPill();return}
+  fb.state='connecting';fb.room=room;updateSyncPill();
+  try{
+    const base=`https://www.gstatic.com/firebasejs/${FB_VER}/`;
+    const [A,D]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-database.js')]);
+    const app=A.initializeApp(cfg,'ab-'+Date.now());
+    const db=D.getDatabase(app);
+    if(cfg.emulatorHost){const [h,p]=cfg.emulatorHost.split(':');D.connectDatabaseEmulator(db,h,+p)}
+    Object.assign(fb,{D,db,roomRef:D.ref(db,'rooms/'+room)});
+    if(seed)await D.set(fb.roomRef,seed);
+    D.onValue(D.ref(db,'.info/connected'),s=>{
+      fb.connected=!!s.val();
+      if(fb.connected){setupPresence();flushOutbox()}
+      updateSyncPill();
+    });
+    D.onValue(fb.roomRef,s=>onRemote(s.val()),e=>{fb.state='error';fb.err=e.message;updateSyncPill();scheduleRender()});
+    fb.state='on';
+  }catch(e){console.error(e);fb.state='error';fb.err=e.message||String(e)}
+  updateSyncPill();
+}
+function setupPresence(){
+  if(!me||!fb.D)return;
+  const D=fb.D,pRef=D.ref(fb.db,`rooms/${fb.room}/presence/${me}`);
+  D.onDisconnect(pRef).set({online:false,at:D.serverTimestamp()});
+  D.set(pRef,{online:true,at:D.serverTimestamp()});
+}
+function onRemote(v){
+  if(fb.first){
+    fb.first=false;
+    if(v&&v.anime&&fb.joining&&Object.keys(store.anime).length)makeBackup('перед подключением к комнате');
+    fb.joining=false;
+  }
+  fb.emptyRoom=!(v&&v.anime);
+  if(fb.emptyRoom){updateSyncPill();scheduleRender();return}
+  const next=normStore(v);
+  // Неотправленные правки (например, сделанные офлайн до перезагрузки) накладываем поверх
+  outbox.forEach(it=>Object.entries(it.u).forEach(([p,val])=>setPath(next,p,val)));
+  store=normStore(next);
+  saveLocal();
+  pruneActivity();
+  scheduleRender();
+}
+function syncPush(updates){
+  if(!fb.roomRef||fb.emptyRoom)return;
+  const item={id:newId('o'),u:updates};
+  outbox.push(item);lsSet(LS.outbox,outbox);
+  sendItem(item);
+  updateSyncPill();
+}
+function sendItem(item){
+  if(fb.sent.has(item.id))return;
+  fb.sent.add(item.id);
+  fb.D.update(fb.roomRef,item.u).then(()=>{
+    outbox=outbox.filter(x=>x.id!==item.id);lsSet(LS.outbox,outbox);updateSyncPill();
+  }).catch(e=>{console.warn('sync',e);fb.sent.delete(item.id);fb.err=e.message;updateSyncPill()});
+}
+function flushOutbox(){if(fb.roomRef&&!fb.emptyRoom)outbox.forEach(sendItem)}
+function pruneActivity(){
+  if(fb.pruned||!fb.roomRef)return;
+  const ids=Object.entries(store.activity).sort((a,b)=>(b[1].at||0)-(a[1].at||0)).map(x=>x[0]);
+  if(ids.length<=400)return;
+  fb.pruned=true;
+  const up={};ids.slice(300).forEach(id=>up['activity/'+id]=null);
+  commit(up,null,{silent:true});
+}
+function parseCfg(text){
+  const m=String(text).match(/\{[\s\S]*\}/);
+  if(!m)throw new Error('Не нашёл { ... } в тексте');
+  const s=m[0].replace(/\/\/[^\n]*$/gm,'').replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g,'$1"$2":').replace(/'/g,'"').replace(/,\s*}/g,'}');
+  const o=JSON.parse(s);
+  if(!o.databaseURL)throw new Error('В конфиге нет databaseURL. Создай Realtime Database и скопируй конфиг заново');
+  return o;
+}
+function saveCfg(){
+  try{const o=parseCfg($('cfg-text').value);lsSet(LS.cfg,o);toast('Конфиг сохранён');location.reload()}
+  catch(e){toast(e.message)}
+}
+function forgetCfg(){if(!confirm('Забыть конфиг Firebase в этом браузере?'))return;localStorage.removeItem(LS.cfg);location.reload()}
+function createRoom(){
+  const cfg=getCfg();if(!cfg){toast('Сначала конфиг Firebase');return}
+  if(!live().length&&!confirm('База пустая. Всё равно создать пустую общую базу?'))return;
+  const room=rnd(24);
+  localStorage.setItem(LS.room,room);
+  const now=Date.now();
+  const seed=sanitize({
+    anime:store.anime,profiles:store.profiles,
+    meta:{createdAt:now,createdBy:me,version:APP_VER,readAt:store.meta.readAt||{}},
+    activity:{[newId('e')]:{who:me,at:now,kind:'room',text:`создал общую базу (${live().length} тайтлов)`}}
+  });
+  outbox=[];lsSet(LS.outbox,outbox);
+  fb.first=false;
+  startSync(seed).then(()=>{toast('Общая база создана — скопируй ссылку для друга');render()});
+}
+function joinRoom(){
+  let code=($('room-code').value||'').trim();
+  const m=code.match(/join=([a-z0-9]+)/i);if(m)code=m[1];
+  const c=($('room-code').value||'').match(/cfg=([\w-]+)/);
+  if(c){try{lsSet(LS.cfg,JSON.parse(b64d(c[1])))}catch{}}
+  if(code.length<20){toast('Код комнаты — минимум 20 символов');return}
+  localStorage.setItem(LS.room,code);
+  sessionStorage.setItem('ab6_joining','1');
+  location.reload();
+}
+function uploadLocalToRoom(){
+  if(!fb.roomRef)return;
+  if(!confirm(`Залить твою локальную базу (${live().length} тайтлов) в эту комнату?`))return;
+  const now=Date.now();
+  fb.D.update(fb.roomRef,sanitize({anime:store.anime,profiles:store.profiles,'meta/createdAt':now,'meta/createdBy':me,'meta/version':APP_VER,
+    ['activity/'+newId('e')]:{who:me,at:now,kind:'room',text:`залил базу в комнату (${live().length} тайтлов)`}}))
+    .then(()=>toast('Залито ✓')).catch(e=>toast('Ошибка: '+e.message));
+}
+function leaveRoom(){
+  if(!confirm('Отключиться от общей базы? Локальная копия останется в этом браузере, но правки перестанут уходить другу.'))return;
+  localStorage.removeItem(LS.room);localStorage.removeItem(LS.outbox);location.reload();
+}
+function inviteLink(){
+  const room=getRoom(),cfg=getCfg();if(!room)return'';
+  const base=location.href.split('#')[0];
+  return base+'#join='+room+(BUILTIN_FB_CONFIG?'':'&cfg='+b64e(JSON.stringify(cfg)));
+}
+function friendPresence(){
+  if(!me)return null;
+  const p=store.presence[other(me)];
+  if(!p)return null;
+  return p.online?'онлайн':(p.at?'был '+ago(p.at):null);
+}
+function updateSyncPill(){
+  const el=$('sync-pill');if(!el)return;
+  let dot='',txt='';
+  if(fb.state==='local'){dot='';txt=getRoom()&&!getCfg()?'нет конфига':'локально'}
+  else if(fb.state==='connecting'){dot='wait';txt='подключаюсь…'}
+  else if(fb.state==='error'){dot='off';txt='ошибка синхры'}
+  else if(fb.emptyRoom){dot='wait';txt='комната пуста'}
+  else if(!fb.connected){dot='off';txt='офлайн'+(outbox.length?` · ждут отправки: ${outbox.length}`:'')}
+  else{dot='on';const f=friendPresence();txt=outbox.length?`отправляю ${outbox.length}…`:(f&&me?`<b>${USERS[other(me)].name}</b> ${f}`:'синхра ок')}
+  if(pendingRender)txt+=' · ↻';
+  el.innerHTML=`<span class="dot ${dot}"></span>${txt}`;
+  el.title=fb.err?('Ошибка: '+fb.err):'Синхронизация';
+}
+
+// ─── Кто я ───────────────────────────────────────────────────
+function pickMe(uid){me=uid;localStorage.setItem(LS.me,uid);$('onb').innerHTML='';if(fb.roomRef&&fb.connected)setupPresence();render();toast(`Привет, ${USERS[uid].name}!`)}
+function switchMe(){
+  if(!me){renderOnboarding();return}
+  const o=other(me);
+  if(!confirm(`Ты сейчас ${USERS[me].name}. Переключиться на ${USERS[o].name}?\n\nНужно, только если этим браузером пользуется другой человек.`))return;
+  localStorage.setItem(LS.me,o);location.reload();
+}
+function renderOnboarding(){
+  const invited=getRoom()&&getCfg()&&!Object.keys(store.anime).length;
+  $('onb').innerHTML=`<div class="onb"><div class="onb-card">
+    <div style="font-size:34px;margin-bottom:6px">⛩</div>
+    <div class="onb-title">${invited?'Тебя позвали в общую базу':'АнимеБаза'}</div>
+    <div class="onb-sub">Общая база аниме Кирилла и Ильи — на равных: каждый ведёт свои статусы, оценки и комментарии, всё видно обоим.<br><b style="color:var(--tx)">Кто ты?</b></div>
+    <div class="onb-btns">${UIDS.map(k=>`<button class="onb-btn" onclick="pickMe('${k}')"><div class="avatar ${USERS[k].cls}">${USERS[k].av}</div>${USERS[k].name}</button>`).join('')}</div>
+  </div></div>`;
+}
+
+// ─── UI-состояние и рендер ───────────────────────────────────
+const ui={tab:'list',filter:'all',search:'',sort:'pair',page:1,group:false,showForm:false,editId:null,form:null};
+const PAGE_SIZE=15;
+let pendingRender=false,busy=false;
+const TABS=[['list','Список'],['watch','Что смотреть'],['feed','Лента'],['analytics','Аналитика'],['profiles','Профили'],['tools','Инструменты'],['sync','Синхра']];
+
+function isEditing(){
+  if(busy||ui.showForm)return true;
+  const ae=document.activeElement;
+  return!!(ae&&['INPUT','TEXTAREA','SELECT'].includes(ae.tagName)&&!ae.classList.contains('search-input')&&$('content').contains(ae));
+}
+function scheduleRender(){
+  if(isEditing()){pendingRender=true;renderStats();renderTabs();updateSyncPill();return}
+  const ae=document.activeElement,isSearch=ae&&ae.classList.contains('search-input'),pos=isSearch?ae.selectionStart:null;
+  render();
+  if(isSearch){const el=document.querySelector('.search-input');if(el){el.focus();if(pos!=null)el.setSelectionRange(pos,pos)}}
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!isEditing())scheduleRender()},60));
+
+function render(){
+  pendingRender=false;
+  renderStats();renderTabs();updateSyncPill();
+  $('me-pill').innerHTML=me?`<span class="u-av ${USERS[me].cls} me">${USERS[me].av}</span>ты: <b>${USERS[me].name}</b>`:'кто ты?';
+  $('add-btn').innerHTML=ui.tab==='list'&&Object.keys(store.anime).length?`<button class="btn btn-primary" onclick="openAdd()">+ Добавить</button>`:'';
+  const el=$('content');
+  const R={list:renderList,watch:renderWatch,feed:renderFeed,analytics:renderAnalytics,profiles:renderProfiles,tools:renderTools,sync:renderSync}[ui.tab]||renderList;
+  el.innerHTML=R();
+}
+function renderTabs(){
+  const n=unreadEvents().length;
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab-btn ${ui.tab===k?'active':''}" onclick="setTab('${k}')">${l}${k==='feed'&&n?`<span class="tab-count">${n}</span>`:''}</button>`).join('');
+}
+function setTab(t){ui.tab=t;ui.showForm=false;render();window.scrollTo({top:0})}
+function renderStats(){
+  const L=live();
+  const avg=uid=>{const r=L.filter(a=>rated(a,uid));return r.length?(r.reduce((s,a)=>s+a.u[uid].rating,0)/r.length).toFixed(1):'—'};
+  $('stats').innerHTML=[
+    ['Всего',L.length],
+    ['Кирилл не видел',L.filter(a=>UNSEEN.has(a.u.kirill.status)).length],
+    ['Илья не видел',L.filter(a=>UNSEEN.has(a.u.ilya.status)).length],
+    ['Смотрим сейчас',L.filter(a=>UIDS.some(k=>ACTIVE.has(a.u[k].status))).length],
+    ['Средняя К',avg('kirill')],
+    ['Средняя И',avg('ilya')]
+  ].map(([l,v])=>`<div class="stat"><div class="stat-label" title="${l}">${l}</div><div class="stat-val">${v}</div></div>`).join('');
+}
+
+// ─── Список ──────────────────────────────────────────────────
+const FILTERS=[['all','Все'],['new','🔔 Новое'],['k_unseen','Кирилл не видел'],['i_unseen','Илья не видел'],['active','Смотрим'],['both','Оба оценили'],['rec_k','Советует Кирилл'],['rec_i','Советует Илья']];
+const SORTS=[['pair','Средняя пары'],['kirill','Оценка К'],['ilya','Оценка И'],['recent','Недавние'],['mal','MAL'],['priority','Приоритет'],['year','Год'],['title','Название']];
+function passFilter(a,f){
+  switch(f){
+    case'new':return isNew(a);
+    case'k_unseen':return UNSEEN.has(a.u.kirill.status);
+    case'i_unseen':return UNSEEN.has(a.u.ilya.status);
+    case'active':return UIDS.some(k=>ACTIVE.has(a.u[k].status));
+    case'both':return rated(a,'kirill')&&rated(a,'ilya');
+    case'rec_k':return(a.foundBy==='kirill'||a.foundBy==='both')&&!SEEN.has(a.u.ilya.status)&&!NOPE.has(a.u.ilya.status);
+    case'rec_i':return(a.foundBy==='ilya'||a.foundBy==='both')&&!SEEN.has(a.u.kirill.status)&&!NOPE.has(a.u.kirill.status);
+    default:return true;
+  }
+}
+function pairScore(a){const r=UIDS.filter(k=>rated(a,k)).map(k=>a.u[k].rating);return r.length?r.reduce((s,x)=>s+x,0)/r.length:-1}
+function lastTouch(a){return Math.max(a.addedAt||0,a.u.kirill.at||0,a.u.ilya.at||0)}
+function sortFn(a,b){
+  const s=ui.sort;
+  if(s==='kirill'||s==='ilya')return(rated(b,s)?b.u[s].rating:-1)-(rated(a,s)?a.u[s].rating:-1)||pairScore(b)-pairScore(a);
+  if(s==='pair')return pairScore(b)-pairScore(a);
+  if(s==='recent')return lastTouch(b)-lastTouch(a);
+  if(s==='year')return(b.year||0)-(a.year||0);
+  if(s==='mal')return(b.malScore||0)-(a.malScore||0);
+  if(s==='priority')return(b.priority||0)-(a.priority||0)||pairScore(b)-pairScore(a);
+  return a.title.localeCompare(b.title,'ru');
+}
+let searchTimer=null;
+function updateSearch(val){clearTimeout(searchTimer);searchTimer=setTimeout(()=>{ui.search=val;ui.page=1;scheduleRender()},120)}
+function renderEmptyStart(){
+  const l=legacyLocal();
+  return`<div class="w-card" style="text-align:center;padding:30px 18px">
+    <div style="font-size:32px">📭</div>
+    <div class="tool-title" style="margin:6px 0">База пока пустая</div>
+    <div class="tool-sub">Подключись к общей базе друга по ссылке-приглашению, или перенеси старую базу (v2–v5) — из этого браузера или из JSON-файла.</div>
+    <div class="mini-actions" style="justify-content:center">
+      ${l?`<button class="btn btn-primary" onclick="importLegacyLocal()">Перенести базу v5 из браузера (${l.list.length})</button>`:''}
+      <button class="btn ${l?'':'btn-primary'}" onclick="$('imp').click()">Загрузить JSON</button>
+      <button class="btn" onclick="setTab('sync')">Подключиться к общей базе</button>
+    </div>
+  </div>`;
+}
+function renderList(){
+  if(!Object.keys(store.anime).length&&!ui.showForm)return renderEmptyStart();
+  const q=ui.search.trim().toLowerCase();
+  const sorted=live().filter(a=>(!q||a.title.toLowerCase().includes(q)||(a.franchise||'').toLowerCase().includes(q))&&passFilter(a,ui.filter)).sort(sortFn);
+  const nNew=live().filter(isNew).length;
+  const bar=`<div class="filter-bar">
+    <input class="search-input" placeholder="Поиск..." value="${esc(ui.search)}" oninput="updateSearch(this.value)">
+    <select class="sel" onchange="ui.sort=this.value;ui.page=1;render()">${SORTS.map(([k,l])=>`<option value="${k}" ${ui.sort===k?'selected':''}>${l}</option>`).join('')}</select>
+    ${FILTERS.map(([k,l])=>`<button class="chip ${ui.filter===k?'active':''}" onclick="ui.filter='${k}';ui.page=1;render()">${l}${k==='new'&&nNew?` ${nNew}`:''}</button>`).join('')}
+    <button class="chip ${ui.group?'active':''}" onclick="ui.group=!ui.group;ui.page=1;render()" title="Сгруппировать сезоны франшиз">⛓ Франшизы</button>
+  </div>`;
+  const addForm=ui.showForm&&!ui.editId?renderForm():'';
+  let cards='';
+  if(!sorted.length)cards=`<div class="empty">${ui.filter==='new'?'Ничего нового — ты в курсе всего 👌':'Ничего не найдено'}</div>`;
+  else if(ui.group)cards=renderGrouped(sorted);
+  else{
+    const totalPages=Math.ceil(sorted.length/PAGE_SIZE);
+    if(ui.page>totalPages)ui.page=totalPages;
+    cards=sorted.slice((ui.page-1)*PAGE_SIZE,ui.page*PAGE_SIZE).map(a=>renderCard(a)+(ui.showForm&&ui.editId===a.id?renderForm():'')).join('');
+    if(totalPages>1){
+      const go=p=>`ui.page=${p};render();window.scrollTo({top:0,behavior:'smooth'})`;
+      cards+=`<div style="display:flex;align-items:center;justify-content:center;gap:5px;padding:18px 0 4px;flex-wrap:wrap">
+        <button class="btn btn-sm" ${ui.page===1?'disabled':''} onclick="${go(ui.page-1)}">← Назад</button>
+        ${Array.from({length:totalPages},(_,i)=>i+1).map(p=>`<button class="btn btn-sm ${ui.page===p?'btn-primary':''}" onclick="${go(p)}">${p}</button>`).join('')}
+        <button class="btn btn-sm" ${ui.page===totalPages?'disabled':''} onclick="${go(ui.page+1)}">Вперёд →</button>
+      </div>
+      <div style="text-align:center;font-size:11px;color:var(--tm);padding-bottom:8px">${sorted.length} тайтлов · страница ${ui.page} из ${totalPages}</div>`;
+    }
+  }
+  const newBar=ui.filter==='new'&&nNew?`<div class="mini-actions" style="margin:-4px 0 12px"><button class="btn btn-sm" onclick="markRead()">✓ Отметить всё прочитанным</button></div>`:'';
+  return bar+newBar+addForm+cards;
+}
+function badge(st){const c=ST[st]||ST.none;return`<span class="u-status" style="background:${c.b};color:${c.c}">${c.l}</span>`}
+function stars(n){return Array.from({length:10},(_,i)=>`<span style="color:${i<n?'#f0aa2e':'#2a2a40'};font-size:11px">★</span>`).join('')}
+function avatar(uid,small){return`<span class="u-av ${USERS[uid].cls} ${uid===me?'me':''}" title="${USERS[uid].name}${uid===me?' (ты)':''}">${USERS[uid].av}</span>`}
+function statusSelect(id,s){
+  const c=ST[s];
+  return`<select class="u-status st-sel" title="Твой статус — меняется сразу" style="background:${c.b};color:${c.c}" onchange="setMyStatus('${id}',this.value)">${ST_ORDER.map(k=>`<option value="${k}" ${k===s?'selected':''}>${ST[k].l}</option>`).join('')}</select>`;
+}
+function epCtl(a,uid){
+  const x=a.u[uid];
+  if(!ACTIVE.has(x.status))return'';
+  const ep=x.ep||0,total=a.episodes||0,pct=total?Math.min(100,ep/total*100):0;
+  const col=uid==='kirill'?'var(--k-col)':'var(--i-col)';
+  const mine=uid===me;
+  return`<span class="ep-ctl">
+    ${mine?`<button class="ep-btn" onclick="bumpEp('${a.id}',-1)">−</button>`:'серия'}
+    <span class="ep-num">${ep}</span>${total?`<span style="color:var(--td)">/${total}</span>`:''}
+    ${mine?`<button class="ep-btn" onclick="bumpEp('${a.id}',1)">+</button>`:''}
+    ${total?`<span class="ep-track"><span class="ep-fill" style="width:${pct}%;background:${col}"></span></span>`:''}
+  </span>`;
+}
+function userRow(a,uid){
+  const x=a.u[uid];
+  const exp=x.rating!=null&&UNSEEN.has(x.status);
+  const score=x.rating==null?`<span class="u-dash">—</span>`:exp?`<span class="u-exp" title="Ожидание: оценка до просмотра">ожидание ${x.rating}</span>`:`<span class="u-stars">${stars(x.rating)}</span><span class="u-score">${x.rating}/10</span>`;
+  const st=uid===me?statusSelect(a.id,x.status):badge(x.status);
+  const when=x.at&&uid!==me&&isNew(a)?`<span style="font-size:10px;color:var(--go)">${ago(x.at)}</span>`:'';
+  return`<div class="user-row">${avatar(uid)}${score}${st}${epCtl(a,uid)}${when}</div>`;
+}
+function renderCard(a){
+  const genres=(a.genres.length||a.themes.length)?`<div class="genres-row">${a.genres.map(g=>`<span class="gtag">${esc(g)}</span>`).join('')}${a.themes.map(t=>`<span class="gtag theme">${esc(t)}</span>`).join('')}</div>`:'';
+  const noteLine=a.note?`<div class="reaction" title="Общая заметка">📝 ${esc(a.note)}</div>`:'';
+  const comments=UIDS.filter(k=>a.u[k].comment).map(k=>`<div class="reaction">${avatar(k)}${esc(a.u[k].comment)}</div>`).join('');
+  const found=a.foundBy?`<span class="intro-badge ${a.foundBy==='kirill'?'k':a.foundBy==='ilya'?'i':'both'}">${FOUND[a.foundBy]}</span>`:'';
+  const shikiUrl=a.malId?`${SHIKI}/animes/${a.malId}`:`${SHIKI}/animes?search=`+encodeURIComponent(a.title);
+  const yearType=[a.year,a.type,a.episodes?`${a.episodes} эп.`:null].filter(Boolean).join(' · ');
+  const sourceUrl=a.sourceUrl;
+  const poster=a.poster?`<img class="card-poster" src="${esc(a.poster)}" loading="lazy" alt="">`:`<div class="card-poster-ph">⛩</div>`;
+  const nw=isNew(a);
+  return`<div class="anime-card ${nw?'is-new':''}" id="card-${a.id}">
+    <div style="flex-shrink:0;cursor:pointer;position:relative" onclick="openPosterPicker('${a.id}')" title="Сменить постер">
+      ${poster}
+      <div style="position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border-radius:3px;padding:1px 4px;font-size:9px;opacity:.8">↻</div>
+    </div>
+    <div class="card-body">
+      <div class="card-info">
+        <div class="card-head">
+          <a class="anime-title" href="${shikiUrl}" target="_blank" rel="noopener" title="Открыть на Шикимори">${esc(a.title)}</a>
+          ${yearType?`<span class="anime-year">${esc(yearType)}</span>`:''}
+          ${a.malScore?`<span class="mal-score">MAL ★ ${a.malScore}</span>`:''}
+          ${a.malId?`<a href="https://myanimelist.net/anime/${a.malId}" target="_blank" rel="noopener" style="font-size:10px;color:var(--go);text-decoration:none">↗ MAL</a>`:''}
+          ${found}
+          ${sourceUrl?`<a class="link-pill" href="${esc(sourceUrl)}" target="_blank" rel="noopener">смотреть ↗</a>`:''}
+          ${a.priority?`<span class="prio-badge" title="Приоритет совместного просмотра">🔥 ${a.priority}</span>`:''}
+          ${nw?`<span class="new-pill">🔔 новое</span>`:''}
+        </div>
+        <div class="card-users">${UIDS.map(k=>userRow(a,k)).join('')}</div>
+        ${genres}${noteLine}${comments}
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-sm btn-ghost" onclick="openEdit('${a.id}')" title="Редактировать">✎</button>
+        <button class="btn btn-sm btn-ghost btn-danger" onclick="delAnime('${a.id}')" title="В корзину">✕</button>
+      </div>
+    </div>
+    <div id="picker-${a.id}" class="poster-picker" style="display:none"></div>
+  </div>`;
+}
+function setMyStatus(id,s){
+  const a=store.anime[id];if(!a||!me)return;
+  const prev=a.u[me].status;if(prev===s)return;
+  const p=`anime/${id}/u/${me}/`;
+  const up={[p+'status']:s,[p+'at']:Date.now()};
+  if(ACTIVE.has(s)&&a.u[me].ep==null)up[p+'ep']=0;
+  if(s==='completed'&&a.episodes)up[p+'ep']=a.episodes;
+  commit(up,{kind:'status',anime:id,title:a.title,text:`${ST[prev].l} → ${ST[s].l}`});
+  if(SEEN.has(s)&&a.u[me].rating==null)toast('Не забудь поставить оценку — ✎');
+}
+function bumpEp(id,d){
+  const a=store.anime[id];if(!a||!me)return;
+  let ep=Math.max(0,(a.u[me].ep||0)+d);
+  if(a.episodes&&ep>a.episodes)ep=a.episodes;
+  commit({[`anime/${id}/u/${me}/ep`]:ep,[`anime/${id}/u/${me}/at`]:Date.now()});
+  if(a.episodes&&ep===a.episodes&&d>0)toast('Похоже, досмотрено 🎉 Не забудь сменить статус');
+}
+function markRead(){if(!me)return;commit({[`meta/readAt/${me}`]:Date.now()});toast('Всё прочитано ✓')}
+function delAnime(id){
+  const a=store.anime[id];if(!a)return;
+  if(!confirm(`Убрать «${a.title}» в корзину?\nВернуть можно в «Инструментах».`))return;
+  commit({[`anime/${id}/deleted`]:true,[`anime/${id}/deletedBy`]:me,[`anime/${id}/deletedAt`]:Date.now()},{kind:'delete',anime:id,title:a.title,text:'убрал в корзину'});
+}
+function restoreAnime(id){
+  const a=store.anime[id];if(!a)return;
+  commit({[`anime/${id}/deleted`]:null,[`anime/${id}/deletedBy`]:null,[`anime/${id}/deletedAt`]:null},{kind:'restore',anime:id,title:a.title,text:'вернул из корзины'});
+}
+function purgeAnime(id){
+  const a=store.anime[id];if(!a)return;
+  if(!confirm(`Удалить «${a.title}» насовсем? Это нельзя отменить (кроме отката к бэкапу).`))return;
+  commit({['anime/'+id]:null},{kind:'delete',text:`удалил насовсем «${a.title}»`});
+}
+
+// ─── Форма ───────────────────────────────────────────────────
+function emptyAnime(){return normAnime({foundBy:me||'',u:{}},null)}
+function fset(path,val){const ks=path.split('.');let o=ui.form;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val}
+function openAdd(){ui.editId=null;ui.form=emptyAnime();ui.showForm=true;ui.tab='list';render();setTimeout(()=>{const el=document.querySelector('[data-title-input]');if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'})}},50)}
+function openEdit(id){const a=store.anime[id];if(!a)return;ui.editId=id;ui.form=clone(a);ui.formBase=clone(a);ui.showForm=true;render();requestAnimationFrame(()=>{const el=document.querySelector('.form-panel');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})})}
+function closeForm(){ui.showForm=false;render()}
+function userBlock(uid){
+  const x=ui.form.u[uid],mine=uid===me,cls=USERS[uid].cls;
+  const rating=x.rating!=null
+    ?`<span class="rv" id="rv-${uid}">${x.rating}</span>/10<input type="range" min="1" max="10" step="1" value="${x.rating}" oninput="fset('u.${uid}.rating',+this.value);$('rv-${uid}').textContent=this.value">`
+    :`<span style="font-size:11px;color:var(--td)">без оценки</span>`;
+  const inner=`<div class="ub-grid">
+      <div><label class="f-label">Статус</label><select class="f-input sel" onchange="fset('u.${uid}.status',this.value)">${ST_ORDER.map(k=>`<option value="${k}" ${x.status===k?'selected':''}>${ST[k].l}</option>`).join('')}</select></div>
+      <div><label class="ihr-row"><input type="checkbox" ${x.rating!=null?'checked':''} onchange="fset('u.${uid}.rating',this.checked?7:null);render()" style="accent-color:var(--pu)"> Оценка <span style="color:var(--td)">(до просмотра — ожидание)</span></label>${rating}</div>
+    </div>
+    <div style="margin-top:8px"><label class="f-label">Серия</label><input class="f-input" type="number" min="0" value="${x.ep??''}" placeholder="—" oninput="fset('u.${uid}.ep',this.value===''?null:+this.value)" style="width:90px"></div>
+    <div style="margin-top:8px"><label class="f-label">Комментарий</label><input class="f-input" value="${esc(x.comment)}" placeholder="Что зашло, что бесит, кому советуешь..." oninput="fset('u.${uid}.comment',this.value)"></div>`;
+  if(mine||!me)return`<div class="user-block"><div class="ub-title ${cls}">${USERS[uid].name}${mine?' (ты)':''}</div>${inner}</div>`;
+  return`<details class="user-block"><summary class="ub-title ${cls}" style="margin-bottom:0">${USERS[uid].name}: ${ST[x.status].l}${x.rating!=null?' · '+x.rating+'/10':''} <span style="color:var(--td);font-weight:400">— заполнить за него ▾</span></summary><div style="margin-top:8px">${inner}</div></details>`;
+}
+function renderForm(){
+  const f=ui.form;
+  const fetchedMeta=f.malId?`<div class="fetch-indicator">✓ MAL #${f.malId}: ${[f.year,f.type,f.episodes?f.episodes+' эп.':null,f.malScore?'★ '+f.malScore:null].filter(Boolean).join(' · ')}</div>`:'';
+  const order=me?[me,other(me)]:UIDS;
+  return`<div class="form-panel">
+    <div class="form-title">${ui.editId?'Редактировать':'Добавить аниме'}</div>
+    <div class="form-grid">
+      <div class="form-full autocomplete-wrap">
+        <label class="f-label">Название <span style="color:var(--td);font-size:9px">(начни вводить — подтянутся данные с Шикимори)</span></label>
+        <input class="f-input" data-title-input value="${esc(f.title==='Без названия'?'':f.title)}" placeholder="Например: Vinland Saga" oninput="fset('title',this.value);scheduleJikanSearch(this.value)" autocomplete="off">
+        <div class="ac-dropdown" id="ac-dropdown"></div>
+        ${fetchedMeta}
+      </div>
+      <div><label class="f-label">Кто нашёл</label><select class="f-input sel" onchange="fset('foundBy',this.value)">${Object.entries(FOUND).map(([k,l])=>`<option value="${k}" ${f.foundBy===k?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div><label class="f-label">Приоритет совместного просмотра: <span class="rv" id="rpv">${f.priority||0}</span></label><input type="range" min="0" max="5" step="1" value="${f.priority||0}" oninput="fset('priority',+this.value);$('rpv').textContent=this.value"></div>
+      ${order.map(userBlock).join('')}
+      <div class="form-full">
+        <label class="f-label">Жанры</label>
+        <div>${GENRES_S.map((g,i)=>`<span class="gtag clickable ${f.genres.includes(g)?'sel-on':''}" onclick="toggleFormTag('genres',${i},this)">${g}</span>`).join('')}</div>
+      </div>
+      <div class="form-full">
+        <label class="f-label">Темы</label>
+        <div>${THEMES_S.map((t,i)=>`<span class="gtag clickable ${f.themes.includes(t)?'th-on':''}" onclick="toggleFormTag('themes',${i},this)">${t}</span>`).join('')}</div>
+      </div>
+      <div class="form-full"><label class="f-label">Франшиза <span style="color:var(--td);font-size:9px">(для группировки сезонов; пусто — по названию)</span></label>
+        <input class="f-input" list="franchise-list" value="${esc(f.franchise||'')}" placeholder="Авто" oninput="fset('franchise',this.value.trim()||null)">
+        <datalist id="franchise-list">${[...new Set(live().map(x=>x.franchise).filter(Boolean))].map(fr=>`<option value="${esc(fr)}">`).join('')}</datalist>
+      </div>
+      <div class="form-full"><label class="f-label">Общая заметка <span style="color:var(--td);font-size:9px">(правят оба; личное — в своём комментарии выше)</span></label><input class="f-input" value="${esc(f.note||'')}" placeholder="Общие заметки..." oninput="fset('note',this.value)"></div>
+      <div class="form-full"><label class="f-label">Ссылка, где смотреть</label><input class="f-input" value="${esc(f.sourceUrl||'')}" placeholder="https://..." oninput="fset('sourceUrl',this.value.trim()||null)"></div>
+    </div>
+    <div class="form-actions"><button class="btn" onclick="closeForm()">Отмена</button><button class="btn btn-primary" onclick="saveForm()">Сохранить</button></div>
+  </div>`;
+}
+function toggleFormTag(field,i,el){
+  const v=(field==='genres'?GENRES_S:THEMES_S)[i];
+  const list=ui.form[field];
+  ui.form[field]=list.includes(v)?list.filter(x=>x!==v):[...list,v];
+  el.classList.toggle(field==='genres'?'sel-on':'th-on',ui.form[field].includes(v));
+}
+function describeUser(o,n,uid){
+  const parts=[];
+  if(o.status!==n.status)parts.push(`${ST[o.status].l} → ${ST[n.status].l}`);
+  if(o.rating!==n.rating&&n.rating!=null)parts.push(UNSEEN.has(n.status)?`ожидание ${n.rating}/10`:`оценка ${n.rating}/10`);
+  if(o.comment!==n.comment&&n.comment)parts.push(`«${n.comment.length>80?n.comment.slice(0,80)+'…':n.comment}»`);
+  if(!parts.length)return'';
+  return(uid!==me?`за ${uid==='kirill'?'Кирилла':'Илью'}: `:'')+parts.join(', ');
+}
+function saveForm(){
+  const f=ui.form;
+  f.title=String(f.title||'').trim();
+  if(!f.title||f.title==='Без названия'){toast('Введи название');return}
+  const now=Date.now();
+  ui.showForm=false;
+  if(!ui.editId){
+    const id=newId('a');
+    const a=normAnime({...f,addedBy:me,addedAt:now},id);
+    UIDS.forEach(k=>{const x=a.u[k];if(x.status!=='none'||x.rating!=null||x.comment||x.ep!=null)x.at=now});
+    const dup=live().find(x=>norm(x.title)===norm(a.title)||(a.malId&&x.malId===a.malId));
+    if(dup&&!confirm(`«${dup.title}» уже есть в базе. Всё равно добавить дубль?`)){ui.showForm=true;return}
+    const mine=me?describeUser(emptyUser(),a.u[me],me):'';
+    commit({['anime/'+id]:a},{kind:'add',anime:id,title:a.title,text:'добавил в базу'+(mine?' · '+mine:'')});
+  }else{
+    const id=ui.editId;
+    if(!store.anime[id]){toast('Этот тайтл уже удалили');render();return}
+    // Сравниваем со снимком на момент открытия формы: пишем только то, что поменял ты,
+    // чтобы не затереть правки друга, прилетевшие, пока форма была открыта
+    const old=ui.formBase||store.anime[id];
+    const up={},changes=[];
+    SHARED_FIELDS.forEach(k=>{if(JSON.stringify(old[k]??null)!==JSON.stringify(f[k]??null))up[`anime/${id}/${k}`]=f[k]??null});
+    UIDS.forEach(uid=>{
+      let ch=false;
+      USER_FIELDS.forEach(k=>{if(JSON.stringify(old.u[uid][k]??null)!==JSON.stringify(f.u[uid][k]??null)){up[`anime/${id}/u/${uid}/${k}`]=f.u[uid][k]??null;ch=true}});
+      if(ch){up[`anime/${id}/u/${uid}/at`]=now;const d=describeUser(old.u[uid],f.u[uid],uid);if(d)changes.push(d)}
+    });
+    if(!Object.keys(up).length){render();return}
+    commit(up,{kind:'edit',anime:id,title:f.title,text:changes.join('; ')||'обновил карточку'});
+  }
+  toast('Сохранено');
+}
+
+// ─── Метаданные: Шикимори (основной источник, ID = MAL ID) и Jikan (запасной) ──
+const SHIKI='https://shikimori.io';
+const TAGN=s=>String(s||'').toLowerCase().replace(/[ёэ]/g,'е').trim();
+const TAG_MAP=(()=>{const m={};[...GENRES_S,...THEMES_S].forEach(t=>m[TAGN(t)]=t);return m})();
+const SHIKI_KIND={tv:'TV',movie:'Movie',ova:'OVA',ona:'ONA',special:'Special',tv_special:'TV Special',music:'Music',pv:'PV',cm:'CM'};
+const GQL_FIELDS='id russian name kind score episodes episodesAired airedOn { year } poster { mainUrl previewUrl } genres { russian kind }';
+let shikiLast=0;
+async function shikiGql(args){
+  const wait=Math.max(0,700-(Date.now()-shikiLast));
+  if(wait)await new Promise(r=>setTimeout(r,wait));
+  shikiLast=Date.now();
+  const body=JSON.stringify({query:`{ animes(${args}) { ${GQL_FIELDS} } }`});
+  let res=await fetch(SHIKI+'/api/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(15000)});
+  if(res.status===429){await new Promise(r=>setTimeout(r,2500));shikiLast=Date.now();res=await fetch(SHIKI+'/api/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(15000)})}
+  if(!res.ok)throw new Error('Shikimori HTTP '+res.status);
+  const j=await res.json();
+  if(j.errors)throw new Error('Shikimori: '+(j.errors[0]?.message||'error'));
+  return(j.data?.animes||[]).map(mapShiki);
+}
+function mapShiki(a){
+  const g=a.genres||[],tag=x=>TAG_MAP[TAGN(x.russian)];
+  return{malId:+a.id,title:a.russian||a.name,titleEn:a.name,year:a.airedOn?.year||null,type:SHIKI_KIND[a.kind]||a.kind||null,
+    episodes:a.episodes||a.episodesAired||null,malScore:a.score||null,poster:a.poster?.previewUrl||null,posterLarge:a.poster?.mainUrl||null,
+    genres:g.filter(x=>x.kind==='genre').map(tag).filter(Boolean),themes:g.filter(x=>x.kind!=='genre').map(tag).filter(Boolean)};
+}
+const metaCache={};
+async function metaSearch(q){
+  const k='s:'+q;if(metaCache[k])return metaCache[k];
+  try{return metaCache[k]=await shikiGql(`search: ${JSON.stringify(q)}, limit: 8, order: popularity, kind: "tv,movie,ova,ona,special,tv_special"`)}
+  catch(e){console.warn('Shikimori search failed, trying Jikan',e);return jikanSearch(hintQuery(q))}
+}
+// Из результатов поиска берём точное совпадение названия, при прочих равных — сериал
+function pickBest(results,title){
+  const t=norm(title);let best=null,bs=-1e9;
+  const low=s=>String(s||'').toLowerCase().replace(/ё/g,'е');
+  const tw=low(title).split(/[^a-zа-я0-9]+/).filter(w=>w.length>=3);
+  const SEQ=/(^|[^a-zа-я0-9])(\d+|ii|iii|iv)([^a-zа-я0-9]|$)|сезон|часть|season|part|2nd|3rd/;
+  const tSeq=SEQ.test(low(title));
+  results.forEach((r,i)=>{
+    const rt=norm(r.title),re=norm(r.titleEn),hay=low(r.title+' '+r.titleEn);
+    const ov=tw.length?tw.filter(w=>hay.includes(w)).length/tw.length:0;
+    const s=(rt===t||re===t?10:0)+(rt.startsWith(t)||re.startsWith(t)?3:0)+(r.type==='TV'?4:0)+ov*6
+      -Math.abs(Math.min(rt.length,re.length||rt.length)-t.length)/40-i*.2
+      -(!tSeq&&SEQ.test(low(r.title))?2:0);
+    if(s>bs){bs=s;best=r}
+  });
+  return best;
+}
+async function metaById(id){
+  const k='#'+id;if(metaCache[k])return metaCache[k];
+  try{return metaCache[k]=await shikiGql(`ids: "${+id}", limit: 1`)}
+  catch(e){console.warn('Shikimori by id failed, trying Jikan',e);return jikanById(id)}
+}
+async function metaByIds(ids){
+  const out={};
+  for(let i=0;i<ids.length;i+=50){
+    const chunk=ids.slice(i,i+50);
+    try{(await shikiGql(`ids: "${chunk.map(Number).join(',')}", limit: 50`)).forEach(r=>{out[r.malId]=r;metaCache['#'+r.malId]=[r]})}
+    catch(e){console.warn('Shikimori batch failed, trying Jikan',e);for(const id of chunk){const r=await jikanById(id);if(r[0])out[id]=r[0]}}
+  }
+  return out;
+}
+
+// Jikan (MyAnimeList) — запасной
+
+const jikanCache={};let jikanSearchTimer=null,jikanLast=0;
+async function jikanRequest(url){
+  const wait=Math.max(0,450-(Date.now()-jikanLast));
+  if(wait)await new Promise(r=>setTimeout(r,wait));
+  jikanLast=Date.now();
+  const opt={signal:AbortSignal.timeout(8000)};
+  let res=await fetch(url,opt);
+  if(res.status===429){await new Promise(r=>setTimeout(r,1500));jikanLast=Date.now();res=await fetch(url,{signal:AbortSignal.timeout(8000)})}
+  if(!res.ok)throw new Error('Jikan HTTP '+res.status);
+  return res.json();
+}
+function mapJikan(a){
+  return{malId:a.mal_id,title:a.title,titleEn:a.title_english,
+    year:a.year||(a.aired?.from?new Date(a.aired.from).getFullYear():null),type:a.type,episodes:a.episodes,malScore:a.score,
+    poster:a.images?.webp?.small_image_url||a.images?.jpg?.small_image_url,posterLarge:a.images?.webp?.image_url||a.images?.jpg?.image_url,
+    genres:(a.genres||[]).map(g=>JIKAN_GENRE_MAP[g.name]).filter(Boolean),
+    themes:[...(a.themes||[]),...(a.demographics||[])].map(t=>JIKAN_GENRE_MAP[t.name]).filter(Boolean)};
+}
+async function jikanSearch(query){
+  if(jikanCache[query])return jikanCache[query];
+  try{
+    const data=await jikanRequest(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&limit=6&order_by=popularity&sfw=true`);
+    return jikanCache[query]=(data.data||[]).map(mapJikan);
+  }catch(e){console.warn('Jikan search failed',e);return[]}
+}
+async function jikanById(id){
+  const k='#'+id;if(jikanCache[k])return jikanCache[k];
+  try{const data=await jikanRequest(`https://api.jikan.moe/v4/anime/${id}`);return jikanCache[k]=data.data?[mapJikan(data.data)]:[]}
+  catch(e){console.warn('Jikan by id failed',e);return[]}
+}
+function scheduleJikanSearch(query){
+  clearTimeout(jikanSearchTimer);
+  if(!query||query.length<3){hideAutocomplete();return}
+  const wrap=$('ac-dropdown');if(wrap)wrap.innerHTML='<div class="ac-loading">Ищу на Шикимори…</div>';
+  jikanSearchTimer=setTimeout(async()=>{
+    const results=await metaSearch(query);
+    if(document.querySelector('[data-title-input]')?.value===query)renderAutocomplete(results);
+  },500);
+}
+function renderAutocomplete(results){
+  const wrap=$('ac-dropdown');if(!wrap)return;
+  if(!results.length){wrap.innerHTML='<div class="ac-loading">Ничего не нашлось</div>';return}
+  window.__acResults=results;
+  wrap.innerHTML=results.map((r,i)=>`<div class="ac-item" onclick="pickSuggestion(${i})">
+    ${r.poster?`<img class="ac-poster" src="${esc(r.poster)}" loading="lazy">`:'<div class="ac-poster"></div>'}
+    <div class="ac-info"><div class="ac-title">${esc(r.title)}</div>
+    <div class="ac-meta">${r.year?`<span>${r.year}</span>`:''}${r.type?`<span>${esc(r.type)}</span>`:''}${r.episodes?`<span>${r.episodes} эп.</span>`:''}${r.malScore?`<span class="ac-score">★ ${r.malScore}</span>`:''}</div></div>
+  </div>`).join('');
+}
+function hideAutocomplete(){const w=$('ac-dropdown');if(w)w.innerHTML=''}
+function pickSuggestion(i){
+  const r=window.__acResults?.[i];if(!r)return;
+  const f=ui.form;
+  Object.assign(f,{title:r.title,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,malId:r.malId,poster:r.posterLarge||r.poster});
+  f.genres=[...new Set([...f.genres,...r.genres])];
+  f.themes=[...new Set([...f.themes,...r.themes])];
+  hideAutocomplete();render();toast('Данные подтянуты ✓');
+}
+document.addEventListener('click',e=>{const ac=$('ac-dropdown'),input=document.querySelector('[data-title-input]');if(ac&&input&&!ac.contains(e.target)&&e.target!==input)hideAutocomplete()});
+function hintQuery(title){const key=title.toLowerCase().trim();for(const[ru,en]of Object.entries(RU_EN_HINTS))if(key.includes(ru))return en;return title}
+function trimSubtitle(title){const i=title.indexOf(':');return i>0?title.slice(0,i).trim():title}
+function metaUpdates(a,r,force){
+  const p=`anime/${a.id}/`,up={};
+  up[p+'malId']=r.malId;
+  const poster=r.posterLarge||r.poster;if(poster)up[p+'poster']=poster;
+  ['year','type','episodes','malScore'].forEach(k=>{const v=force?(r[k]??a[k]):(a[k]??r[k]);if(v!=null&&v!==a[k])up[p+k]=v});
+  if(!a.genres.length&&r.genres.length)up[p+'genres']=r.genres;
+  if(!a.themes.length&&r.themes.length)up[p+'themes']=r.themes;
+  return up;
+}
+async function openPosterPicker(id){
+  const a=store.anime[id],picker=$(`picker-${id}`);if(!a||!picker)return;
+  if(picker.style.display==='block'){picker.style.display='none';return}
+  document.querySelectorAll('.poster-picker').forEach(p=>p.style.display='none');
+  picker.style.display='block';
+  picker.innerHTML='<div style="padding:10px;color:var(--tm);font-size:11px">Ищу варианты на Шикимори…</div>';
+  let results=a.malId?[...await metaById(a.malId)]:[];
+  const seen=new Set(results.map(r=>r.malId));
+  for(const q of[a.title,trimSubtitle(a.title)]){
+    if(results.length>=6)break;
+    (await metaSearch(q)).forEach(r=>{if(!seen.has(r.malId)){results.push(r);seen.add(r.malId)}});
+  }
+  if(!results.length){picker.innerHTML='<div style="padding:10px;color:var(--re);font-size:11px">Ничего не нашлось. Открой ✎ и начни вводить название заново.</div>';return}
+  window.__pickerResults={...(window.__pickerResults||{}),[id]:results};
+  picker.innerHTML=`<div style="padding:8px 10px;background:var(--s2);font-size:11px;color:var(--tm)">Выбери правильный тайтл для: <strong style="color:var(--tx)">${esc(a.title)}</strong></div>
+    <div style="display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:var(--s2)">
+      ${results.slice(0,7).map((r,i)=>`<div style="flex-shrink:0;width:90px;cursor:pointer;text-align:center" onclick="applyPosterChoice('${id}',${i})">
+        ${r.poster?`<img src="${esc(r.poster)}" style="width:90px;height:130px;object-fit:cover;border-radius:4px;border:2px solid ${r.malId===a.malId?'var(--gr)':'transparent'}">`:'<div style="width:90px;height:130px;background:var(--s3);border-radius:4px"></div>'}
+        <div style="font-size:10px;color:var(--tx);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(r.title)}">${esc(r.title)}</div>
+        <div style="font-size:9px;color:var(--tm)">${[r.year,r.type,r.malScore?'★'+r.malScore:''].filter(Boolean).join(' · ')}</div>
+      </div>`).join('')}
+    </div>
+    <div style="padding:6px 10px;background:var(--s2);border-top:1px solid var(--b1);display:flex;gap:6px;justify-content:flex-end">
+      ${a.poster?`<button class="btn btn-sm btn-danger" onclick="clearPoster('${id}')">Убрать постер</button>`:''}
+      <button class="btn btn-sm" onclick="$('picker-${id}').style.display='none'">Отмена</button>
+    </div>`;
+}
+function applyPosterChoice(id,i){
+  const r=window.__pickerResults?.[id]?.[i],a=store.anime[id];if(!r||!a)return;
+  commit(metaUpdates(a,r,true));toast('Данные обновлены ✓');
+}
+function clearPoster(id){commit({[`anime/${id}/poster`]:null,[`anime/${id}/malId`]:null});toast('Постер убран')}
+let bulkCancelled=false,lastBulkReport='';
+async function bulkFetchMeta(){
+  const items=live().filter(a=>!a.poster||!a.malId);
+  if(!items.length){toast('Всё уже подтянуто');return}
+  busy=true;bulkCancelled=false;
+  const wrap=$('bulk-progress-wrap'),bar=$('bulk-bar'),status=$('bulk-status'),count=$('bulk-count'),current=$('bulk-current'),btn=$('bulk-btn'),report=$('bulk-report');
+  wrap.style.display='block';btn.textContent='Остановить';btn.onclick=()=>{bulkCancelled=true;btn.disabled=true;btn.textContent='Останавливаю…'};
+  report.innerHTML='';status.textContent='Ищу на Шикимори…';
+  let found=0,missed=[],batch={};
+  // У кого уже есть MAL ID — одним запросом пачкой
+  const known=items.filter(a=>a.malId);
+  const byId=known.length?await metaByIds(known.map(a=>a.malId)):{};
+  for(let i=0;i<items.length;i++){
+    if(bulkCancelled)break;
+    const a=store.anime[items[i].id];if(!a)continue;
+    count.textContent=`${i+1}/${items.length}`;bar.style.width=((i+1)/items.length*100)+'%';current.textContent=a.title;
+    let results=a.malId?(byId[a.malId]?[byId[a.malId]]:[]):await metaSearch(a.title);
+    if(!results.length&&!a.malId){const t=trimSubtitle(a.title);if(t!==a.title)results=await metaSearch(t)}
+    if(results.length){Object.assign(batch,metaUpdates(a,a.malId?results[0]:pickBest(results,a.title),false));found++}else missed.push(a.title);
+    if(i%8===7){commit(batch,null,{silent:true});batch={}}
+  }
+  commit(batch,found?{kind:'meta',text:`подтянул данные с Шикимори для ${found} тайтлов`}:null,{silent:true});
+  busy=false;
+  status.textContent=bulkCancelled?'Остановлено':'Готово!';btn.textContent='Ещё раз';btn.disabled=false;btn.onclick=bulkFetchMeta;
+  lastBulkReport=`<div style="padding:10px;background:var(--s2);border-radius:var(--rs);font-size:11px;line-height:1.6">✓ Подтянуто: <strong style="color:var(--gr)">${found}</strong>${missed.length?`<br>⚠ Не нашлось: <strong style="color:var(--re)">${missed.length}</strong><details style="margin-top:6px"><summary style="cursor:pointer;color:var(--tm)">Список</summary><div style="margin-top:6px;color:var(--tm);font-size:10px;line-height:1.8">${missed.map(t=>'• '+esc(t)).join('<br>')}</div></details><div style="margin-top:6px;color:var(--tm);font-size:10px">Для них: клик по постеру в списке → выбрать вручную.</div>`:''}</div>`;
+  report.innerHTML=lastBulkReport;
+  toast(`Готово: ${found} подтянуто`);
+  if(pendingRender)setTimeout(scheduleRender,1500);
+}
+
+// ─── Франшизы ────────────────────────────────────────────────
+function franchKey(a){
+  if(a.franchise)return'f:'+a.franchise.trim().toLowerCase();
+  let t=a.title.toLowerCase();
+  t=t.split(':')[0].split('—')[0].split(' - ')[0];
+  t=t.replace(/(^|\s)(сезон|season|part|часть|фильм|movie|ova|финал|final)(\s|$)[\s\S]*$/,' ');
+  t=t.replace(/\b(ii|iii|iv|vi|v|x|2nd|3rd)\b/g,'').replace(/\d+/g,'');
+  t=t.replace(/[!?.…]+/g,'').replace(/\s+/g,' ').trim();
+  return t||a.title.toLowerCase();
+}
+function renderGrouped(sorted){
+  const groups=new Map();
+  sorted.forEach(a=>{const k=franchKey(a);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a)});
+  let out='';
+  for(const items of groups.values()){
+    const cards=items.map(a=>renderCard(a)+(ui.showForm&&ui.editId===a.id?renderForm():'')).join('');
+    if(items.length===1){out+=cards;continue}
+    const name=items[0].franchise||items[0].title.split(':')[0].split('—')[0].trim();
+    const ps=items.map(pairScore).filter(x=>x>=0);
+    out+=`<div class="fr-group">
+      <div class="fr-head" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'':'none'">
+        <span class="fr-name">⛓ ${esc(name)}</span>
+        <span class="fr-meta">${items.length} сезона/частей${ps.length?` · средняя пары ${(ps.reduce((s,x)=>s+x,0)/ps.length).toFixed(1)}`:''}</span>
+      </div>
+      <div class="fr-body">${cards}</div>
+    </div>`;
+  }
+  return out+`<div style="text-align:center;font-size:11px;color:var(--tm);padding:14px 0 4px">${sorted.length} тайтлов · ${groups.size} групп</div>`;
+}
+
+// ─── Что смотреть ────────────────────────────────────────────
+function matchScore(a){
+  const why={kirill:[],ilya:[],n:[]};let score=0;
+  const tags=[...a.genres,...a.themes];
+  UIDS.forEach(uid=>{
+    const p=store.profiles[uid],L=USERS[uid].av,x=a.u[uid];
+    tags.forEach(t=>{
+      if(p.favGenres.includes(t)||p.favThemes.includes(t)){score+=2;why[uid].push(t)}
+      if(p.disGenres.includes(t)||p.disThemes.includes(t)){score-=3;why.n.push(L+': '+t)}
+    });
+    if(rated(a,uid)&&x.rating>=8){score+=x.rating-7;why[uid].push('оценил на '+x.rating)}
+    if(x.status==='planned'||x.status==='rewatch_planned'){score+=3;why[uid].push(x.status==='planned'?'хочет':'хочет пересмотреть')}
+    if(x.status==='on_hold'){score+=1;why[uid].push('отложил')}
+  });
+  if(a.malScore&&a.malScore>=7)score+=Math.round((a.malScore-7)*3);
+  if(a.priority)score+=a.priority*2;
+  return{score,why};
+}
+function jointCandidates(){
+  return live()
+    .filter(a=>UIDS.every(k=>!NOPE.has(a.u[k].status))&&UIDS.some(k=>UNSEEN.has(a.u[k].status)||a.u[k].status==='on_hold'||a.u[k].status==='rewatch_planned')&&!UIDS.some(k=>ACTIVE.has(a.u[k].status)))
+    .map(a=>({a,...matchScore(a)}))
+    .sort((x,y)=>y.score-x.score);
+}
+function whyTags(why){
+  return`<div class="w-why">
+    ${why.kirill.slice(0,4).map(t=>`<span class="why-tag k">К ✓ ${esc(t)}</span>`).join('')}
+    ${why.ilya.slice(0,4).map(t=>`<span class="why-tag i">И ✓ ${esc(t)}</span>`).join('')}
+    ${why.n.slice(0,3).map(t=>`<span class="why-tag n">− ${esc(t)}</span>`).join('')}
+  </div>`;
+}
+function wPoster(a){return a.poster?`<img class="w-poster" src="${esc(a.poster)}" loading="lazy">`:`<div class="w-poster" style="display:flex;align-items:center;justify-content:center;color:var(--td)">⛩</div>`}
+function watchTogether(id){
+  const a=store.anime[id];if(!a)return;
+  const up={},now=Date.now();
+  UIDS.forEach(k=>{const s=a.u[k].status;const n=SEEN.has(s)?'rewatching':'watching';if(!ACTIVE.has(s)){up[`anime/${id}/u/${k}/status`]=n;up[`anime/${id}/u/${k}/at`]=now;if(a.u[k].ep==null||SEEN.has(s))up[`anime/${id}/u/${k}/ep`]=0}});
+  commit(up,{kind:'together',anime:id,title:a.title,text:'начали смотреть вместе ▶'});
+  toast('Смотрите вместе ▶');
+}
+function setPriority(id,val){const a=store.anime[id];if(!a)return;commit({[`anime/${id}/priority`]:Math.max(0,Math.min(5,val))})}
+function openInList(id){
+  const a=store.anime[id];if(!a){toast('Тайтла уже нет');return}
+  ui.tab='list';ui.search=a.title;ui.filter='all';ui.group=false;render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderWatch(){
+  const L=live();
+  const watching=L.filter(a=>UIDS.some(k=>ACTIVE.has(a.u[k].status)));
+  const cont=watching.length?`<div class="w-card">
+    <div class="w-title">▶ Сейчас смотрим</div>
+    <div class="w-sub">У кого что в процессе — свой счётчик серий жми прямо тут</div>
+    ${watching.map(a=>`<div class="w-row">${wPoster(a)}<div class="w-info"><div class="w-name">${esc(a.title)}</div>
+      <div style="display:flex;flex-direction:column;gap:2px;margin-top:3px">${UIDS.filter(k=>ACTIVE.has(a.u[k].status)).map(k=>`<span style="font-size:10px;display:flex;align-items:center;gap:4px">${avatar(k)}${epCtl(a,k)}</span>`).join('')}</div>
+    </div>${a.episodes?`<span style="font-size:10px;color:var(--tm)">${a.episodes} эп. всего</span>`:''}</div>`).join('')}
+  </div>`:'';
+  const roulette=`<div class="w-card">
+    <div class="w-title">🎲 Рулетка вечера</div>
+    <div class="w-sub">Не можете выбрать — пусть решит судьба. Шансы взвешены по вкусам обоих.</div>
+    <div class="roulette-box"><button class="btn btn-primary" onclick="spinRoulette()" id="spin-btn">Крутить 🎲</button><div class="roulette-display" id="roulette-display"></div><div id="roulette-result"></div></div>
+  </div>`;
+  const picks=jointCandidates().slice(0,12);
+  const top=`<div class="w-card">
+    <div class="w-title">🎯 Подборка на двоих</div>
+    <div class="w-sub">Что хотя бы один из вас ещё не видел и никто не бросил. Учитываются профили обоих, оценки того, кто уже смотрел, «хочу» и приоритет.</div>
+    ${picks.length?picks.map(({a,score,why})=>`<div class="w-row">${wPoster(a)}
+      <div class="w-info"><div class="w-name">${esc(a.title)} ${a.year?`<span style="font-size:10px;color:var(--tm)">${a.year}</span>`:''} ${a.malScore?`<span class="mal-score">★ ${a.malScore}</span>`:''}</div>
+        <div style="display:flex;gap:6px;margin-top:3px;flex-wrap:wrap">${UIDS.map(k=>`<span style="display:inline-flex;gap:4px;align-items:center">${avatar(k)}${badge(a.u[k].status)}</span>`).join('')}</div>
+        ${whyTags(why)}
+        <div class="mini-actions"><button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим вместе ▶</button><button class="btn btn-sm" onclick="setPriority('${a.id}',${(a.priority||0)+1})">+ приоритет</button><button class="btn btn-sm" onclick="openInList('${a.id}')">Открыть</button></div>
+      </div>
+      <span class="score-pill" title="Очки совпадения">${score>0?'+':''}${score}</span></div>`).join('')
+    :'<div style="color:var(--tm);font-size:12px">Кандидатов нет — вы всё посмотрели 😱 Пора добавлять новое!</div>'}
+    <div style="font-size:10px;color:var(--td);margin-top:8px">Рекомендации того, чего ещё НЕТ в базе — в «Инструментах» есть готовый запрос для ИИ.</div>
+  </div>`;
+  return`<div class="watch-grid">${cont}${roulette}${top}</div>`;
+}
+let spinTimer=null;
+function spinRoulette(){
+  const cands=jointCandidates().filter(c=>c.score>-3);
+  if(!cands.length){toast('Некого крутить — добавь тайтлов');return}
+  const disp=$('roulette-display'),res=$('roulette-result'),btn=$('spin-btn');
+  clearTimeout(spinTimer);res.innerHTML='';btn.disabled=true;busy=true;
+  const minS=Math.min(...cands.map(c=>c.score));
+  const weights=cands.map(c=>c.score-minS+2),total=weights.reduce((s,w)=>s+w,0);
+  let r=Math.random()*total,winner=cands[0];
+  for(let i=0;i<cands.length;i++){r-=weights[i];if(r<=0){winner=cands[i];break}}
+  let tick=0;
+  const spin=()=>{
+    tick++;
+    disp.textContent=(tick<16?cands[Math.floor(Math.random()*cands.length)]:winner).a.title;
+    if(tick<16){spinTimer=setTimeout(spin,40+tick*18);return}
+    const a=winner.a;disp.textContent='';
+    res.innerHTML=`<div class="roulette-result">
+      <div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap">
+        ${a.poster?`<img src="${esc(a.poster)}" style="width:60px;height:86px;border-radius:6px;object-fit:cover">`:''}
+        <div style="text-align:left"><div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700">${esc(a.title)}</div>
+        <div style="font-size:11px;color:var(--tm)">${[a.year,a.type,a.episodes?a.episodes+' эп.':null,a.malScore?'MAL ★ '+a.malScore:null].filter(Boolean).join(' · ')}</div>${whyTags(winner.why)}</div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим вместе ▶</button>
+        <button class="btn btn-sm" onclick="spinRoulette()">Ещё раз 🎲</button>
+        <button class="btn btn-sm" onclick="openInList('${a.id}')">Открыть в списке</button>
+      </div></div>`;
+    btn.disabled=false;busy=false;
+  };
+  spin();
+}
+
+// ─── Лента ───────────────────────────────────────────────────
+function renderFeed(){
+  const ev=Object.entries(store.activity).map(([id,e])=>({id,...e})).filter(e=>e.who&&e.at).sort((a,b)=>b.at-a.at).slice(0,200);
+  const r=readAt(),n=unreadEvents().length;
+  if(!ev.length)return`<div class="empty">Тут будет лента: кто что добавил, посмотрел, оценил и прокомментировал.${fb.roomRef?'':'<br>Подключите общую базу во вкладке «Синхра» — и видно станет обоим.'}</div>`;
+  let out=`<div class="filter-bar" style="justify-content:space-between"><span style="font-size:12px;color:var(--tm)">${n?`<b style="color:var(--go)">${n}</b> новых от ${me?(other(me)==='ilya'?'Ильи':'Кирилла'):''}`:'Всё прочитано'}</span>${n?`<button class="btn btn-sm" onclick="markRead()">✓ Прочитано</button>`:''}</div>`;
+  let day='';
+  ev.forEach(e=>{
+    const d=dayLabel(e.at);
+    if(d!==day){day=d;out+=`<div class="feed-day">${d}</div>`}
+    const unread=me&&e.who!==me&&e.at>r;
+    const a=e.anime&&store.anime[e.anime];
+    const title=e.title?(a&&!a.deleted?`<span class="feed-title" onclick="openInList('${e.anime}')">${esc(a.title)}</span>`:`<span style="color:var(--tx)">${esc(e.title)}</span>`):'';
+    out+=`<div class="feed-row ${unread?'unread':''}">${avatar(e.who)}<div><b style="font-weight:500">${USERS[e.who]?.name||e.who}</b> ${title?'· '+title:''} <span class="feed-text">— ${esc(e.text)}</span></div><span class="feed-time">${new Date(e.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</span></div>`;
+  });
+  return out;
+}
+
+// ─── Профили ─────────────────────────────────────────────────
+function renderProfiles(){
+  return`<div class="profiles-grid">${UIDS.map(uid=>{
+    const p=store.profiles[uid],mine=uid===me,u=USERS[uid];
+    const L=live();
+    const found=L.filter(a=>a.foundBy===uid||a.foundBy==='both').length;
+    const seen=L.filter(a=>SEEN.has(a.u[uid].status)).length;
+    const chips=(list,type,cls,src)=>src.map((g,i)=>`<span class="gtag clickable ${list.includes(g)?cls:''}" ${mine?`onclick="togglePG('${type}',${i})"`:''}>${g}</span>`).join('');
+    return`<div class="profile-card ${mine?'':'ro'}">
+      <div class="profile-hdr"><div class="avatar ${u.cls}">${u.av}</div><div><div class="profile-name">${u.name}${mine?' <span style="font-size:11px;color:var(--tm)">(ты)</span>':''}</div><div class="profile-meta">нашёл ${found} · посмотрел ${seen}${mine?'':' · правит только он сам'}</div></div></div>
+      <div class="sec-label">Любимые жанры</div><div>${chips(p.favGenres,'favGenres','sel-on',GENRES_S)}</div>
+      <div class="sec-label neg">Не нравятся жанры</div><div>${chips(p.disGenres,'disGenres','neg-on',GENRES_S)}</div>
+      <div class="sec-label theme">Любимые темы</div><div>${chips(p.favThemes,'favThemes','th-on',THEMES_S)}</div>
+      <div class="sec-label theme-neg">Не нравятся темы</div><div>${chips(p.disThemes,'disThemes','th-neg',THEMES_S)}</div>
+      <div class="sec-label">Что важно — своими словами</div>
+      <textarea class="profile-notes" ${mine?'':'readonly'} placeholder="${mine?'Что ищешь в аниме, что бесит...':'Пока пусто'}" onchange="saveProfileNotes(this.value)">${esc(p.notes)}</textarea>
+    </div>`;
+  }).join('')}</div>`;
+}
+function togglePG(type,i){
+  if(!me)return;
+  const g=(type.endsWith('Genres')?GENRES_S:THEMES_S)[i];
+  const list=store.profiles[me][type];
+  commit({[`profiles/${me}/${type}`]:list.includes(g)?list.filter(x=>x!==g):[...list,g]});
+}
+function saveProfileNotes(v){if(!me)return;commit({[`profiles/${me}/notes`]:v},{kind:'profile',text:'обновил пожелания в профиле'})}
+
+// ─── Аналитика ───────────────────────────────────────────────
+function computeGenreStats(list,uid){
+  const by={};
+  list.forEach(a=>[...a.genres,...a.themes].forEach(g=>{(by[g]=by[g]||{sum:0,count:0});by[g].sum+=a.u[uid].rating;by[g].count++}));
+  return Object.entries(by).filter(([,v])=>v.count>=2).map(([g,v])=>({genre:g,avg:v.sum/v.count,count:v.count})).sort((a,b)=>b.avg-a.avg).slice(0,10);
+}
+function renderGenreBars(stats,cls){
+  if(!stats||!stats.length)return'<div style="color:var(--tm);font-size:12px">Недостаточно данных</div>';
+  return stats.map(s=>`<div class="bar-row"><span class="bar-label">${esc(s.genre)}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${(s.avg*10).toFixed(1)}%"></div></div><span class="bar-val">${s.avg.toFixed(1)}</span><span style="color:var(--td);font-size:10px;width:28px">×${s.count}</span></div>`).join('');
+}
+function computeCompatibility(both){
+  if(both.length<2)return{score:0,desc:'',avgDiff:0};
+  const avgDiff=both.reduce((s,a)=>s+Math.abs(a.u.kirill.rating-a.u.ilya.rating),0)/both.length;
+  const score=Math.max(0,Math.round(100-avgDiff*20));
+  const desc=score>=80?'Вкусы практически синхронизированы — почти всегда оба довольны.':score>=60?'Хорошая совместимость — большинство тайтлов заходят обоим.':score>=40?'Вкусы часто расходятся — ищите всеядные тайтлы.':'Вкусы сильно разные — почти каждый тайтл воспринимается по-разному.';
+  return{score,desc,avgDiff};
+}
+function renderTastePattern(both){
+  if(both.length<5)return'';
+  const mean=uid=>both.reduce((s,a)=>s+a.u[uid].rating,0)/both.length;
+  const kM=mean('kirill'),iM=mean('ilya'),by={};
+  both.forEach(a=>[...a.genres,...a.themes].forEach(g=>{(by[g]=by[g]||{k:[],i:[]});by[g].k.push(a.u.kirill.rating-kM);by[g].i.push(a.u.ilya.rating-iM)}));
+  const avg=x=>x.reduce((s,d)=>s+d,0)/x.length;
+  const stats=Object.entries(by).filter(([,v])=>v.k.length>=3).map(([g,v])=>({genre:g,count:v.k.length,kDev:avg(v.k),iDev:avg(v.i),gap:avg(v.k)-avg(v.i)}));
+  const kF=stats.filter(s=>s.gap>=.8).sort((a,b)=>b.gap-a.gap).slice(0,5);
+  const iF=stats.filter(s=>s.gap<=-.8).sort((a,b)=>a.gap-b.gap).slice(0,5);
+  const common=stats.filter(s=>Math.abs(s.gap)<.5&&s.count>=4&&s.kDev>=0&&s.iDev>=0).sort((a,b)=>(b.kDev+b.iDev)-(a.kDev+a.iDev)).slice(0,5);
+  if(!kF.length&&!iF.length&&!common.length)return'';
+  const col=(title,sub,color,bg,items,fmt)=>items.length?`<div><div style="font-size:11px;color:${color};margin-bottom:6px;font-weight:500">${title}</div><div style="font-size:10px;color:var(--tm);margin-bottom:6px">${sub}</div>${items.map(s=>`<div style="padding:4px 8px;background:${bg};border-radius:4px;margin-bottom:3px;font-size:11px;display:flex;justify-content:space-between"><span>${esc(s.genre)}</span><span style="color:var(--tm)">${fmt(s)}</span></div>`).join('')}</div>`:'';
+  return`<div class="a-card analytics-full">
+    <div class="a-title">🎭 Паттерн вкусов <span class="a-title-sub">относительно своей средней оценки у каждого</span></div>
+    <div style="font-size:11px;color:var(--tm);margin-bottom:10px">На общих тайтлах Кирилл в среднем ставит <strong style="color:var(--k-col)">${kM.toFixed(1)}</strong>, Илья — <strong style="color:var(--i-col)">${iM.toFixed(1)}</strong>.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+      ${col('✓ Безопасная зона','обоим заходит выше среднего','var(--gr)','rgba(43,207,150,.08)',common,s=>'×'+s.count)}
+      ${col('Кирилл ценит больше','Кирилл поднимает, Илья опускает','var(--k-col)','rgba(123,108,245,.08)',kF,s=>'Δ+'+s.gap.toFixed(1))}
+      ${col('Илья ценит больше','Илья поднимает, Кирилл опускает','var(--i-col)','rgba(74,158,255,.08)',iF,s=>'Δ+'+(-s.gap).toFixed(1))}
+    </div>
+  </div>`;
+}
+function renderAnalytics(){
+  const L=live();
+  if(!L.some(a=>rated(a,'kirill')||rated(a,'ilya')))return'<div class="empty">Оцените хотя бы пару тайтлов — появится аналитика</div>';
+  const both=L.filter(a=>rated(a,'kirill')&&rated(a,'ilya'));
+  const compat=computeCompatibility(both);
+  const gs=uid=>{const r=L.filter(a=>rated(a,uid));return r.length>=3?computeGenreStats(r,uid):null};
+  const perfect=both.filter(a=>a.u.kirill.rating>=8&&a.u.ilya.rating>=8).sort((a,b)=>(b.u.kirill.rating+b.u.ilya.rating)-(a.u.kirill.rating+a.u.ilya.rating));
+  const mism=both.filter(a=>Math.abs(a.u.kirill.rating-a.u.ilya.rating)>=3).sort((a,b)=>Math.abs(b.u.kirill.rating-b.u.ilya.rating)-Math.abs(a.u.kirill.rating-a.u.ilya.rating));
+  const pairRow=(a,extra)=>`<div class="compat-row"><span class="compat-title">${esc(a.title)}</span><span class="compat-scores"><span class="score-k">К ${a.u.kirill.rating}</span><span class="score-i">И ${a.u.ilya.rating}</span>${extra}</span></div>`;
+  const total=L.length,cnt=f=>L.filter(f).length,pct=v=>total?(v/total*100).toFixed(0):0;
+  const prog=[['Оба посмотрели',cnt(a=>SEEN.has(a.u.kirill.status)&&SEEN.has(a.u.ilya.status)),'k'],['Смотрим сейчас',cnt(a=>UIDS.some(k=>ACTIVE.has(a.u[k].status))),'i'],['Кирилл не видел',cnt(a=>UNSEEN.has(a.u.kirill.status)),'go'],['Илья не видел',cnt(a=>UNSEEN.has(a.u.ilya.status)),'go'],['Кто-то бросил',cnt(a=>UIDS.some(k=>NOPE.has(a.u[k].status))),'re']];
+  const bg={k:'',i:'',go:'background:linear-gradient(90deg,#f0aa2e,#f0c070)',re:'background:linear-gradient(90deg,#f05050,#f08080)'};
+  // Зависло: один нашёл — второй не досмотрел или не начал
+  const stuck=UIDS.map(giver=>{
+    const taker=other(giver);
+    const items=L.filter(a=>a.foundBy===giver).map(a=>{
+      const t=a.u[taker];
+      if(NOPE.has(t.status))return{a,why:ST[t.status].l+(t.comment?' · '+t.comment:''),c:'var(--re)'};
+      if(UNSEEN.has(t.status)&&rated(a,giver)&&a.u[giver].rating>=8)return{a,why:'ещё не начал',c:'var(--go)'};
+      return null;
+    }).filter(Boolean);
+    return{giver,taker,items};
+  });
+  const genreCard=uid=>{const s=gs(uid);return`<div class="a-card"><div class="a-title">🎨 Жанры: ${USERS[uid].name} <span class="a-title-sub">средняя оценка, мин. 2 тайтла</span></div>${renderGenreBars(s,USERS[uid].cls)}</div>`};
+  return`<div class="analytics-grid">
+    <div class="a-card"><div class="a-title">🎯 Совместимость <span class="a-title-sub">по ${both.length} тайтлам, которые оценили оба</span></div>
+      ${both.length>=2?`<div class="compat-big"><span class="compat-num">${compat.score}</span><span class="compat-max">/ 100</span></div><div class="compat-desc">${compat.desc}<br>Средняя разница в оценках: <strong style="color:var(--tx)">${compat.avgDiff.toFixed(1)}</strong> балла</div>`:'<div style="color:var(--tm);font-size:12px">Нужно минимум 2 тайтла с оценками обоих</div>'}
+    </div>
+    <div class="a-card"><div class="a-title">📊 Прогресс</div>
+      ${prog.map(([l,v,c])=>`<div class="bar-row"><span class="bar-label">${l}</span><div class="bar-track"><div class="bar-fill ${c==='k'||c==='i'?c:''}" style="width:${pct(v)}%;${bg[c]}"></div></div><span class="bar-val">${v}</span></div>`).join('')}
+    </div>
+    ${genreCard('kirill')}${genreCard('ilya')}
+    ${perfect.length?`<div class="a-card"><div class="a-title">💎 Идеальные совпадения <span class="a-title-sub">оба 8+</span></div>${perfect.slice(0,8).map(a=>pairRow(a,'<span class="score-match">оба 👍</span>')).join('')}</div>`:''}
+    ${mism.length?`<div class="a-card"><div class="a-title">⚠️ Расхождения <span class="a-title-sub">разница 3+</span></div>${mism.slice(0,8).map(a=>{const d=a.u.kirill.rating-a.u.ilya.rating;return pairRow(a,`<span class="score-diff">${d>0?'К +'+d:'И +'+(-d)}</span>`)}).join('')}</div>`:''}
+    ${renderTastePattern(both)}
+    ${stuck.some(s=>s.items.length)?`<div class="a-card analytics-full"><div class="a-title">🚧 Советы, которые зависли <span class="a-title-sub">один нашёл — второй бросил или ещё не начал</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+      ${stuck.map(s=>`<div><div style="font-size:11px;color:var(--tm);margin-bottom:6px">${USERS[s.giver].name} → ${USERS[s.taker].name} · ${s.items.length}</div>${s.items.map(x=>`<div class="dropout-item"><span class="dropout-title">${esc(x.a.title)}${rated(x.a,s.giver)?` <span style="color:var(--tm);font-size:10px">(${USERS[s.giver].av}: ${x.a.u[s.giver].rating})</span>`:''}</span><span class="dropout-why" style="color:${x.c};max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(x.why)}">${esc(x.why)}</span></div>`).join('')||'<div style="font-size:11px;color:var(--td)">чисто</div>'}</div>`).join('')}
+      </div></div>`:''}
+  </div>`;
+}
+
+// ─── Инструменты ─────────────────────────────────────────────
+function dataDoctor(){
+  const L=live(),by=new Map(),dup=[];
+  L.forEach(a=>{const k=norm(a.title);if(by.has(k))dup.push([by.get(k),a]);else by.set(k,a);if(a.malId){const m='#'+a.malId;if(by.has(m)&&by.get(m)!==a)dup.push([by.get(m),a]);else by.set(m,a)}});
+  return{dup,missingMeta:L.filter(a=>!a.malId||!a.poster),noGenres:L.filter(a=>!a.genres.length&&!a.themes.length),
+    noRating:UIDS.map(k=>L.filter(a=>SEEN.has(a.u[k].status)&&a.u[k].rating==null))};
+}
+function aiPrompt(){
+  const L=live();
+  const fmt=a=>`${a.title} (К ${rated(a,'kirill')?a.u.kirill.rating:'—'}, И ${rated(a,'ilya')?a.u.ilya.rating:'—'})`;
+  const both=L.filter(a=>rated(a,'kirill')&&rated(a,'ilya'));
+  const top=both.filter(a=>a.u.kirill.rating>=8&&a.u.ilya.rating>=8).sort((a,b)=>pairScore(b)-pairScore(a)).slice(0,12).map(fmt).join('; ');
+  const kOnly=both.filter(a=>a.u.kirill.rating-a.u.ilya.rating>=3).slice(0,6).map(fmt).join('; ');
+  const iOnly=both.filter(a=>a.u.ilya.rating-a.u.kirill.rating>=3).slice(0,6).map(fmt).join('; ');
+  const bad=L.filter(a=>UIDS.some(k=>NOPE.has(a.u[k].status))).slice(0,10).map(a=>`${a.title} — ${UIDS.filter(k=>NOPE.has(a.u[k].status)).map(k=>USERS[k].name+': '+ST[a.u[k].status].l.toLowerCase()+(a.u[k].comment?` («${a.u[k].comment.slice(0,70)}»)`:'')).join(', ')}`).join('; ');
+  const wish=uid=>store.profiles[uid].notes?`${USERS[uid].name} о себе: «${store.profiles[uid].notes.trim()}»`:'';
+  return`Ты — рекомендательная система для общей аниме-базы двух друзей, Кирилла и Ильи. Они на равных: оба находят тайтлы и советуют их друг другу. В JSON у каждого тайтла общие поля (жанры, темы, данные MAL) и личные u.kirill / u.ilya: status, rating, comment.
+
+Задача: предложи 10 аниме, которых нет в базе, чтобы смотреть вместе. Для каждого: почему зайдёт Кириллу, почему Илье, в чём риск и по какой серии станет ясно — смотреть дальше или бросать.
+
+Общий эталон (оба 8+): ${top||'пока мало данных'}.
+Кириллу зашло сильнее, чем Илье: ${kOnly||'—'}.
+Илье зашло сильнее, чем Кириллу: ${iOnly||'—'}.
+Брошено / не зашло: ${bad||'—'}.
+${[wish('kirill'),wish('ilya')].filter(Boolean).join('\n')}
+
+Формат: название / почему Кириллу / почему Илье / риск / вердикт.`;
+}
+function copyText(id){
+  const el=$(id);if(!el)return;
+  const v=el.value||el.textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Скопировано')).catch(()=>{if(el.select){el.select();document.execCommand('copy');toast('Скопировано')}});
+}
+function renderTools(){
+  const d=dataDoctor(),top=jointCandidates().slice(0,6),backups=getBackups(),trash=Object.values(store.anime).filter(a=>a.deleted).sort((a,b)=>(b.deletedAt||0)-(a.deletedAt||0));
+  const row=(n,label,color='var(--go)')=>`<div class="issue-row"><b style="color:${n?'var(--tx)':'var(--gr)'}">${n}</b><span>${label}</span><span style="margin-left:auto;color:${n?color:'var(--gr)'}">${n?'проверить':'ок'}</span></div>`;
+  return`<div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-title">📥 Импорт с Шикимори</div>
+      <div class="tool-sub">Шикимори → профиль → Настройки → Список → «Экспорт» (JSON). Загрузи файл — статусы, оценки и серии лягут в личные поля выбранного человека. Совпадения ищутся по MAL ID и названию, остальное добавится новыми тайтлами.</div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <span style="font-size:11px;color:var(--tm)">Чей список:</span>
+        <select class="sel" id="shiki-who">${UIDS.map(k=>`<option value="${k}" ${k===me?'selected':''}>${USERS[k].name}</option>`).join('')}</select>
+        <button class="btn btn-primary btn-sm" onclick="$('imp-shiki').click()">Выбрать файл…</button>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-title">🧰 Доктор базы</div>
+      <div class="tool-sub">Дубли, пустые метаданные и забытые оценки.</div>
+      ${row(d.dup.length,'возможных дублей')}
+      ${row(d.missingMeta.length,'без MAL/постера')}
+      ${row(d.noGenres.length,'без жанров и тем')}
+      ${UIDS.map((k,i)=>row(d.noRating[i].length,`посмотрено ${k==='kirill'?'Кириллом':'Ильёй'} без оценки`)).join('')}
+      ${d.dup.length?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--tm);font-size:11px">Показать дубли</summary><div style="margin-top:6px;font-size:11px;color:var(--tm);line-height:1.8">${d.dup.slice(0,20).map(([a,b])=>`• ${esc(a.title)} ⇄ ${esc(b.title)}`).join('<br>')}</div></details>`:''}
+      <div class="mini-actions"><button class="btn btn-sm" onclick="setTab('sync')">Подтянуть данные</button></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-title">🧠 Запрос для ИИ</div>
+      <div class="tool-sub">Скопируй и кинь в чат вместе с JSON (вкладка «Синхра» → «Скачать JSON») — получишь рекомендации вне базы.</div>
+      <textarea id="ai-prompt" class="ai-box">${esc(aiPrompt())}</textarea>
+      <div class="mini-actions"><button class="btn btn-primary btn-sm" onclick="copyText('ai-prompt')">Скопировать</button><button class="btn btn-sm" onclick="exportFile()">Скачать JSON</button></div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-title">📌 Очередь вечера</div>
+      <div class="tool-sub">Топ кандидатов на двоих из базы.</div>
+      ${top.length?top.map(({a,score,why})=>`<div class="w-row">${wPoster(a)}<div class="w-info"><div class="w-name">${esc(a.title)} <span class="score-pill" style="font-size:11px">${score>0?'+':''}${score}</span></div>${whyTags(why)}<div class="mini-actions"><button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим ▶</button><button class="btn btn-sm" onclick="setPriority('${a.id}',${(a.priority||0)+1})">+ приоритет</button></div></div></div>`).join(''):'<div class="empty">Кандидатов нет 😄</div>'}
+    </div>
+    <div class="tool-card">
+      <div class="tool-title">🗑 Корзина <span style="font-size:11px;color:var(--tm);font-weight:400">${trash.length}</span></div>
+      <div class="tool-sub">Убранное из списка. Видно обоим, любой может вернуть.</div>
+      ${trash.length?trash.slice(0,30).map(a=>`<div class="issue-row"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.title)}</span><span style="color:var(--td);font-size:10px">${a.deletedBy?USERS[a.deletedBy]?.name:''} ${ago(a.deletedAt)}</span><button class="btn btn-sm" onclick="restoreAnime('${a.id}')">Вернуть</button><button class="btn btn-sm btn-danger" onclick="purgeAnime('${a.id}')" title="Удалить насовсем">✕</button></div>`).join(''):'<div style="font-size:11px;color:var(--td)">Пусто</div>'}
+    </div>
+    <div class="tool-card">
+      <div class="tool-title">🛟 Бэкапы в браузере</div>
+      <div class="tool-sub">Делаются сами перед заменой базы, импортом и подключением к комнате (хранятся последние 3). JSON-файл надёжнее — качай иногда.</div>
+      ${backups.length?backups.map((b,i)=>`<div class="issue-row"><b>${Object.keys(b.anime||{}).length}</b><span>${new Date(b.at).toLocaleString('ru-RU')} · ${esc(b.reason||'')}</span><button class="btn btn-sm" style="margin-left:auto" onclick="restoreBackup(${i})">Откатить</button></div>`).join(''):'<div style="font-size:11px;color:var(--td)">Пока нет</div>'}
+      <div class="mini-actions"><button class="btn btn-sm" onclick="makeBackup('вручную');toast('Бэкап сохранён');render()">Сделать бэкап сейчас</button></div>
+    </div>
+  </div>`;
+}
+
+// ─── Синхра, экспорт ─────────────────────────────────────────
+const CLAUDE_NOTE='АнимеБаза v6 — общая база аниме двух друзей, Кирилла и Ильи. Они на равных: оба находят тайтлы и советуют их друг другу. У каждого тайтла общие поля: название, жанры и темы по системе Шикимори, данные MyAnimeList (year, type, episodes, malScore, malId, poster), franchise, note (общая заметка — правят оба; в старых записях там вперемешку слова обоих), sourceUrl (где смотреть), priority 0–5 (приоритет совместного просмотра), foundBy — кто нашёл (kirill / ilya / both / пусто — независимо). Личные поля каждого — в u.kirill и u.ilya: status (none — не видел, planned — в планах, watching, rewatching, completed, rewatch_planned — хочет пересмотреть, on_hold, dropped — бросил, skip — не интересно), rating 1–10 (при статусе none/planned это ожидание, а не оценка), ep — серия, на которой остановился, comment — личный комментарий. В profiles — любимые и нелюбимые жанры и темы каждого и пожелания своими словами. Используй для рекомендаций обоим: совпадающие высокие оценки — эталон общего вкуса, комментарии — что именно зашло или раздражало; предлагай тайтлы, которых нет в базе.';
+function exportFile(){
+  const L=live();
+  const avg=uid=>{const r=L.filter(a=>rated(a,uid));return r.length?+(r.reduce((s,a)=>s+a.u[uid].rating,0)/r.length).toFixed(1):null};
+  const data={_claude_note:CLAUDE_NOTE,_version:APP_VER,exportedAt:new Date().toISOString(),
+    _stats:{total:L.length,bothRated:L.filter(a=>rated(a,'kirill')&&rated(a,'ilya')).length,kirillUnseen:L.filter(a=>UNSEEN.has(a.u.kirill.status)).length,ilyaUnseen:L.filter(a=>UNSEEN.has(a.u.ilya.status)).length,avgKirill:avg('kirill'),avgIlya:avg('ilya')},
+    anime:L.map(a=>{const o={...a};['deleted','deletedBy','deletedAt'].forEach(k=>delete o[k]);return o}),
+    profiles:store.profiles};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),el=document.createElement('a');
+  el.href=url;el.download=`аниме-база-v6-${new Date().toISOString().slice(0,10)}.json`;el.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('Файл скачан!');
+}
+function renderSync(){
+  const cfg=getCfg(),room=getRoom(),isFile=location.protocol==='file:';
+  const missing=live().filter(a=>!a.poster||!a.malId).length;
+  let main='';
+  if(!cfg){
+    main=`<div class="sync-card" style="grid-column:1/-1">
+      <div class="sync-icon">🔗</div><div class="sync-title">Общая база: подключение Firebase</div>
+      <div class="sync-desc">Один раз (делает кто-то один, обычно Кирилл). Бесплатно, без карты.</div>
+      <ol class="steps">
+        <li>Открой <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> → <b>Create a project</b> (имя любое, Google Analytics можно выключить).</li>
+        <li>Слева <b>Build → Realtime Database → Create Database</b>, регион любой (Europe — ближе), режим <b>Locked</b>.</li>
+        <li>Там же вкладка <b>Rules</b> → вставь правила ниже → <b>Publish</b>.</li>
+        <li>Шестерёнка → <b>Project settings</b> → внизу <b>Your apps</b> → значок <b>&lt;/&gt;</b> (Web) → любое имя, Hosting не нужен → скопируй объект <code>firebaseConfig</code> целиком.</li>
+        <li>Вставь его сюда и нажми «Сохранить».</li>
+      </ol>
+      <div class="f-label">Правила базы</div>
+      <div class="code" id="rules-box">${esc(FB_RULES)}</div>
+      <div class="mini-actions" style="margin-bottom:12px"><button class="btn btn-sm" onclick="copyText('rules-box')">Скопировать правила</button></div>
+      <div class="f-label">firebaseConfig</div>
+      <textarea class="ai-box" id="cfg-text" style="min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:11px" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;...&quot;,&#10;  authDomain: &quot;...&quot;,&#10;  databaseURL: &quot;https://...firebasedatabase.app&quot;,&#10;  ...&#10;};"></textarea>
+      <div class="mini-actions"><button class="btn btn-primary" onclick="saveCfg()">Сохранить конфиг</button></div>
+      <div class="sync-desc" style="margin:10px 0 0">Конфиг не секретный. Секрет — код комнаты: у кого он есть, тот видит и правит базу. Не публикуй ссылку-приглашение.</div>
+    </div>`;
+  }else if(!room){
+    main=`<div class="sync-card">
+      <div class="sync-icon">✨</div><div class="sync-title">Создать общую базу</div>
+      <div class="sync-desc">Твоя текущая база (${live().length} тайтлов) зальётся в облако, и появится ссылка-приглашение для друга.${!live().length?'<br><b style="color:var(--go)">Сейчас база пустая — сначала перенеси старую (вкладка «Список»).</b>':''}</div>
+      <button class="btn btn-primary" onclick="createRoom()">Создать и получить ссылку</button>
+    </div>
+    <div class="sync-card">
+      <div class="sync-icon">🚪</div><div class="sync-title">Войти по коду или ссылке</div>
+      <div class="sync-desc">Друг уже создал базу? Вставь ссылку-приглашение или код комнаты. Твоя локальная база сохранится в бэкап и заменится общей.</div>
+      <input class="f-input" id="room-code" placeholder="https://...#join=... или код" style="margin-bottom:8px">
+      <button class="btn btn-primary" onclick="joinRoom()">Подключиться</button>
+    </div>
+    <div class="sync-card" style="grid-column:1/-1;padding:10px 16px"><div class="sync-desc" style="margin:0">Firebase: <b style="color:var(--tx)">${esc(cfg.projectId||cfg.databaseURL)}</b> ${BUILTIN_FB_CONFIG&&!lsGet(LS.cfg)?'(встроенный)':`· <a href="#" style="color:var(--tm)" onclick="forgetCfg();return false">забыть конфиг</a>`}</div></div>`;
+  }else{
+    const link=inviteLink(),f=friendPresence();
+    main=`<div class="sync-card" style="grid-column:1/-1">
+      <div class="sync-icon">🔗</div><div class="sync-title">Общая база подключена</div>
+      ${fb.state==='error'?`<div class="warn">Ошибка: ${esc(fb.err||'')}. Проверь правила базы в Firebase и интернет.</div>`:''}
+      ${fb.emptyRoom&&fb.state==='on'?`<div class="warn">В этой комнате пока нет базы. Если код верный и ты создаёшь её первым — залей свою.<div class="mini-actions"><button class="btn btn-sm btn-primary" onclick="uploadLocalToRoom()">Залить мою базу (${live().length})</button></div></div>`:''}
+      <div class="sync-desc">
+        Состояние: <b style="color:var(--tx)">${fb.connected?'онлайн':fb.state==='connecting'?'подключаюсь':'офлайн'}</b>${outbox.length?` · ждут отправки: ${outbox.length}`:''}<br>
+        ${me?`${USERS[other(me)].name}: <b style="color:var(--tx)">${f||'ещё не заходил'}</b><br>`:''}
+        Любая правка сразу уходит другу; одновременные правки разных полей не мешают друг другу.
+      </div>
+      <div class="f-label">Ссылка-приглашение${BUILTIN_FB_CONFIG?'':' (внутри и конфиг Firebase)'}</div>
+      <div class="code" id="invite-box">${esc(link)}</div>
+      ${isFile?'<div class="warn" style="margin-top:8px">Ты открыл файл с диска — такая ссылка у друга не откроется. Давай ему адрес сайта (GitHub Pages) с тем же хвостом <code>#join=...</code>.</div>':''}
+      <div class="mini-actions"><button class="btn btn-primary btn-sm" onclick="copyText('invite-box')">Скопировать ссылку</button><button class="btn btn-sm btn-danger" onclick="leaveRoom()">Отключиться</button></div>
+    </div>`;
+  }
+  return`<div class="sync-grid">${main}
+    <div class="sync-card"><div class="sync-icon">⬇</div><div class="sync-title">Скачать JSON</div><div class="sync-desc">Вся база файлом: на всякий случай или чтобы скормить ИИ за рекомендациями.</div><button class="btn btn-primary" style="width:100%" onclick="exportFile()">Скачать аниме-база-v6.json</button></div>
+    <div class="sync-card"><div class="sync-icon">⬆</div><div class="sync-title">Загрузить JSON</div><div class="sync-desc">Файл любой версии (v2–v6) заменит базу${room?' — у обоих':''}. Текущая уйдёт в бэкап.</div><button class="btn" style="width:100%" onclick="$('imp').click()">Выбрать файл…</button></div>
+    <div class="sync-card" style="grid-column:1/-1;border-color:${missing?'var(--go)':'var(--b1)'}">
+      <div class="sync-icon">🖼️</div><div class="sync-title">Подтянуть постеры и данные</div>
+      <div class="sync-desc">С Шикимори (если он недоступен — с MyAnimeList через Jikan): постер, год, тип, число серий, оценка, жанры и темы (если пустые). Ищет по русскому названию, ~0.7 с на тайтл; у кого уже есть ID — одним запросом. Первый результат может промахнуться — поправишь кликом по постеру. <strong style="color:var(--tx)">Без данных: ${missing} из ${live().length}</strong></div>
+      <div id="bulk-progress-wrap" style="display:none;margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px"><span id="bulk-status">Подготовка…</span><span id="bulk-count" style="font-family:'Syne',sans-serif;color:var(--put)">0/0</span></div>
+        <div class="bar-track" style="height:8px"><div id="bulk-bar" class="bar-fill k" style="width:0%;transition:width .2s"></div></div>
+        <div id="bulk-current" style="font-size:10px;color:var(--tm);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+      </div>
+      <button id="bulk-btn" class="btn btn-primary" ${missing?'':'disabled'} onclick="bulkFetchMeta()">${missing?`Найти данные для ${missing} тайтлов`:'Всё уже подтянуто ✓'}</button>
+      <div id="bulk-report" style="margin-top:10px">${lastBulkReport}</div>
+    </div>
+  </div>
+  <div class="claude-note"><strong>Как получить рекомендации от Клода:</strong> скачай JSON, прикрепи в новом чате и напиши «вот наша база, посоветуй что посмотреть вдвоём». В файле есть пояснение для ИИ, а в «Инструментах» — готовый запрос.</div>`;
+}
+
+// ─── Старт ───────────────────────────────────────────────────
+if(sessionStorage.getItem('ab6_joining')){fb.joining=true;sessionStorage.removeItem('ab6_joining')}
+render();
+if(!me)renderOnboarding();
+startSync();
+setInterval(()=>{if(!isEditing()&&(ui.tab==='feed'))scheduleRender();updateSyncPill()},60000);
+</script>
+</body>
+</html>
