@@ -5,259 +5,372 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>АнимеБаза</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('ab6_theme');if(t)document.documentElement.dataset.theme=t;var z=+localStorage.getItem('ab6_zoom');if(z>1)document.documentElement.style.zoom=z}catch(e){}</script>
 <style>
+/* ─── Тема ────────────────────────────────────────────────────
+   Цвета подобраны с запасом по контрасту (текст ≥ 7:1, второстепенный ≥ 4.5:1).
+   Размер всего интерфейса меняется кнопкой «Aa» (zoom на <html>), тема — кнопкой ☀/☾. */
 :root{
-  --bg:#0c0c16;--s1:#121220;--s2:#1a1a2c;--s3:#222236;
-  --b1:#252538;--b2:#333350;
-  --tx:#dcdcf0;--tm:#7878a0;--td:#44445a;
-  --pu:#7b6cf5;--pu2:#2e2860;--put:#b8b0ff;
-  --go:#f0aa2e;--gr:#2bcf96;--bl:#4a9eff;--re:#f05050;
-  --grd:#082a1c;--bld:#0a1e38;--red:#2a0c0c;
-  --k-col:#b8b0ff;--i-col:#7dd4fc;
-  --r:10px;--rs:6px;
+  --bg:#0d0e1a;--s1:#171a2e;--s2:#20243d;--s3:#2c3150;
+  --b1:#363b60;--b2:#4d5385;
+  --tx:#f5f5fc;--tm:#c3c6de;--td:#9a9ec0;
+  --pu:#ff7aa8;--on-pu:#22060f;--pu2:#45213d;--put:#ffc4da;
+  --go:#ffc05c;--gr:#4fe3ab;--bl:#73b8ff;--re:#ff7272;
+  --grd:#0f3326;--bld:#10304a;--red:#3a1418;
+  --k-col:#bfa9ff;--k-bg:#33295c;--i-col:#72e2ff;--i-bg:#11384c;
+  --th-col:#8ce8c4;--th-bg:#103328;--th-b:#21604a;
+  --st-none:#a9adc8;--st-planned:#ffc05c;--st-try:#4fe0f0;--st-watching:#73b8ff;--st-rewatching:#bfa9ff;
+  --st-completed:#4fe3ab;--st-rewatch:#ff8fbc;--st-hold:#aab8d4;--st-dropped:#ff7272;--st-skip:#ffa45c;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --r:16px;--rs:10px;
+  --font:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --head:'Unbounded','Onest',system-ui,sans-serif;
+  color-scheme:dark;
+}
+[data-theme=light]{
+  --bg:#f3f0ea;--s1:#ffffff;--s2:#f5f2fa;--s3:#e7e2f0;
+  --b1:#d5cfe2;--b2:#aaa2c2;
+  --tx:#15121e;--tm:#3d384f;--td:#5d5872;
+  --pu:#c8175c;--on-pu:#ffffff;--pu2:#fbe1ec;--put:#8c0d40;
+  --go:#9a5800;--gr:#08724b;--bl:#1d5cbf;--re:#c22626;
+  --grd:#dcf3e8;--bld:#dceeff;--red:#fde3e3;
+  --k-col:#5a3ccf;--k-bg:#e9e2ff;--i-col:#05698c;--i-bg:#d6f0fa;
+  --th-col:#0b5e45;--th-bg:#ddf3ea;--th-b:#9ed3bf;
+  --st-none:#5d5872;--st-planned:#8f5200;--st-try:#00727f;--st-watching:#1d5cbf;--st-rewatching:#5a3ccf;
+  --st-completed:#08724b;--st-rewatch:#b0185e;--st-hold:#4a5a78;--st-dropped:#c22626;--st-skip:#a54700;
+  --shadow:0 6px 20px rgba(40,30,70,.10);
+  color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.6;min-height:100vh;background-image:radial-gradient(circle at 15% 15%,#1a1040 0%,transparent 45%),radial-gradient(circle at 85% 85%,#0a1828 0%,transparent 45%)}
-.wrap{max-width:1000px;margin:0 auto;padding:22px 18px 60px}
-.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--b1);gap:10px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-icon{font-size:24px}
-.logo-text{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;color:var(--tx)}
-.logo-sub{font-size:10px;color:var(--tm);margin-top:-1px}
-.hdr-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 11px;border-radius:20px;border:1px solid var(--b1);background:var(--s1);color:var(--tm);cursor:pointer;font-family:inherit;white-space:nowrap}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--font);font-size:16px;line-height:1.55;min-height:100vh;background-image:radial-gradient(900px 500px at 10% -10%,rgba(255,122,168,.13),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(114,226,255,.10),transparent 60%);background-attachment:fixed}
+[data-theme=light] body{background-image:radial-gradient(900px 500px at 10% -10%,rgba(200,23,92,.07),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(5,105,140,.07),transparent 60%)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pu);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 70px}
+
+/* Шапка */
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{font-size:30px;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--pu),#8f6bff);box-shadow:0 6px 20px rgba(255,122,168,.3)}
+.logo-text{font-family:var(--head);font-size:22px;font-weight:700;color:var(--tx);letter-spacing:-.01em;line-height:1.2}
+.logo-sub{font-size:14px;color:var(--tm)}
+.hdr-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--b1);background:var(--s1);color:var(--tm);cursor:pointer;font-family:inherit;white-space:nowrap;transition:border-color .15s,color .15s}
 .pill:hover{border-color:var(--b2);color:var(--tx)}
-.pill b{color:var(--tx);font-weight:500}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--td);flex-shrink:0}
-.dot.on{background:var(--gr);box-shadow:0 0 6px var(--gr)}.dot.off{background:var(--re)}.dot.wait{background:var(--go)}
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:20px}
-.stat{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:10px 12px}
-.stat-label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--tx)}
-.tabs-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px}
-.tabs{display:flex;gap:3px;background:var(--s1);padding:3px;border-radius:var(--r);border:1px solid var(--b1)}
-.tab-btn{padding:5px 13px;border:none;background:transparent;color:var(--tm);border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
-.tab-btn.active{background:var(--pu2);color:var(--put)}
-.tab-btn:hover:not(.active){color:var(--tx)}
-.tab-count{display:inline-block;min-width:16px;padding:0 5px;margin-left:5px;border-radius:10px;background:var(--go);color:#1a1000;font-size:10px;font-weight:700;line-height:16px;text-align:center}
-.btn{padding:6px 13px;border:1px solid var(--b2);background:transparent;color:var(--tx);border-radius:var(--rs);cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
-.btn:hover{background:var(--s2)}
-.btn:disabled{opacity:.4;cursor:default}
-.btn-primary{background:var(--pu);border-color:var(--pu);color:#fff;font-weight:500}
-.btn-primary:hover{background:#6558e0;border-color:#6558e0}
-.btn-sm{padding:3px 9px;font-size:11px}
-.btn-ghost{border-color:transparent}.btn-ghost:hover{background:var(--s2);border-color:var(--b1)}
+.pill b{color:var(--tx);font-weight:600}
+.pill.icon{width:40px;padding:0;justify-content:center;font-size:17px;font-weight:700;color:var(--tx)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--td);flex-shrink:0}
+.dot.on{background:var(--gr);box-shadow:0 0 8px var(--gr)}.dot.off{background:var(--re)}.dot.wait{background:var(--go)}
+
+/* Сводка */
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.stat{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:12px 14px}
+.stat{display:flex;flex-direction:column;justify-content:space-between}
+.stat-label{font-size:14px;color:var(--tm);margin-bottom:2px;line-height:1.3;overflow-wrap:anywhere}
+.stat-val{font-family:var(--head);font-size:26px;font-weight:700;color:var(--tx);line-height:1.25}
+
+/* Вкладки и кнопки */
+.tabs-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.tabs{display:flex;gap:4px;background:var(--s1);padding:5px;border-radius:14px;border:1.5px solid var(--b1)}
+.tab-btn{min-height:42px;padding:8px 16px;border:none;background:transparent;color:var(--tm);border-radius:10px;cursor:pointer;font-size:16px;font-weight:500;font-family:inherit;transition:background .15s,color .15s;white-space:nowrap}
+.tab-btn.active{background:var(--pu);color:var(--on-pu);font-weight:700}
+.tab-btn:hover:not(.active){color:var(--tx);background:var(--s2)}
+.tab-count{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--go);color:#1a1000;font-size:13px;font-weight:700;line-height:22px;text-align:center}
+.btn{min-height:42px;padding:8px 16px;border:1.5px solid var(--b2);background:var(--s1);color:var(--tx);border-radius:var(--rs);cursor:pointer;font-size:15px;font-weight:500;font-family:inherit;transition:background .15s,border-color .15s;white-space:nowrap}
+.btn:hover{background:var(--s2);border-color:var(--tm)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-primary{background:var(--pu);border-color:var(--pu);color:var(--on-pu);font-weight:700}
+.btn-primary:hover{background:var(--pu);border-color:var(--tx);filter:brightness(1.07)}
+.btn-sm{min-height:36px;padding:5px 12px;font-size:14px}
+.btn-ghost{border-color:transparent;background:transparent}.btn-ghost:hover{background:var(--s2);border-color:var(--b1)}
 .btn-danger{color:var(--re)}.btn-danger:hover{background:var(--red);border-color:var(--re)}
-.filter-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.search-input{padding:6px 11px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;width:185px;outline:none;transition:border-color .15s}
+
+/* Фильтры */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search-input{min-height:44px;padding:9px 14px;background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:16px;font-family:inherit;width:240px;outline:none;transition:border-color .15s}
 .search-input:focus{border-color:var(--pu)}
 .search-input::placeholder{color:var(--td)}
-.sel{padding:6px 9px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;outline:none}
-.chip{padding:3px 11px;border:1px solid var(--b1);background:transparent;color:var(--tm);border-radius:20px;cursor:pointer;font-size:11px;font-family:'DM Sans',sans-serif;transition:all .15s}
-.chip.active{background:var(--pu2);color:var(--put);border-color:var(--b2)}
-.chip:hover:not(.active){color:var(--tx)}
-.anime-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:13px 15px;margin-bottom:7px;transition:border-color .15s;display:flex;gap:12px;flex-wrap:wrap}
-.anime-card.is-new{border-color:rgba(240,170,46,.45)}
-.poster-picker{width:100%;margin-top:10px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--pu2)}
+.sel{min-height:44px;padding:8px 12px;background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:15px;font-family:inherit;cursor:pointer;outline:none}
+.chip{min-height:38px;padding:6px 14px;border:1.5px solid var(--b1);background:var(--s1);color:var(--tm);border-radius:999px;cursor:pointer;font-size:15px;font-weight:500;font-family:inherit;transition:all .15s}
+.chip.active{background:var(--pu2);color:var(--put);border-color:var(--pu)}
+.chip:hover:not(.active){color:var(--tx);border-color:var(--b2)}
+
+/* Карточка тайтла */
+.anime-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:16px;margin-bottom:12px;transition:border-color .15s;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;box-shadow:var(--shadow)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .anime-card:hover{border-color:var(--b2)}
-.card-poster{width:54px;height:78px;border-radius:var(--rs);object-fit:cover;flex-shrink:0;background:var(--s3);border:1px solid var(--b1)}
-.card-poster-ph{width:54px;height:78px;border-radius:var(--rs);flex-shrink:0;background:var(--s3);border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;color:var(--td);font-size:22px}
-.card-body{flex:1;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.anime-card.is-new{border-color:var(--go);box-shadow:0 0 0 1px var(--go),var(--shadow)}
+.poster-picker{width:100%;margin-top:10px;border-radius:var(--rs);overflow:hidden;border:1.5px solid var(--pu2)}
+.card-poster{width:84px;height:120px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--s3);border:1.5px solid var(--b1);display:block}
+.card-poster-ph{width:84px;height:120px;border-radius:12px;flex-shrink:0;background:var(--s3);border:1.5px solid var(--b1);display:flex;align-items:center;justify-content:center;color:var(--td);font-size:30px}
+.card-body{flex:1;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
 .card-info{flex:1;min-width:0}
-.card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.anime-title{font-weight:500;font-size:14px;color:var(--tx);text-decoration:none;border-bottom:1px dashed var(--b2)}
-.anime-title:hover{color:var(--put)}
-.anime-year{font-size:11px;color:var(--tm);font-family:'Syne',sans-serif}
-.intro-badge{font-size:10px;padding:1px 8px;border-radius:20px;background:var(--s3);color:var(--tm);border:1px solid var(--b1)}
-.intro-badge.k{background:var(--pu2);color:var(--put);border-color:var(--b2)}
-.intro-badge.i{background:var(--bld);color:var(--i-col);border-color:#1a3a5a}
-.intro-badge.both{background:rgba(43,207,150,.1);color:var(--gr);border-color:#1a5a3a}
-.new-pill{font-size:10px;padding:1px 7px;border-radius:20px;background:rgba(240,170,46,.14);color:var(--go);border:1px solid rgba(240,170,46,.4)}
-.card-users{display:flex;flex-direction:column;gap:3px;margin-bottom:5px}
-.user-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.u-av{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:9px;font-weight:700;flex-shrink:0}
-.u-av.k{background:var(--pu2);color:var(--k-col)}.u-av.i{background:var(--bld);color:var(--i-col)}
-.u-av.me{box-shadow:0 0 0 1px currentColor}
-.u-stars{font-size:11px;letter-spacing:.5px}
-.u-score{font-family:'Syne',sans-serif;font-size:11px;color:var(--tm);margin-right:4px;min-width:28px}
-.u-exp{font-size:10px;color:var(--tm);font-style:italic;margin-right:4px}
-.u-status{font-size:10px;padding:1px 7px;border-radius:20px}
-.st-sel{border:1px dashed rgba(255,255,255,.15);outline:none;cursor:pointer;font-family:inherit;appearance:none;-webkit-appearance:none;padding:1px 8px}
+.card-head{margin-bottom:4px}
+.card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.anime-title{font-family:var(--font);font-weight:700;font-size:19px;line-height:1.3;color:var(--tx);text-decoration:none}
+.anime-title:hover{color:var(--pu);text-decoration:underline;text-underline-offset:3px}
+.anime-year{font-size:15px;color:var(--tm)}
+.intro-badge{font-size:14px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--s3);color:var(--tm);border:1.5px solid var(--b1)}
+.intro-badge.k{background:var(--k-bg);color:var(--k-col);border-color:color-mix(in srgb,var(--k-col) 40%,transparent)}
+.intro-badge.i{background:var(--i-bg);color:var(--i-col);border-color:color-mix(in srgb,var(--i-col) 40%,transparent)}
+.intro-badge.both{background:var(--grd);color:var(--gr);border-color:color-mix(in srgb,var(--gr) 40%,transparent)}
+.new-pill{font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--go) 16%,transparent);color:var(--go);border:1.5px solid color-mix(in srgb,var(--go) 50%,transparent)}
+.card-users{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.user-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--s2);border-radius:12px;padding:6px 10px;border-left:4px solid var(--b2)}
+.user-row.k{border-left-color:var(--k-col)}.user-row.i{border-left-color:var(--i-col)}
+.u-av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--head);font-size:14px;font-weight:700;flex-shrink:0}
+.u-av.k{background:var(--k-bg);color:var(--k-col)}.u-av.i{background:var(--i-bg);color:var(--i-col)}
+.u-av.me{box-shadow:0 0 0 2px currentColor}
+.u-stars{font-size:14px;letter-spacing:1px}
+.u-score{display:inline-flex;align-items:baseline;gap:2px;font-family:var(--head);font-size:18px;font-weight:700;min-width:56px;color:var(--tx)}
+.u-score small{font-family:var(--font);font-size:13px;font-weight:500;color:var(--td)}
+.u-score.hi{color:var(--gr)}.u-score.mid{color:var(--go)}.u-score.lo{color:var(--re)}
+.u-exp{font-size:14px;color:var(--tm);font-style:italic;min-width:56px}
+.u-status{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;line-height:1.4}
+.st-sel{min-height:34px;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent);outline:none;cursor:pointer;font-family:inherit;appearance:none;-webkit-appearance:none;padding:4px 30px 4px 12px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important}
 .st-sel option{background:var(--s2);color:var(--tx)}
-.u-dash{font-size:11px;color:var(--td);margin-right:4px}
-.mal-score{font-size:10px;color:var(--go);font-family:'Syne',sans-serif;margin-left:6px}
-.genres-row{margin-bottom:4px}
-.gtag{display:inline-block;padding:1px 7px;border-radius:20px;background:var(--s3);color:var(--tm);border:1px solid var(--b1);font-size:10px;margin:1px}
-.gtag.theme{background:#082a1c;color:#7dd9b0;border-color:#1a5a3a}
-.gtag.clickable{cursor:pointer;transition:all .15s}
-.gtag.sel-on{background:var(--pu2);color:var(--put);border-color:var(--b2)}
-.gtag.neg-on{background:var(--red);color:#f09090;border-color:#5a2020}
-.gtag.th-on{background:#082a1c;color:#7dd9b0;border-color:#1a5a3a}
-.gtag.th-neg{background:#1a1008;color:#c09050;border-color:#504020}
-.reaction{font-size:11px;color:var(--tm);margin-top:3px;line-height:1.5}
-.reaction .u-av{width:15px;height:15px;font-size:8px;margin-right:4px;vertical-align:1px}
-.card-actions{display:flex;gap:3px;flex-shrink:0}
-.form-panel{background:var(--s1);border:1px solid var(--pu2);border-radius:var(--r);padding:16px;margin-bottom:14px}
-.form-title{font-size:13px;font-weight:500;color:var(--put);margin-bottom:14px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.u-dash{font-size:16px;color:var(--td);min-width:56px}
+.mal-score{font-size:14px;font-weight:600;color:var(--go)}
+.genres-row{margin-bottom:6px;display:flex;flex-wrap:wrap;gap:5px}
+.gtag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--s3);color:var(--tm);border:1.5px solid var(--b1);font-size:13px;font-weight:500}
+.gtag.theme{background:var(--th-bg);color:var(--th-col);border-color:var(--th-b)}
+.gtag.clickable{cursor:pointer;transition:all .15s;font-size:14px;padding:4px 12px;margin:2px}
+.gtag.sel-on{background:var(--pu2);color:var(--put);border-color:var(--pu)}
+.gtag.neg-on{background:var(--red);color:var(--re);border-color:var(--re)}
+.gtag.th-on{background:var(--th-bg);color:var(--th-col);border-color:var(--th-col)}
+.gtag.th-neg{background:color-mix(in srgb,var(--go) 12%,transparent);color:var(--go);border-color:var(--go)}
+.reaction{font-size:15px;color:var(--tm);margin-top:6px;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.reaction .u-av{width:24px;height:24px;font-size:12px;margin-top:0}
+.card-actions{display:flex;gap:4px;flex-shrink:0}
+.card-actions .btn{width:42px;padding:0;font-size:18px}
+
+/* Форма */
+.form-panel{background:var(--s1);border:2px solid var(--pu);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.form-title{font-family:var(--head);font-size:17px;font-weight:700;color:var(--pu);margin-bottom:16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px}
 .form-full{grid-column:1/-1}
-.f-label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);margin-bottom:3px;display:block}
-.f-input{width:100%;padding:6px 10px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s}
+.f-label{font-size:14px;font-weight:600;color:var(--tm);margin-bottom:5px;display:block}
+.f-input{width:100%;min-height:44px;padding:9px 12px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:16px;font-family:inherit;outline:none;transition:border-color .15s}
 .f-input:focus{border-color:var(--pu)}
 .f-input::placeholder{color:var(--td)}
-input[type=range]{width:100%;accent-color:var(--pu);margin-top:5px}
-.rv{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--pu);margin-left:5px}
-.rv-num{width:62px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);padding:2px 4px;text-align:center;outline:none}
+input[type=range]{width:100%;accent-color:var(--pu);margin-top:8px;height:28px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--pu)}
+.rv{font-family:var(--head);font-size:20px;font-weight:700;color:var(--pu);margin-left:6px}
+.rv-num{width:76px;min-height:42px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);padding:4px 6px;text-align:center;outline:none}
 .rv-num:focus{border-color:var(--pu)}
-.user-block{background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);padding:10px 12px}
-.user-block summary{cursor:pointer;list-style:none}
+.user-block{background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);padding:12px 14px}
+.user-block summary{cursor:pointer;list-style:none;min-height:28px}
 .user-block summary::-webkit-details-marker{display:none}
-.ub-title{font-size:11px;font-weight:500;margin-bottom:8px}
+.ub-title{font-size:16px;font-weight:700;margin-bottom:10px}
 .ub-title.k{color:var(--k-col)}.ub-title.i{color:var(--i-col)}
-.ub-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ihr-row{display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:11px;color:var(--tm);cursor:pointer}
-.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-.sec-label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);margin:12px 0 5px;font-weight:500}
-.sec-label.neg{color:#804040}.sec-label.theme{color:#308070}.sec-label.theme-neg{color:#807030}
+.ub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ihr-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:15px;color:var(--tm);cursor:pointer}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.sec-label{font-size:14px;font-weight:700;color:var(--tm);margin:14px 0 6px}
+.sec-label.neg{color:var(--re)}.sec-label.theme{color:var(--th-col)}.sec-label.theme-neg{color:var(--go)}
 .autocomplete-wrap{position:relative}
-.ac-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--s2);border:1px solid var(--b2);border-radius:var(--rs);margin-top:3px;max-height:280px;overflow-y:auto;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ac-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--s2);border:1.5px solid var(--b2);border-radius:var(--rs);margin-top:4px;max-height:340px;overflow-y:auto;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .ac-dropdown:empty{display:none}
-.ac-item{display:flex;gap:10px;padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--b1);transition:background .1s}
+.ac-item{display:flex;gap:12px;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--b1);transition:background .1s}
 .ac-item:last-child{border-bottom:none}
 .ac-item:hover{background:var(--s3)}
-.ac-poster{width:36px;height:52px;object-fit:cover;border-radius:4px;flex-shrink:0;background:var(--s3)}
+.ac-poster{width:44px;height:64px;object-fit:cover;border-radius:6px;flex-shrink:0;background:var(--s3)}
 .ac-info{flex:1;min-width:0;overflow:hidden}
-.ac-title{font-size:12px;color:var(--tx);font-weight:500;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ac-meta{font-size:10px;color:var(--tm);display:flex;gap:6px;flex-wrap:wrap}
-.ac-loading{padding:10px;text-align:center;color:var(--tm);font-size:11px}
-.ac-score{color:var(--go);font-family:'Syne',sans-serif}
-.fetch-indicator{font-size:10px;color:var(--gr);margin-top:3px;font-style:italic}
+.ac-title{font-size:15px;color:var(--tx);font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-meta{font-size:13px;color:var(--tm);display:flex;gap:8px;flex-wrap:wrap}
+.ac-loading{padding:12px;text-align:center;color:var(--tm);font-size:14px}
+.ac-score{color:var(--go);font-weight:600}
+.fetch-indicator{font-size:13px;color:var(--gr);margin-top:4px;font-style:italic}
+
+/* Профили, синхра, инструменты */
 .profiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.profile-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:15px}
-.profile-hdr{display:flex;align-items:center;gap:11px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--b1)}
-.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;flex-shrink:0}
-.avatar.k{background:var(--pu2);color:var(--put)}.avatar.i{background:var(--bld);color:var(--i-col)}
-.profile-name{font-weight:500;font-size:15px;color:var(--tx)}
-.profile-meta{font-size:11px;color:var(--tm)}
-.profile-notes{width:100%;padding:6px 9px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:12px;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:56px;margin-top:4px}
+.profile-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
+.profile-hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid var(--b1)}
+.avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:20px;font-weight:700;flex-shrink:0}
+.avatar.k{background:var(--k-bg);color:var(--k-col)}.avatar.i{background:var(--i-bg);color:var(--i-col)}
+.profile-name{font-family:var(--head);font-weight:600;font-size:18px;color:var(--tx)}
+.profile-meta{font-size:14px;color:var(--tm)}
+.profile-notes{width:100%;padding:9px 12px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:15px;font-family:inherit;outline:none;resize:vertical;min-height:70px;margin-top:4px}
 .profile-notes:focus{border-color:var(--pu)}
-.profile-notes[readonly]{opacity:.8}
+.profile-notes[readonly]{opacity:.85}
 .ro .gtag.clickable{cursor:default}
 .sync-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.sync-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px}
-.sync-icon{font-size:26px;margin-bottom:8px}
-.sync-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:5px}
-.sync-desc{font-size:12px;color:var(--tm);margin-bottom:12px;line-height:1.6}
-.claude-note{background:var(--pu2);border:1px solid var(--b2);border-radius:var(--r);padding:13px;margin-top:12px;font-size:12px;color:var(--put);line-height:1.7}
-.empty{text-align:center;padding:2.5rem 0;color:var(--tm);font-size:13px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--pu);color:#fff;padding:7px 18px;border-radius:20px;font-size:12px;font-weight:500;pointer-events:none;opacity:0;transition:opacity .2s;z-index:999;max-width:90vw;text-align:center}
+.sync-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
+.sync-icon{font-size:30px;margin-bottom:8px}
+.sync-title{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:6px}
+.sync-desc{font-size:15px;color:var(--tm);margin-bottom:14px;line-height:1.6}
+.claude-note{background:var(--pu2);border:1.5px solid var(--pu);border-radius:var(--r);padding:14px;margin-top:12px;font-size:15px;color:var(--put);line-height:1.65}
+.empty{text-align:center;padding:2.5rem 0;color:var(--tm);font-size:16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 22px;border-radius:999px;font-size:16px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .2s;z-index:999;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.show{opacity:1}
+
+/* Аналитика */
 .analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 .analytics-full{grid-column:1/-1}
-.a-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px}
-.a-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:12px;color:var(--tx);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.a-title-sub{font-size:10px;color:var(--tm);font-weight:400;font-family:'DM Sans',sans-serif}
-.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px}
-.bar-label{width:110px;color:var(--tm);flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-track{flex:1;height:14px;background:var(--s3);border-radius:7px;overflow:hidden;position:relative}
-.bar-fill{height:100%;border-radius:7px;transition:width .4s}
-.bar-fill.k{background:linear-gradient(90deg,var(--pu),var(--put))}
-.bar-fill.i{background:linear-gradient(90deg,var(--bl),var(--i-col))}
-.bar-val{width:42px;text-align:right;color:var(--tx);font-family:'Syne',sans-serif;font-size:11px;flex-shrink:0}
-.compat-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--s2);border-radius:var(--rs);margin-bottom:5px;font-size:11px}
+.a-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
+.a-title{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:14px;color:var(--tx);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.a-title-sub{font-size:14px;color:var(--tm);font-weight:400;font-family:var(--font)}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
+.bar-label{width:140px;color:var(--tm);flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:18px;background:var(--s3);border-radius:9px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:9px;transition:width .4s}
+.bar-fill.k{background:linear-gradient(90deg,color-mix(in srgb,var(--k-col) 60%,var(--s3)),var(--k-col))}
+.bar-fill.i{background:linear-gradient(90deg,color-mix(in srgb,var(--i-col) 60%,var(--s3)),var(--i-col))}
+.bar-val{width:48px;text-align:right;color:var(--tx);font-weight:600;font-size:14px;flex-shrink:0}
+.compat-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--s2);border-radius:var(--rs);margin-bottom:6px;font-size:15px}
 .compat-title{flex:1;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.compat-scores{display:flex;gap:4px;align-items:center;font-family:'Syne',sans-serif;font-size:11px;flex-shrink:0}
-.score-k{color:var(--k-col)}.score-i{color:var(--i-col)}.score-diff{color:var(--tm);font-size:10px;margin-left:4px}
-.score-match{background:rgba(43,207,150,.13);color:var(--gr);padding:1px 6px;border-radius:4px;font-size:9px;margin-left:6px;font-family:'DM Sans',sans-serif}
+.compat-scores{display:flex;gap:6px;align-items:center;font-weight:700;font-size:15px;flex-shrink:0}
+.score-k{color:var(--k-col)}.score-i{color:var(--i-col)}.score-diff{color:var(--tm);font-size:13px;margin-left:4px}
+.score-match{background:var(--grd);color:var(--gr);padding:2px 8px;border-radius:6px;font-size:12px;margin-left:6px}
 .compat-big{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
-.compat-num{font-family:'Syne',sans-serif;font-size:42px;font-weight:700;color:var(--put);line-height:1}
-.compat-max{font-family:'Syne',sans-serif;font-size:14px;color:var(--tm)}
-.compat-desc{font-size:11px;color:var(--tm);line-height:1.5;margin-top:6px}
-.dropout-item{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--s2);border-radius:var(--rs);margin-bottom:4px;font-size:11px}
+.compat-num{font-family:var(--head);font-size:48px;font-weight:700;color:var(--pu);line-height:1}
+.compat-max{font-family:var(--head);font-size:17px;color:var(--tm)}
+.compat-desc{font-size:15px;color:var(--tm);line-height:1.55;margin-top:8px}
+.dropout-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:var(--rs);margin-bottom:5px;font-size:15px}
 .dropout-title{flex:1;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.dropout-why{color:var(--re);font-size:10px;flex-shrink:0}
-::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
-.link-pill{font-size:10px;color:var(--bl);text-decoration:none;border:1px solid rgba(74,158,255,.35);border-radius:20px;padding:1px 7px;background:rgba(74,158,255,.08)}
-.link-pill:hover{background:rgba(74,158,255,.16)}
-.prio-badge{font-size:10px;color:var(--go);border:1px solid rgba(240,170,46,.45);background:rgba(240,170,46,.1);border-radius:20px;padding:1px 7px}
+.dropout-why{color:var(--re);font-size:13px;flex-shrink:0}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:5px}
+.link-pill{font-size:14px;font-weight:600;color:var(--bl);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--bl) 45%,transparent);border-radius:999px;padding:2px 12px;background:color-mix(in srgb,var(--bl) 10%,transparent)}
+.link-pill:hover{background:color-mix(in srgb,var(--bl) 20%,transparent)}
+.prio-badge{font-size:14px;font-weight:600;color:var(--go);border:1.5px solid color-mix(in srgb,var(--go) 50%,transparent);background:color-mix(in srgb,var(--go) 12%,transparent);border-radius:999px;padding:2px 10px}
 .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tool-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px}
-.tool-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--tx)}
-.tool-sub{font-size:11px;color:var(--tm);margin-bottom:12px;line-height:1.6}
-.issue-row{display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--s2);border-radius:var(--rs);margin-bottom:5px;font-size:11px}
+.tool-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
+.tool-title{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:8px;color:var(--tx)}
+.tool-sub{font-size:15px;color:var(--tm);margin-bottom:14px;line-height:1.6}
+.issue-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--s2);border-radius:var(--rs);margin-bottom:6px;font-size:15px}
 .issue-row b{color:var(--tx)}
-.ai-box{width:100%;min-height:170px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);color:var(--tx);padding:10px;font-size:12px;line-height:1.55;font-family:'DM Sans',system-ui,sans-serif;resize:vertical}
-.mini-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
-.ep-ctl{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--tm);margin-left:6px}
-.ep-btn{width:20px;height:20px;border-radius:5px;border:1px solid var(--b2);background:var(--s2);color:var(--tx);cursor:pointer;font-size:12px;line-height:1;padding:0;transition:all .12s}
+.ai-box{width:100%;min-height:190px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);padding:12px;font-size:15px;line-height:1.55;font-family:inherit;resize:vertical}
+.mini-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* Серии */
+.ep-ctl{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--tm)}
+.ep-btn{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--b2);background:var(--s1);color:var(--tx);cursor:pointer;font-size:18px;font-weight:700;line-height:1;padding:0;transition:all .12s}
 .ep-btn:hover{background:var(--s3);border-color:var(--pu)}
-.ep-num{font-family:'Syne',sans-serif;color:var(--tx);min-width:14px;text-align:center}
-.ep-track{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;flex:1;width:70px;max-width:70px;margin-left:4px;display:inline-block}
-.ep-fill{height:100%;border-radius:2px;transition:width .25s;display:block}
-.fr-group{border:1px solid var(--b2);border-radius:var(--r);margin-bottom:10px;overflow:hidden;background:rgba(123,108,245,.03)}
-.fr-head{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--s2);border-bottom:1px solid var(--b1);cursor:pointer;user-select:none}
-.fr-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--put)}
-.fr-meta{font-size:10px;color:var(--tm)}
-.fr-body{padding:8px 8px 1px}
+.ep-num{font-family:var(--head);font-weight:700;color:var(--tx);min-width:18px;text-align:center}
+.ep-track{height:6px;background:var(--s3);border-radius:3px;overflow:hidden;flex:1;width:80px;max-width:80px;margin-left:4px;display:inline-block}
+.ep-fill{height:100%;border-radius:3px;transition:width .25s;display:block}
+
+/* Франшизы */
+.fr-group{border:1.5px solid var(--b2);border-radius:var(--r);margin-bottom:12px;overflow:hidden;background:color-mix(in srgb,var(--pu) 3%,transparent)}
+.fr-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--s2);border-bottom:1.5px solid var(--b1);cursor:pointer;user-select:none}
+.fr-name{font-family:var(--head);font-size:16px;font-weight:700;color:var(--pu)}
+.fr-meta{font-size:14px;color:var(--tm)}
+.fr-body{padding:10px 10px 1px}
+
+/* Что смотреть */
 .watch-grid{display:flex;flex-direction:column;gap:14px}
-.w-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px}
-.w-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px}
-.w-sub{font-size:11px;color:var(--tm);margin-bottom:12px}
-.w-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--b1);border-radius:var(--rs);margin-bottom:6px;background:var(--s2);flex-wrap:wrap}
-.w-poster{width:38px;height:54px;border-radius:4px;object-fit:cover;flex-shrink:0;background:var(--s3)}
-.w-info{flex:1;min-width:140px}
-.w-name{font-size:13px;font-weight:500;color:var(--tx)}
-.w-why{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-.why-tag{font-size:9px;padding:1px 7px;border-radius:20px;border:1px solid transparent}
-.why-tag.k{background:rgba(123,108,245,.12);color:var(--put)}
-.why-tag.i{background:rgba(125,212,252,.1);color:var(--i-col)}
-.why-tag.n{background:rgba(240,80,80,.1);color:var(--re)}
-.score-pill{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--gr);min-width:34px;text-align:right}
+.w-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
+.w-title{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:4px}
+.w-sub{font-size:15px;color:var(--tm);margin-bottom:14px}
+.w-row{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border:1.5px solid var(--b1);border-radius:12px;margin-bottom:8px;background:var(--s2);flex-wrap:wrap}
+.w-poster{width:50px;height:72px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--s3)}
+.w-info{flex:1;min-width:160px}
+.w-name{font-size:16px;font-weight:600;color:var(--tx)}
+.w-why{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.why-tag{font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;border:1px solid transparent}
+.why-tag.k{background:var(--k-bg);color:var(--k-col)}
+.why-tag.i{background:var(--i-bg);color:var(--i-col)}
+.why-tag.n{background:var(--red);color:var(--re)}
+.score-pill{font-family:var(--head);font-size:18px;font-weight:700;color:var(--gr);min-width:40px;text-align:right}
 .roulette-box{text-align:center;padding:10px 0 4px}
-.roulette-display{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;min-height:30px;color:var(--tx);margin:10px 0;transition:opacity .1s}
-.roulette-result{border:1px solid var(--pu);border-radius:var(--r);padding:14px;margin-top:12px;background:rgba(123,108,245,.06);animation:pop .3s ease}
+.roulette-display{font-family:var(--head);font-size:20px;font-weight:700;min-height:34px;color:var(--tx);margin:12px 0;transition:opacity .1s}
+.roulette-result{border:2px solid var(--pu);border-radius:var(--r);padding:16px;margin-top:12px;background:color-mix(in srgb,var(--pu) 7%,transparent);animation:pop .3s ease}
 @keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
-.feed-day{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);margin:14px 0 6px}
-.feed-row{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);margin-bottom:5px;font-size:12px;line-height:1.5}
-.feed-row.unread{border-color:rgba(240,170,46,.5);background:rgba(240,170,46,.05)}
-.feed-row .u-av{margin-top:1px}
-.feed-time{margin-left:auto;font-size:10px;color:var(--td);white-space:nowrap;padding-left:8px}
-.feed-title{color:var(--tx);cursor:pointer;border-bottom:1px dashed var(--b2)}
+
+/* Лента */
+.feed-day{font-size:14px;font-weight:700;color:var(--tm);margin:18px 0 8px}
+.feed-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--s1);border:1.5px solid var(--b1);border-radius:12px;margin-bottom:6px;font-size:15px;line-height:1.5}
+.feed-row.unread{border-color:var(--go);background:color-mix(in srgb,var(--go) 7%,var(--s1))}
+.feed-row .u-av{margin-top:0}
+.feed-time{margin-left:auto;font-size:13px;color:var(--td);white-space:nowrap;padding-left:8px}
+.feed-title{color:var(--tx);font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--b2);text-underline-offset:3px}
 .feed-text{color:var(--tm)}
-.onb{position:fixed;inset:0;background:rgba(6,6,14,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:900;padding:20px}
-.onb-card{background:var(--s1);border:1px solid var(--b2);border-radius:16px;padding:26px;max-width:420px;width:100%;text-align:center}
-.onb-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px}
-.onb-sub{font-size:12px;color:var(--tm);margin-bottom:18px;line-height:1.6}
-.onb-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.onb-btn{padding:18px 10px;border-radius:12px;border:1px solid var(--b2);background:var(--s2);color:var(--tx);cursor:pointer;font-family:inherit;font-size:14px;transition:all .15s}
+
+/* Первый вход */
+.onb{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:900;padding:20px}
+.onb-card{background:var(--s1);border:1.5px solid var(--b2);border-radius:22px;padding:28px;max-width:440px;width:100%;text-align:center;box-shadow:var(--shadow)}
+.onb-title{font-family:var(--head);font-size:22px;font-weight:700;margin-bottom:8px}
+.onb-sub{font-size:16px;color:var(--tm);margin-bottom:20px;line-height:1.6}
+.onb-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.onb-btn{padding:20px 10px;border-radius:16px;border:1.5px solid var(--b2);background:var(--s2);color:var(--tx);cursor:pointer;font-family:inherit;font-size:18px;font-weight:600;transition:all .15s}
 .onb-btn:hover{border-color:var(--pu);background:var(--pu2)}
-.onb-btn .avatar{margin:0 auto 8px}
-.code{font-family:ui-monospace,Consolas,monospace;font-size:11px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--rs);padding:8px 10px;word-break:break-all;color:var(--put);white-space:pre-wrap;user-select:all}
-.steps{font-size:12px;color:var(--tm);line-height:1.75;padding-left:18px;margin-bottom:10px}
-.steps li{margin-bottom:3px}.steps b{color:var(--tx)}
+.onb-btn .avatar{margin:0 auto 10px}
+
+.code{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);padding:10px 12px;word-break:break-all;color:var(--put);white-space:pre-wrap;user-select:all}
+.steps{font-size:15px;color:var(--tm);line-height:1.75;padding-left:20px;margin-bottom:12px}
+.steps li{margin-bottom:4px}.steps b{color:var(--tx)}
 .steps a{color:var(--bl)}
-.warn{background:rgba(240,170,46,.08);border:1px solid rgba(240,170,46,.35);color:#f0c070;border-radius:var(--rs);padding:9px 11px;font-size:12px;margin-bottom:10px;line-height:1.6}
-.ok-box{background:rgba(43,207,150,.07);border:1px solid rgba(43,207,150,.35);color:#7dd9b0;border-radius:var(--rs);padding:9px 11px;font-size:12px;margin-bottom:10px;line-height:1.6}
+.warn{background:color-mix(in srgb,var(--go) 9%,transparent);border:1.5px solid color-mix(in srgb,var(--go) 45%,transparent);color:var(--go);border-radius:var(--rs);padding:11px 13px;font-size:15px;margin-bottom:12px;line-height:1.6}
+.ok-box{background:color-mix(in srgb,var(--gr) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--gr) 45%,transparent);color:var(--gr);border-radius:var(--rs);padding:11px 13px;font-size:15px;margin-bottom:12px;line-height:1.6}
+
+@media(max-width:860px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
 @media(max-width:620px){
-  .wrap{padding:14px 10px 50px}
-  .stats{grid-template-columns:repeat(3,1fr);gap:6px}
-  .stat{padding:8px 10px}
-  .stat-val{font-size:18px}
+  .wrap{padding:14px 12px 60px}
+  .hdr{margin-bottom:14px}
+  .logo-icon{width:44px;height:44px;font-size:24px;border-radius:13px}
+  .logo-text{font-size:19px}
+  .stats{gap:8px}
+  .stat{padding:10px 12px}
+  .stat-label{font-size:13px}
+  .stat-val{font-size:22px}
   .profiles-grid,.sync-grid,.form-grid,.ub-grid,.analytics-grid,.tools-grid{grid-template-columns:1fr}
   .form-full{grid-column:1}
-  .card-poster,.card-poster-ph{width:48px;height:70px}
+  .anime-card{padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:0 12px;align-items:start}
+  .card-body,.card-info{display:contents}
+  .anime-card>div:first-child{grid-column:1;grid-row:1/3}
+  .card-head{grid-column:2;grid-row:1}
+  .card-meta{grid-column:2;grid-row:2;margin-bottom:0}
+  .card-actions{grid-column:3;grid-row:1/3;flex-direction:column}
+  .card-info>*:not(.card-head):not(.card-meta),.poster-picker{grid-column:1/-1}
+  .card-users{margin-top:12px}
+  .card-poster,.card-poster-ph{width:64px;height:92px}
+  .anime-title{font-size:18px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex-shrink:0}
   .tabs-bar{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
   .tabs{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tab-btn{padding:8px 13px}
-  #add-btn .btn{width:100%;padding:9px}
+  #add-btn .btn{width:100%;min-height:48px;font-size:16px}
   .search-input{width:100%;flex:1 1 100%}
-  .chip{padding:6px 12px;font-size:12px}
-  .btn-sm{padding:6px 11px}
-  .ep-btn{width:24px;height:24px;font-size:13px}
+  .sel{flex:1 1 100%}
+  .bar-label{width:110px}
+  .w-row{padding:10px;gap:10px}
+  .w-poster{width:44px;height:64px}
+  .w-info{min-width:0}
 }
+@media(max-width:420px){
+  .user-row{gap:8px}
+  .card-poster,.card-poster-ph{width:60px;height:86px}
+}
+
+/* Сводка-кнопки, «Вместе», быстрая правка */
+.stat{font-family:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;transition:border-color .15s,background .15s}
+.stat:hover{border-color:var(--b2)}
+.stat.on{border-color:var(--pu);background:var(--pu2)}
+.tg-btn{min-height:32px;padding:3px 12px;border-radius:999px;border:1.5px dashed var(--b2);background:transparent;color:var(--tm);font:600 14px var(--font);cursor:pointer;transition:all .15s}
+.tg-btn:hover{border-color:var(--pu);color:var(--tx)}
+.tg-btn.on{border-style:solid;border-color:var(--pu);background:var(--pu2);color:var(--put)}
+.score-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 10px 2px 8px;border-radius:10px;border:1.5px dashed var(--b2);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.score-btn:hover{border-color:var(--pu)}
+.score-btn .pen{font-size:14px;color:var(--td)}
+.score-btn .rate-cta{font-size:14px;font-weight:600;color:var(--pu)}
+.reaction.mine{cursor:pointer;border-radius:8px}
+.reaction.mine:hover{background:var(--s2)}
+.reaction.mine .pen{color:var(--td);font-size:13px;margin-left:4px}
+.qe{background:var(--s2);border:2px solid var(--pu);border-radius:14px;padding:14px;margin:0 0 10px}
+.qe-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qe-text{min-height:96px;resize:vertical;line-height:1.5}
+.w-users{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.w-user{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.w-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.w-quote{font-size:14px;color:var(--tm);margin-top:6px;font-style:italic}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cnt{font-family:var(--head);font-size:15px;color:var(--tm);font-weight:600}
 </style>
 </head>
 <body>
@@ -273,6 +386,8 @@ input[type=range]{width:100%;accent-color:var(--pu);margin-top:5px}
     <div class="hdr-right">
       <button class="pill" id="sync-pill" onclick="setTab('sync')"></button>
       <button class="pill" id="me-pill" onclick="switchMe()"></button>
+      <button class="pill icon" id="zoom-pill" onclick="cycleZoom()" title="Размер текста на этом устройстве">Aa</button>
+      <button class="pill icon" id="theme-pill" onclick="toggleTheme()" title="Светлая или тёмная тема">☀</button>
     </div>
   </div>
   <div class="stats" id="stats"></div>
@@ -308,23 +423,26 @@ const USERS={kirill:{name:'Кирилл',av:'К',cls:'k'},ilya:{name:'Илья',
 const UIDS=['kirill','ilya'];
 const other=uid=>uid==='kirill'?'ilya':'kirill';
 
+const stc=v=>({c:`var(--st-${v})`,b:`color-mix(in srgb,var(--st-${v}) 17%,transparent)`});
 const ST={
-  none:{l:'Не видел',c:'#7a7a98',b:'rgba(80,80,100,.14)'},
-  planned:{l:'В планах',c:'#f0aa2e',b:'rgba(240,170,46,.13)'},
-  try_ep1:{l:'Глянуть 1 серию',c:'#2ec4d6',b:'rgba(46,196,214,.13)'},
-  watching:{l:'Смотрит',c:'#4a9eff',b:'rgba(74,158,255,.13)'},
-  rewatching:{l:'Пересматривает',c:'#a78bfa',b:'rgba(167,139,250,.13)'},
-  completed:{l:'Просмотрено',c:'#2bcf96',b:'rgba(43,207,150,.13)'},
-  rewatch_planned:{l:'Пересмотреть',c:'#f07aaa',b:'rgba(240,122,170,.13)'},
-  on_hold:{l:'Отложено',c:'#8a9ab8',b:'rgba(138,154,184,.13)'},
-  dropped:{l:'Брошено',c:'#f05050',b:'rgba(240,80,80,.13)'},
-  skip:{l:'Не интересно',c:'#f08030',b:'rgba(240,128,48,.13)'}
+  none:{l:'Не видел',...stc('none')},
+  planned:{l:'В планах',...stc('planned')},
+  try_ep1:{l:'Глянуть 1 серию',...stc('try')},
+  watching:{l:'Смотрит',...stc('watching')},
+  rewatching:{l:'Пересматривает',...stc('rewatching')},
+  completed:{l:'Просмотрено',...stc('completed')},
+  rewatch_planned:{l:'Пересмотреть',...stc('rewatch')},
+  on_hold:{l:'Отложено',...stc('hold')},
+  dropped:{l:'Брошено',...stc('dropped')},
+  skip:{l:'Не интересно',...stc('skip')}
 };
 const ST_ORDER=['none','planned','try_ep1','watching','rewatching','completed','rewatch_planned','on_hold','dropped','skip'];
 const SEEN=new Set(['completed','rewatching','rewatch_planned']);
 const ACTIVE=new Set(['watching','rewatching']);
 const UNSEEN=new Set(['none','planned','try_ep1']);
 const NOPE=new Set(['dropped','skip']);
+// «Смотрел» — хоть немного: всё, кроме «не видел», «в планах», «глянуть 1 серию» и «не интересно»
+const WATCHED=s=>!UNSEEN.has(s)&&s!=='skip';
 const FOUND={kirill:'Нашёл Кирилл',ilya:'Нашёл Илья',both:'Нашли вместе','':'Независимо'};
 
 // Миграция со старых версий (v2–v5)
@@ -483,6 +601,8 @@ function saveLocal(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>lsSet(LS.d
 const live=()=>Object.values(store.anime).filter(a=>!a.deleted);
 const rated=(a,uid)=>a.u[uid].rating!=null&&!UNSEEN.has(a.u[uid].status);
 const readAt=()=>(me&&store.meta.readAt[me])||0;
+// Друг добавил тайтл, а я ещё никак его не отметил
+function isWaiting(a){return!!me&&a.addedBy===other(me)&&a.u[me].status==='none'&&!a.u[me].at}
 function isNew(a){
   if(!me)return false;const f=other(me);
   const t=Math.max(a.u[f].at||0,a.addedBy===f?(a.addedAt||0):0);
@@ -602,7 +722,7 @@ function importShikiFile(ev){
         if(ch){up[p+`u/${who}/at`]=now;upd++}else same++;
       }else{
         const id=newId('a');
-        const a=normAnime({title:s.target_title_ru||s.target_title,malId:s.target_id,foundBy:who,addedBy:me,addedAt:now,
+        const a=normAnime({title:s.target_title_ru||s.target_title,malId:s.target_id,addedBy:me,addedAt:now,
           u:{[who]:{status:st,rating,ep,comment:s.text||'',at:now}}},id);
         up['anime/'+id]=a;add++;
       }
@@ -810,13 +930,13 @@ function renderOnboarding(){
 }
 
 // ─── UI-состояние и рендер ───────────────────────────────────
-const ui={tab:'list',filter:'all',search:'',sort:'pair',page:1,group:false,showForm:false,editId:null,form:null};
+const ui={tab:'list',filter:'all',search:'',sort:'pair',page:1,group:false,showForm:false,editId:null,form:null,quick:null};
 const PAGE_SIZE=15;
 let pendingRender=false,busy=false;
-const TABS=[['list','Список'],['watch','Что смотреть'],['feed','Лента'],['analytics','Аналитика'],['profiles','Профили'],['tools','Инструменты'],['sync','Синхра']];
+const TABS=[['list','Все тайтлы'],['together','🍿 Вместе'],['mine','📋 Мой список'],['feed','Лента'],['analytics','Статистика'],['profiles','Профили'],['tools','Инструменты'],['sync','Синхра']];
 
 function isEditing(){
-  if(busy||ui.showForm)return true;
+  if(busy||ui.showForm||ui.quick)return true;
   const ae=document.activeElement;
   return!!(ae&&['INPUT','TEXTAREA','SELECT'].includes(ae.tagName)&&!ae.classList.contains('search-input')&&$('content').contains(ae));
 }
@@ -830,43 +950,44 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!isEd
 
 function render(){
   pendingRender=false;
+  applyView();
   renderStats();renderTabs();updateSyncPill();
   $('me-pill').innerHTML=me?`<span class="u-av ${USERS[me].cls} me">${USERS[me].av}</span>ты: <b>${USERS[me].name}</b>`:'кто ты?';
   $('add-btn').innerHTML=ui.tab==='list'&&Object.keys(store.anime).length?`<button class="btn btn-primary" onclick="openAdd()">+ Добавить</button>`:'';
   const el=$('content');
-  const R={list:renderList,watch:renderWatch,feed:renderFeed,analytics:renderAnalytics,profiles:renderProfiles,tools:renderTools,sync:renderSync}[ui.tab]||renderList;
+  const R={list:renderList,together:renderTogether,mine:renderMine,feed:renderFeed,analytics:renderAnalytics,profiles:renderProfiles,tools:renderTools,sync:renderSync}[ui.tab]||renderList;
   el.innerHTML=R();
 }
 function renderTabs(){
   const n=unreadEvents().length;
   $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab-btn ${ui.tab===k?'active':''}" onclick="setTab('${k}')">${l}${k==='feed'&&n?`<span class="tab-count">${n}</span>`:''}</button>`).join('');
 }
-function setTab(t){ui.tab=t;ui.showForm=false;render();window.scrollTo({top:0})}
+function setTab(t){ui.tab=t;ui.showForm=false;ui.quick=null;render();window.scrollTo({top:0});revealTab()}
+function revealTab(){const bar=$('tabs'),act=bar&&bar.querySelector('.tab-btn.active');if(!act)return;const l=act.offsetLeft-bar.offsetLeft,r=l+act.offsetWidth;if(l<bar.scrollLeft||r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=l-16}
+function showFilter(f){ui.tab='list';ui.filter=f;ui.page=1;ui.search='';ui.showForm=false;ui.quick=null;render();window.scrollTo({top:0})}
 function renderStats(){
   const L=live();
   const avg=uid=>{const r=L.filter(a=>rated(a,uid));return r.length?(r.reduce((s,a)=>s+a.u[uid].rating,0)/r.length).toFixed(1):'—'};
-  $('stats').innerHTML=[
-    ['Всего',L.length],
-    ['Кирилл не видел',L.filter(a=>UNSEEN.has(a.u.kirill.status)).length],
-    ['Илья не видел',L.filter(a=>UNSEEN.has(a.u.ilya.status)).length],
-    ['Смотрим сейчас',L.filter(a=>UIDS.some(k=>ACTIVE.has(a.u[k].status))).length],
-    ['Средняя К',avg('kirill')],
-    ['Средняя И',avg('ilya')]
-  ].map(([l,v])=>`<div class="stat"><div class="stat-label" title="${l}">${l}</div><div class="stat-val">${v}</div></div>`).join('');
+  const cnt=f=>L.filter(a=>passFilter(a,f)).length;
+  const tiles=[['Всего','all'],['Смотрели оба','both_seen'],['Только Кирилл','k_only'],['Только Илья','i_only'],['🍿 Вместе','together'],
+    me?['❓ Ждут тебя','waiting']:['▶ Смотрим сейчас','active']];
+  $('stats').innerHTML=tiles.map(([l,f])=>`<button class="stat ${ui.tab==='list'&&ui.filter===f?'on':''}" onclick="showFilter('${f}')" title="Показать: ${l}"><div class="stat-label">${l}</div><div class="stat-val">${f==='all'?L.length:cnt(f)}</div></button>`).join('');
 }
 
 // ─── Список ──────────────────────────────────────────────────
-const FILTERS=[['all','Все'],['new','🔔 Новое'],['k_unseen','Кирилл не видел'],['i_unseen','Илья не видел'],['active','Смотрим'],['both','Оба оценили'],['rec_k','Советует Кирилл'],['rec_i','Советует Илья']];
-const SORTS=[['pair','Средняя пары'],['kirill','Оценка К'],['ilya','Оценка И'],['recent','Недавние'],['mal','MAL'],['priority','Приоритет'],['year','Год'],['title','Название']];
+const FILTERS=[['all','Все'],['new','🔔 Новое'],['waiting','❓ Ждут моего статуса'],['together','🍿 Вместе'],['active','▶ Смотрим'],['both_seen','👥 Смотрели оба'],['k_only','Смотрел только Кирилл'],['i_only','Смотрел только Илья'],['nobody','Никто не смотрел']];
+const SORTS=[['pair','Средняя пары'],['kirill','Оценка К'],['ilya','Оценка И'],['recent','Недавние'],['mal','MAL'],['priority','🍿 Очередь'],['year','Год'],['title','Название']];
 function passFilter(a,f){
   switch(f){
     case'new':return isNew(a);
-    case'k_unseen':return UNSEEN.has(a.u.kirill.status);
-    case'i_unseen':return UNSEEN.has(a.u.ilya.status);
+    case'waiting':return isWaiting(a);
+    case'together':return(a.priority||0)>0;
     case'active':return UIDS.some(k=>ACTIVE.has(a.u[k].status));
+    case'both_seen':return UIDS.every(k=>WATCHED(a.u[k].status));
+    case'k_only':return WATCHED(a.u.kirill.status)&&!WATCHED(a.u.ilya.status);
+    case'i_only':return WATCHED(a.u.ilya.status)&&!WATCHED(a.u.kirill.status);
+    case'nobody':return UIDS.every(k=>!WATCHED(a.u[k].status));
     case'both':return rated(a,'kirill')&&rated(a,'ilya');
-    case'rec_k':return(a.foundBy==='kirill'||a.foundBy==='both')&&!SEEN.has(a.u.ilya.status)&&!NOPE.has(a.u.ilya.status);
-    case'rec_i':return(a.foundBy==='ilya'||a.foundBy==='both')&&!SEEN.has(a.u.kirill.status)&&!NOPE.has(a.u.kirill.status);
     default:return true;
   }
 }
@@ -905,8 +1026,8 @@ function renderList(){
   const bar=`<div class="filter-bar">
     <input class="search-input" placeholder="Поиск..." value="${esc(ui.search)}" oninput="updateSearch(this.value)">
     <select class="sel" onchange="ui.sort=this.value;ui.page=1;render()">${SORTS.map(([k,l])=>`<option value="${k}" ${ui.sort===k?'selected':''}>${l}</option>`).join('')}</select>
-    ${FILTERS.map(([k,l])=>`<button class="chip ${ui.filter===k?'active':''}" onclick="ui.filter='${k}';ui.page=1;render()">${l}${k==='new'&&nNew?` ${nNew}`:''}</button>`).join('')}
-    <button class="chip ${ui.group?'active':''}" onclick="ui.group=!ui.group;ui.page=1;render()" title="Сгруппировать сезоны франшиз">⛓ Франшизы</button>
+    <div class="chips">${FILTERS.map(([k,l])=>`<button class="chip ${ui.filter===k?'active':''}" onclick="ui.filter='${k}';ui.page=1;render()">${l}${k==='new'&&nNew?` ${nNew}`:''}</button>`).join('')}
+    <button class="chip ${ui.group?'active':''}" onclick="ui.group=!ui.group;ui.page=1;render()" title="Сгруппировать сезоны франшиз">⛓ Франшизы</button></div>
   </div>`;
   const addForm=ui.showForm&&!ui.editId?renderForm():'';
   let cards='';
@@ -923,14 +1044,19 @@ function renderList(){
         ${Array.from({length:totalPages},(_,i)=>i+1).map(p=>`<button class="btn btn-sm ${ui.page===p?'btn-primary':''}" onclick="${go(p)}">${p}</button>`).join('')}
         <button class="btn btn-sm" ${ui.page===totalPages?'disabled':''} onclick="${go(ui.page+1)}">Вперёд →</button>
       </div>
-      <div style="text-align:center;font-size:11px;color:var(--tm);padding-bottom:8px">${sorted.length} тайтлов · страница ${ui.page} из ${totalPages}</div>`;
+      <div style="text-align:center;font-size:14;color:var(--tm);padding-bottom:8px">${sorted.length} тайтлов · страница ${ui.page} из ${totalPages}</div>`;
     }
   }
   const newBar=ui.filter==='new'&&nNew?`<div class="mini-actions" style="margin:-4px 0 12px"><button class="btn btn-sm" onclick="markRead()">✓ Отметить всё прочитанным</button></div>`:'';
   return bar+newBar+addForm+cards;
 }
 function badge(st){const c=ST[st]||ST.none;return`<span class="u-status" style="background:${c.b};color:${c.c}">${c.l}</span>`}
-function stars(n){return Array.from({length:10},(_,i)=>`<span style="color:${i<Math.round(n)?'#f0aa2e':'#2a2a40'};font-size:11px">★</span>`).join('')}
+function stars(n){return Array.from({length:10},(_,i)=>`<span style="color:${i<Math.round(n)?'var(--go)':'var(--s3)'}">★</span>`).join('')}
+function scoreHtml(x){
+  if(x.rating==null)return`<span class="u-dash">—</span>`;
+  if(UNSEEN.has(x.status))return`<span class="u-exp" title="Ожидание: оценка до просмотра">ждёт ${fmtR(x.rating)}</span>`;
+  return`<span class="u-score ${x.rating>=8?'hi':x.rating>=6?'mid':'lo'}">${fmtR(x.rating)}<small>/10</small></span>`;
+}
 function avatar(uid,small){return`<span class="u-av ${USERS[uid].cls} ${uid===me?'me':''}" title="${USERS[uid].name}${uid===me?' (ты)':''}">${USERS[uid].av}</span>`}
 function statusSelect(id,s){
   const c=ST[s];
@@ -950,18 +1076,20 @@ function epCtl(a,uid){
   </span>`;
 }
 function userRow(a,uid){
-  const x=a.u[uid];
-  const exp=x.rating!=null&&UNSEEN.has(x.status);
-  const score=x.rating==null?`<span class="u-dash">—</span>`:exp?`<span class="u-exp" title="Ожидание: оценка до просмотра">ожидание ${x.rating}</span>`:`<span class="u-stars">${stars(x.rating)}</span><span class="u-score">${x.rating}/10</span>`;
-  const st=uid===me?statusSelect(a.id,x.status):badge(x.status);
-  const when=x.at&&uid!==me&&isNew(a)?`<span style="font-size:10px;color:var(--go)">${ago(x.at)}</span>`:'';
-  return`<div class="user-row">${avatar(uid)}${score}${st}${epCtl(a,uid)}${when}</div>`;
+  const x=a.u[uid],mine=uid===me;
+  const score=mine?`<button class="score-btn" onclick="openQuick('${a.id}')" title="Оценка и комментарий">${x.rating==null?'<span class="rate-cta">★ оценить</span>':scoreHtml(x)}<span class="pen">✎</span></button>`:scoreHtml(x);
+  const st=mine?statusSelect(a.id,x.status):badge(x.status);
+  const when=x.at&&!mine&&isNew(a)?`<span style="font-size:13px;color:var(--go)">${ago(x.at)}</span>`:'';
+  return`<div class="user-row ${USERS[uid].cls}">${avatar(uid)}${score}${st}${epCtl(a,uid)}${when}</div>`;
 }
 function renderCard(a){
   const genres=(a.genres.length||a.themes.length)?`<div class="genres-row">${a.genres.map(g=>`<span class="gtag">${esc(g)}</span>`).join('')}${a.themes.map(t=>`<span class="gtag theme">${esc(t)}</span>`).join('')}</div>`:'';
   const noteLine=a.note?`<div class="reaction" title="Общая заметка">📝 ${esc(a.note)}</div>`:'';
-  const comments=UIDS.filter(k=>a.u[k].comment).map(k=>`<div class="reaction">${avatar(k)}${esc(a.u[k].comment)}</div>`).join('');
-  const found=a.foundBy?`<span class="intro-badge ${a.foundBy==='kirill'?'k':a.foundBy==='ilya'?'i':'both'}">${FOUND[a.foundBy]}</span>`:'';
+  const editing=ui.quick&&ui.quick.id===a.id;
+  const comments=UIDS.filter(k=>a.u[k].comment&&!(editing&&k===me)).map(k=>k===me
+    ?`<div class="reaction mine" onclick="openQuick('${a.id}')" title="Изменить свой комментарий">${avatar(k)}<span>${esc(a.u[k].comment)}<span class="pen">✎</span></span></div>`
+    :`<div class="reaction">${avatar(k)}<span>${esc(a.u[k].comment)}</span></div>`).join('');
+  const together=`<button class="tg-btn ${a.priority?'on':''}" onclick="toggleTogether('${a.id}')" title="${a.priority?'Убрать из общей очереди':'Добавить в общую очередь на совместный просмотр'}">${a.priority?'✓ 🍿 Вместе':'＋ Вместе'}</button>`;
   const shikiUrl=a.malId?`${SHIKI}/animes/${a.malId}`:`${SHIKI}/animes?search=`+encodeURIComponent(a.title);
   const yearType=[a.year,a.type,a.episodes?`${a.episodes} эп.`:null].filter(Boolean).join(' · ');
   const sourceUrl=a.sourceUrl;
@@ -970,25 +1098,24 @@ function renderCard(a){
   return`<div class="anime-card ${nw?'is-new':''}" id="card-${a.id}">
     <div style="flex-shrink:0;cursor:pointer;position:relative" onclick="openPosterPicker('${a.id}')" title="Сменить постер">
       ${poster}
-      <div style="position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border-radius:3px;padding:1px 4px;font-size:9px;opacity:.8">↻</div>
+      <div style="position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border-radius:3px;padding:1px 4px;font-size:12;opacity:.8">↻</div>
     </div>
     <div class="card-body">
       <div class="card-info">
-        <div class="card-head">
-          <a class="anime-title" href="${shikiUrl}" target="_blank" rel="noopener" title="Открыть на Шикимори">${esc(a.title)}</a>
+        <div class="card-head"><a class="anime-title" href="${shikiUrl}" target="_blank" rel="noopener" title="Открыть на Шикимори">${esc(a.title)}</a></div>
+        <div class="card-meta">
           ${yearType?`<span class="anime-year">${esc(yearType)}</span>`:''}
-          ${a.malScore?`<span class="mal-score">MAL ★ ${a.malScore}</span>`:''}
-          ${a.malId?`<a href="https://myanimelist.net/anime/${a.malId}" target="_blank" rel="noopener" style="font-size:10px;color:var(--go);text-decoration:none">↗ MAL</a>`:''}
-          ${found}
+          ${a.malId?`<a class="mal-score" href="https://myanimelist.net/anime/${a.malId}" target="_blank" rel="noopener" style="text-decoration:none" title="Открыть на MyAnimeList">${a.malScore?'MAL ★ '+a.malScore:'MAL ↗'}</a>`:a.malScore?`<span class="mal-score">MAL ★ ${a.malScore}</span>`:''}
           ${sourceUrl?`<a class="link-pill" href="${esc(sourceUrl)}" target="_blank" rel="noopener">смотреть ↗</a>`:''}
-          ${a.priority?`<span class="prio-badge" title="Приоритет совместного просмотра">🔥 ${a.priority}</span>`:''}
+          ${together}
           ${nw?`<span class="new-pill">🔔 новое</span>`:''}
         </div>
         <div class="card-users">${UIDS.map(k=>userRow(a,k)).join('')}</div>
+        ${ui.quick&&ui.quick.id===a.id&&me?quickPanel(a):''}
         ${genres}${noteLine}${comments}
       </div>
       <div class="card-actions">
-        <button class="btn btn-sm btn-ghost" onclick="openEdit('${a.id}')" title="Редактировать">✎</button>
+        <button class="btn btn-sm btn-ghost" onclick="openEdit('${a.id}')" title="Изменить всё: жанры, ссылку, заметку, данные за друга">✎</button>
         <button class="btn btn-sm btn-ghost btn-danger" onclick="delAnime('${a.id}')" title="В корзину">✕</button>
       </div>
     </div>
@@ -1012,6 +1139,64 @@ function bumpEp(id,d){
   commit({[`anime/${id}/u/${me}/ep`]:ep,[`anime/${id}/u/${me}/at`]:Date.now()});
   if(a.episodes&&ep===a.episodes&&d>0)toast('Похоже, досмотрено 🎉 Не забудь сменить статус');
 }
+// ─── Быстрая правка своей оценки и комментария прямо в карточке ───
+function openQuick(id){
+  if(!me){renderOnboarding();return}
+  const a=store.anime[id];if(!a)return;
+  ui.quick={id,rating:a.u[me].rating,comment:a.u[me].comment||''};ui.showForm=false;render();
+  requestAnimationFrame(()=>{const el=$('qe-'+id);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})});
+}
+function quickPanel(a){
+  const q=ui.quick,r=q.rating,exp=UNSEEN.has(a.u[me].status);
+  return`<div class="qe" id="qe-${a.id}">
+    <div class="qe-row"><span class="f-label" style="margin:0">${exp?'Ожидание (до просмотра)':'Твоя оценка'}</span>
+      <input class="rv rv-num" id="qn" type="text" inputmode="decimal" autocomplete="off" value="${r==null?'':fmtR(r)}" placeholder="—" onchange="quickRate(this.value)"><span style="color:var(--tm)">/10</span>
+      <button class="btn btn-sm" onclick="quickRate(null)">без оценки</button></div>
+    <input type="range" id="qr" min="1" max="10" step="0.1" value="${r??7}" oninput="quickRate(this.value)" aria-label="Оценка">
+    <label class="f-label" style="margin-top:10px" for="qc">Твой комментарий</label>
+    <textarea class="f-input qe-text" id="qc" rows="3" placeholder="Что зашло, что бесит, кому советуешь..." oninput="ui.quick.comment=this.value">${esc(q.comment)}</textarea>
+    <div class="form-actions" style="margin-top:10px"><button class="btn" onclick="closeQuick()">Отмена</button><button class="btn btn-primary" onclick="saveQuick()">Сохранить</button></div>
+  </div>`;
+}
+function quickRate(v){
+  const q=ui.quick;if(!q)return;const n=$('qn'),g=$('qr');
+  if(v===null){q.rating=null;if(n)n.value='';return}
+  const r=roundR(String(v).trim().replace(',','.'));
+  if(r==null){if(n)n.value=q.rating==null?'':fmtR(q.rating);return}
+  q.rating=r;if(n)n.value=fmtR(r);if(g)g.value=r;
+}
+function closeQuick(){ui.quick=null;render()}
+function saveQuick(){
+  const q=ui.quick;if(!q||!me)return;
+  const a=store.anime[q.id];ui.quick=null;if(!a){render();return}
+  const o=a.u[me],p=`anime/${q.id}/u/${me}/`,up={},comment=q.comment.trim();
+  if(q.rating!==o.rating)up[p+'rating']=q.rating;
+  if(comment!==(o.comment||''))up[p+'comment']=comment;
+  if(!Object.keys(up).length){render();return}
+  up[p+'at']=Date.now();
+  const text=describeUser(o,{...o,rating:q.rating,comment},me);
+  commit(up,text?{kind:'edit',anime:q.id,title:a.title,text}:null);
+  toast('Сохранено ✓');
+}
+// ─── Общая очередь «Вместе» (поле priority: 0 — нет, 1–5 — насколько хочется) ───
+function toggleTogether(id){
+  const a=store.anime[id];if(!a)return;const on=!(a.priority>0);
+  commit({[`anime/${id}/priority`]:on?1:0},{kind:'together',anime:id,title:a.title,text:on?'добавил в очередь «Вместе» 🍿':'убрал из очереди «Вместе»'});
+  toast(on?'В очереди «Вместе» 🍿':'Убрано из «Вместе»');
+}
+function bumpPrio(id,d){const a=store.anime[id];if(!a)return;commit({[`anime/${id}/priority`]:Math.max(1,Math.min(5,(a.priority||1)+d))})}
+// ─── Вид на этом устройстве: размер текста и тема ───
+const ZOOMS=[1,1.15,1.3,1.45];
+function curZoom(){const z=+localStorage.getItem('ab6_zoom');return ZOOMS.includes(z)?z:1}
+function applyView(){
+  const z=curZoom(),t=localStorage.getItem('ab6_theme')==='light'?'light':'dark';
+  document.documentElement.style.zoom=z>1?z:'';
+  document.documentElement.dataset.theme=t;
+  const zp=$('zoom-pill');if(zp){zp.textContent=z>1?`Aa ${Math.round(z*100)}%`:'Aa';zp.classList.toggle('icon',z===1)}
+  const tp=$('theme-pill');if(tp){tp.textContent=t==='light'?'🌙':'☀️';tp.title=t==='light'?'Включить тёмную тему':'Включить светлую тему'}
+}
+function cycleZoom(){const z=curZoom(),n=ZOOMS[(ZOOMS.indexOf(z)+1)%ZOOMS.length];localStorage.setItem('ab6_zoom',n);applyView();toast(n>1?`Текст крупнее: ${Math.round(n*100)}%`:'Обычный размер текста')}
+function toggleTheme(){localStorage.setItem('ab6_theme',localStorage.getItem('ab6_theme')==='light'?'dark':'light');applyView()}
 function markRead(){if(!me)return;commit({[`meta/readAt/${me}`]:Date.now()});toast('Всё прочитано ✓')}
 function delAnime(id){
   const a=store.anime[id];if(!a)return;
@@ -1029,10 +1214,10 @@ function purgeAnime(id){
 }
 
 // ─── Форма ───────────────────────────────────────────────────
-function emptyAnime(){return normAnime({foundBy:me||'',u:{}},null)}
+function emptyAnime(){return normAnime({u:{}},null)}
 function fset(path,val){const ks=path.split('.');let o=ui.form;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val}
 function openAdd(){ui.editId=null;ui.form=emptyAnime();ui.showForm=true;ui.tab='list';render();setTimeout(()=>{const el=document.querySelector('[data-title-input]');if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'})}},50)}
-function openEdit(id){const a=store.anime[id];if(!a)return;ui.editId=id;ui.form=clone(a);ui.formBase=clone(a);ui.showForm=true;render();requestAnimationFrame(()=>{const el=document.querySelector('.form-panel');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})})}
+function openEdit(id){const a=store.anime[id];if(!a)return;ui.quick=null;ui.editId=id;ui.form=clone(a);ui.formBase=clone(a);ui.showForm=true;render();requestAnimationFrame(()=>{const el=document.querySelector('.form-panel');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})})}
 function setFormRating(uid,v){
   const n=$('rn-'+uid),g=$('rr-'+uid);
   const r=roundR(String(v).trim().replace(',','.'));
@@ -1046,7 +1231,7 @@ function userBlock(uid){
   const x=ui.form.u[uid],mine=uid===me,cls=USERS[uid].cls;
   const rating=x.rating!=null
     ?`<input class="rv rv-num" id="rn-${uid}" type="text" inputmode="decimal" autocomplete="off" value="${fmtR(x.rating)}" onchange="setFormRating('${uid}',this.value)">/10<input type="range" id="rr-${uid}" min="1" max="10" step="0.1" value="${x.rating}" oninput="setFormRating('${uid}',this.value)">`
-    :`<span style="font-size:11px;color:var(--td)">без оценки</span>`;
+    :`<span style="font-size:14;color:var(--td)">без оценки</span>`;
   const inner=`<div class="ub-grid">
       <div><label class="f-label">Статус</label><select class="f-input sel" onchange="fset('u.${uid}.status',this.value)">${ST_ORDER.map(k=>`<option value="${k}" ${x.status===k?'selected':''}>${ST[k].l}</option>`).join('')}</select></div>
       <div><label class="ihr-row"><input type="checkbox" ${x.rating!=null?'checked':''} onchange="fset('u.${uid}.rating',this.checked?7:null);render()" style="accent-color:var(--pu)"> Оценка <span style="color:var(--td)">(до просмотра — ожидание)</span></label>${rating}</div>
@@ -1064,13 +1249,12 @@ function renderForm(){
     <div class="form-title">${ui.editId?'Редактировать':'Добавить аниме'}</div>
     <div class="form-grid">
       <div class="form-full autocomplete-wrap">
-        <label class="f-label">Название <span style="color:var(--td);font-size:9px">(начни вводить — подтянутся данные с Шикимори)</span></label>
+        <label class="f-label">Название <span style="color:var(--td);font-size:12">(начни вводить — подтянутся данные с Шикимори)</span></label>
         <input class="f-input" data-title-input value="${esc(f.title==='Без названия'?'':f.title)}" placeholder="Например: Vinland Saga" oninput="fset('title',this.value);scheduleJikanSearch(this.value)" autocomplete="off">
         <div class="ac-dropdown" id="ac-dropdown"></div>
         ${fetchedMeta}
       </div>
-      <div><label class="f-label">Кто нашёл</label><select class="f-input sel" onchange="fset('foundBy',this.value)">${Object.entries(FOUND).map(([k,l])=>`<option value="${k}" ${f.foundBy===k?'selected':''}>${l}</option>`).join('')}</select></div>
-      <div><label class="f-label">Приоритет совместного просмотра: <span class="rv" id="rpv">${f.priority||0}</span></label><input type="range" min="0" max="5" step="1" value="${f.priority||0}" oninput="fset('priority',+this.value);$('rpv').textContent=this.value"></div>
+      <div class="form-full"><label class="f-label">🍿 Общая очередь «Вместе»: <span class="rv" id="rpv">${prioLabel(f.priority)}</span></label><input type="range" min="0" max="5" step="1" value="${f.priority||0}" oninput="fset('priority',+this.value);$('rpv').textContent=prioLabel(+this.value)" aria-label="Очередь вместе"></div>
       ${order.map(userBlock).join('')}
       <div class="form-full">
         <label class="f-label">Жанры</label>
@@ -1080,16 +1264,17 @@ function renderForm(){
         <label class="f-label">Темы</label>
         <div>${THEMES_S.map((t,i)=>`<span class="gtag clickable ${f.themes.includes(t)?'th-on':''}" onclick="toggleFormTag('themes',${i},this)">${t}</span>`).join('')}</div>
       </div>
-      <div class="form-full"><label class="f-label">Франшиза <span style="color:var(--td);font-size:9px">(для группировки сезонов; пусто — по названию)</span></label>
+      <div class="form-full"><label class="f-label">Франшиза <span style="color:var(--td);font-size:12">(для группировки сезонов; пусто — по названию)</span></label>
         <input class="f-input" list="franchise-list" value="${esc(f.franchise||'')}" placeholder="Авто" oninput="fset('franchise',this.value.trim()||null)">
         <datalist id="franchise-list">${[...new Set(live().map(x=>x.franchise).filter(Boolean))].map(fr=>`<option value="${esc(fr)}">`).join('')}</datalist>
       </div>
-      <div class="form-full"><label class="f-label">Общая заметка <span style="color:var(--td);font-size:9px">(правят оба; личное — в своём комментарии выше)</span></label><input class="f-input" value="${esc(f.note||'')}" placeholder="Общие заметки..." oninput="fset('note',this.value)"></div>
+      <div class="form-full"><label class="f-label">Общая заметка <span style="color:var(--td);font-size:12">(правят оба; личное — в своём комментарии выше)</span></label><input class="f-input" value="${esc(f.note||'')}" placeholder="Общие заметки..." oninput="fset('note',this.value)"></div>
       <div class="form-full"><label class="f-label">Ссылка, где смотреть</label><input class="f-input" value="${esc(f.sourceUrl||'')}" placeholder="https://..." oninput="fset('sourceUrl',this.value.trim()||null)"></div>
     </div>
     <div class="form-actions"><button class="btn" onclick="closeForm()">Отмена</button><button class="btn btn-primary" onclick="saveForm()">Сохранить</button></div>
   </div>`;
 }
+function prioLabel(p){return p>0?`да${p>1?' · 🔥'+p:''}`:'нет'}
 function toggleFormTag(field,i,el){
   const v=(field==='genres'?GENRES_S:THEMES_S)[i];
   const list=ui.form[field];
@@ -1277,21 +1462,21 @@ async function openPosterPicker(id){
   if(picker.style.display==='block'){picker.style.display='none';return}
   document.querySelectorAll('.poster-picker').forEach(p=>p.style.display='none');
   picker.style.display='block';
-  picker.innerHTML='<div style="padding:10px;color:var(--tm);font-size:11px">Ищу варианты на Шикимори…</div>';
+  picker.innerHTML='<div style="padding:10px;color:var(--tm);font-size:14">Ищу варианты на Шикимори…</div>';
   let results=a.malId?[...await metaById(a.malId)]:[];
   const seen=new Set(results.map(r=>r.malId));
   for(const q of[a.title,trimSubtitle(a.title)]){
     if(results.length>=6)break;
     (await metaSearch(q)).forEach(r=>{if(!seen.has(r.malId)){results.push(r);seen.add(r.malId)}});
   }
-  if(!results.length){picker.innerHTML='<div style="padding:10px;color:var(--re);font-size:11px">Ничего не нашлось. Открой ✎ и начни вводить название заново.</div>';return}
+  if(!results.length){picker.innerHTML='<div style="padding:10px;color:var(--re);font-size:14">Ничего не нашлось. Открой ✎ и начни вводить название заново.</div>';return}
   window.__pickerResults={...(window.__pickerResults||{}),[id]:results};
-  picker.innerHTML=`<div style="padding:8px 10px;background:var(--s2);font-size:11px;color:var(--tm)">Выбери правильный тайтл для: <strong style="color:var(--tx)">${esc(a.title)}</strong></div>
+  picker.innerHTML=`<div style="padding:8px 10px;background:var(--s2);font-size:14;color:var(--tm)">Выбери правильный тайтл для: <strong style="color:var(--tx)">${esc(a.title)}</strong></div>
     <div style="display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:var(--s2)">
       ${results.slice(0,7).map((r,i)=>`<div style="flex-shrink:0;width:90px;cursor:pointer;text-align:center" onclick="applyPosterChoice('${id}',${i})">
         ${r.poster?`<img src="${esc(r.poster)}" style="width:90px;height:130px;object-fit:cover;border-radius:4px;border:2px solid ${r.malId===a.malId?'var(--gr)':'transparent'}">`:'<div style="width:90px;height:130px;background:var(--s3);border-radius:4px"></div>'}
-        <div style="font-size:10px;color:var(--tx);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(r.title)}">${esc(r.title)}</div>
-        <div style="font-size:9px;color:var(--tm)">${[r.year,r.type,r.malScore?'★'+r.malScore:''].filter(Boolean).join(' · ')}</div>
+        <div style="font-size:13;color:var(--tx);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(r.title)}">${esc(r.title)}</div>
+        <div style="font-size:12;color:var(--tm)">${[r.year,r.type,r.malScore?'★'+r.malScore:''].filter(Boolean).join(' · ')}</div>
       </div>`).join('')}
     </div>
     <div style="padding:6px 10px;background:var(--s2);border-top:1px solid var(--b1);display:flex;gap:6px;justify-content:flex-end">
@@ -1328,7 +1513,7 @@ async function bulkFetchMeta(){
   commit(batch,found?{kind:'meta',text:`подтянул данные с Шикимори для ${found} тайтлов`}:null,{silent:true});
   busy=false;
   status.textContent=bulkCancelled?'Остановлено':'Готово!';btn.textContent='Ещё раз';btn.disabled=false;btn.onclick=bulkFetchMeta;
-  lastBulkReport=`<div style="padding:10px;background:var(--s2);border-radius:var(--rs);font-size:11px;line-height:1.6">✓ Подтянуто: <strong style="color:var(--gr)">${found}</strong>${missed.length?`<br>⚠ Не нашлось: <strong style="color:var(--re)">${missed.length}</strong><details style="margin-top:6px"><summary style="cursor:pointer;color:var(--tm)">Список</summary><div style="margin-top:6px;color:var(--tm);font-size:10px;line-height:1.8">${missed.map(t=>'• '+esc(t)).join('<br>')}</div></details><div style="margin-top:6px;color:var(--tm);font-size:10px">Для них: клик по постеру в списке → выбрать вручную.</div>`:''}</div>`;
+  lastBulkReport=`<div style="padding:10px;background:var(--s2);border-radius:var(--rs);font-size:14;line-height:1.6">✓ Подтянуто: <strong style="color:var(--gr)">${found}</strong>${missed.length?`<br>⚠ Не нашлось: <strong style="color:var(--re)">${missed.length}</strong><details style="margin-top:6px"><summary style="cursor:pointer;color:var(--tm)">Список</summary><div style="margin-top:6px;color:var(--tm);font-size:13;line-height:1.8">${missed.map(t=>'• '+esc(t)).join('<br>')}</div></details><div style="margin-top:6px;color:var(--tm);font-size:13">Для них: клик по постеру в списке → выбрать вручную.</div>`:''}</div>`;
   report.innerHTML=lastBulkReport;
   toast(`Готово: ${found} подтянуто`);
   if(pendingRender)setTimeout(scheduleRender,1500);
@@ -1361,7 +1546,7 @@ function renderGrouped(sorted){
       <div class="fr-body">${cards}</div>
     </div>`;
   }
-  return out+`<div style="text-align:center;font-size:11px;color:var(--tm);padding:14px 0 4px">${sorted.length} тайтлов · ${groups.size} групп</div>`;
+  return out+`<div style="text-align:center;font-size:14;color:var(--tm);padding:14px 0 4px">${sorted.length} тайтлов · ${groups.size} групп</div>`;
 }
 
 // ─── Что смотреть ────────────────────────────────────────────
@@ -1407,42 +1592,58 @@ function watchTogether(id){
 function setPriority(id,val){const a=store.anime[id];if(!a)return;commit({[`anime/${id}/priority`]:Math.max(0,Math.min(5,val))})}
 function openInList(id){
   const a=store.anime[id];if(!a){toast('Тайтла уже нет');return}
-  ui.tab='list';ui.search=a.title;ui.filter='all';ui.group=false;render();window.scrollTo({top:0,behavior:'smooth'});
+  ui.quick=null;ui.tab='list';ui.search=a.title;ui.filter='all';ui.group=false;render();window.scrollTo({top:0,behavior:'smooth'});
 }
-function renderWatch(){
+function miniRow(a,extra=''){
+  return`<div class="w-row">${wPoster(a)}<div class="w-info">
+    <div class="w-name"><span class="feed-title" onclick="openInList('${a.id}')" title="Открыть карточку">${esc(a.title)}</span>${a.year?` <span class="anime-year">${a.year}</span>`:''}${a.malScore?` <span class="mal-score">★ ${a.malScore}</span>`:''}</div>
+    <div class="w-users">${UIDS.map(k=>`<div class="w-user">${avatar(k)}${k===me?statusSelect(a.id,a.u[k].status):badge(a.u[k].status)}${a.u[k].rating!=null?scoreHtml(a.u[k]):''}${epCtl(a,k)}</div>`).join('')}</div>
+    ${extra}
+  </div></div>`;
+}
+function wSection(title,sub,items,empty){
+  return`<div class="w-card"><div class="sec-head"><div class="w-title">${title}</div>${items.length?`<span class="cnt">${items.length}</span>`:''}</div>${sub?`<div class="w-sub">${sub}</div>`:''}${items.length?items.join(''):`<div style="color:var(--tm)">${empty}</div>`}</div>`;
+}
+function togetherQueue(){
+  return live().filter(a=>a.priority>0&&!UIDS.every(k=>SEEN.has(a.u[k].status))&&!UIDS.every(k=>ACTIVE.has(a.u[k].status)))
+    .map(a=>({a,...matchScore(a)})).sort((x,y)=>(y.a.priority-x.a.priority)||(y.score-x.score));
+}
+function renderTogether(){
   const L=live();
-  const watching=L.filter(a=>UIDS.some(k=>ACTIVE.has(a.u[k].status)));
-  const cont=watching.length?`<div class="w-card">
-    <div class="w-title">▶ Сейчас смотрим</div>
-    <div class="w-sub">У кого что в процессе — свой счётчик серий жми прямо тут</div>
-    ${watching.map(a=>`<div class="w-row">${wPoster(a)}<div class="w-info"><div class="w-name">${esc(a.title)}</div>
-      <div style="display:flex;flex-direction:column;gap:2px;margin-top:3px">${UIDS.filter(k=>ACTIVE.has(a.u[k].status)).map(k=>`<span style="font-size:10px;display:flex;align-items:center;gap:4px">${avatar(k)}${epCtl(a,k)}</span>`).join('')}</div>
-    </div>${a.episodes?`<span style="font-size:10px;color:var(--tm)">${a.episodes} эп. всего</span>`:''}</div>`).join('')}
-  </div>`:'';
-  const roulette=`<div class="w-card">
-    <div class="w-title">🎲 Рулетка вечера</div>
-    <div class="w-sub">Не можете выбрать — пусть решит судьба. Шансы взвешены по вкусам обоих.</div>
-    <div class="roulette-box"><button class="btn btn-primary" onclick="spinRoulette()" id="spin-btn">Крутить 🎲</button><div class="roulette-display" id="roulette-display"></div><div id="roulette-result"></div></div>
+  const now=L.filter(a=>UIDS.every(k=>ACTIVE.has(a.u[k].status)));
+  const q=togetherQueue();
+  const ideas=jointCandidates().filter(c=>!(c.a.priority>0)).slice(0,8);
+  const qActs=a=>`<div class="w-acts"><button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">▶ Начали смотреть</button><button class="btn btn-sm" onclick="bumpPrio('${a.id}',1)" title="Выше в очереди">🔥 Выше</button>${a.priority>1?`<button class="btn btn-sm" onclick="bumpPrio('${a.id}',-1)" title="Ниже в очереди">Ниже</button>`:''}<button class="btn btn-sm btn-danger" onclick="toggleTogether('${a.id}')">Убрать</button></div>`;
+  return`<div class="watch-grid">
+    ${now.length?wSection('▶ Смотрим вместе сейчас','Счётчик серий — у каждого свой.',now.map(a=>miniRow(a)),''):''}
+    ${wSection('🍿 Очередь на двоих','Сюда добавляет любой из вас кнопкой «＋ Вместе» на карточке. Сверху — то, что хочется сильнее (🔥).',q.map(({a})=>miniRow(a,`${a.priority>1?`<div class="w-quote">🔥 ${a.priority}</div>`:''}${qActs(a)}`)),'Очередь пустая. Жми «＋ Вместе» на карточке или бери из подсказок ниже.')}
+    <div class="w-card">
+      <div class="w-title">🎲 Рулетка вечера</div>
+      <div class="w-sub">${q.length>=2?'Крутит очередь «Вместе», шансы выше у тех, что с 🔥.':'Крутит всё, что никто не бросил и хотя бы один не видел.'}</div>
+      <div class="roulette-box"><button class="btn btn-primary" onclick="spinRoulette()" id="spin-btn">Крутить 🎲</button><div class="roulette-display" id="roulette-display"></div><div id="roulette-result"></div></div>
+    </div>
+    ${wSection('💡 Можно взять в очередь','Хотя бы один из вас не видел, никто не бросил. Учитываются профили, оценки и «хочу» обоих.',ideas.map(({a,why})=>miniRow(a,`${whyTags(why)}<div class="w-acts"><button class="btn btn-sm btn-primary" onclick="toggleTogether('${a.id}')">＋ В очередь</button><button class="btn btn-sm" onclick="watchTogether('${a.id}')">▶ Начали смотреть</button></div>`)),'Подсказок нет — добавляйте новые тайтлы.')}
   </div>`;
-  const picks=jointCandidates().slice(0,12);
-  const top=`<div class="w-card">
-    <div class="w-title">🎯 Подборка на двоих</div>
-    <div class="w-sub">Что хотя бы один из вас ещё не видел и никто не бросил. Учитываются профили обоих, оценки того, кто уже смотрел, «хочу» и приоритет.</div>
-    ${picks.length?picks.map(({a,score,why})=>`<div class="w-row">${wPoster(a)}
-      <div class="w-info"><div class="w-name">${esc(a.title)} ${a.year?`<span style="font-size:10px;color:var(--tm)">${a.year}</span>`:''} ${a.malScore?`<span class="mal-score">★ ${a.malScore}</span>`:''}</div>
-        <div style="display:flex;gap:6px;margin-top:3px;flex-wrap:wrap">${UIDS.map(k=>`<span style="display:inline-flex;gap:4px;align-items:center">${avatar(k)}${badge(a.u[k].status)}</span>`).join('')}</div>
-        ${whyTags(why)}
-        <div class="mini-actions"><button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим вместе ▶</button><button class="btn btn-sm" onclick="setPriority('${a.id}',${(a.priority||0)+1})">+ приоритет</button><button class="btn btn-sm" onclick="openInList('${a.id}')">Открыть</button></div>
-      </div>
-      <span class="score-pill" title="Очки совпадения">${score>0?'+':''}${score}</span></div>`).join('')
-    :'<div style="color:var(--tm);font-size:12px">Кандидатов нет — вы всё посмотрели 😱 Пора добавлять новое!</div>'}
-    <div style="font-size:10px;color:var(--td);margin-top:8px">Рекомендации того, чего ещё НЕТ в базе — в «Инструментах» есть готовый запрос для ИИ.</div>
+}
+function renderMine(){
+  if(!me)return`<div class="empty">Сначала выбери, кто ты — кнопка «кто ты?» вверху</div>`;
+  const L=live(),o=other(me),fn=o==='ilya'?'Илья':'Кирилл',x=a=>a.u[me];
+  const waiting=L.filter(isWaiting).sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
+  const active=L.filter(a=>ACTIVE.has(x(a).status));
+  const tips=L.filter(a=>rated(a,o)&&a.u[o].rating>=8&&x(a).status==='none').sort((a,b)=>b.u[o].rating-a.u[o].rating);
+  const quick=a=>`<div class="w-acts"><button class="btn btn-sm" onclick="setMyStatus('${a.id}','planned')">В планы</button><button class="btn btn-sm" onclick="setMyStatus('${a.id}','try_ep1')">Глянуть 1 серию</button><button class="btn btn-sm" onclick="setMyStatus('${a.id}','skip')">Не интересно</button></div>`;
+  const groups=[['try_ep1','🎬 Глянуть 1 серию','Посмотреть первую серию и решить.'],['planned','📋 В планах',''],['rewatch_planned','🔁 Хочу пересмотреть',''],['on_hold','⏸ Отложено','']];
+  return`<div class="watch-grid">
+    ${waiting.length?wSection(`❓ Ждут твоего статуса`,`${fn} добавил — отметь, что думаешь.`,waiting.map(a=>miniRow(a,quick(a))),''):''}
+    ${wSection('▶ Смотрю сейчас','',active.map(a=>miniRow(a)),'Сейчас ничего не смотришь.')}
+    ${groups.map(([s,t,sub])=>{const items=L.filter(a=>x(a).status===s);return items.length?wSection(t,sub,items.map(a=>miniRow(a)),''):''}).join('')}
+    ${wSection(`💡 ${fn} советует`,`${fn} поставил 8+, а ты ещё не смотрел.`,tips.map(a=>miniRow(a,`${a.u[o].comment?`<div class="w-quote">«${esc(a.u[o].comment)}»</div>`:''}${quick(a)}`)),'Пока нечего — всё, что ему зашло, ты уже отметил.')}
   </div>`;
-  return`<div class="watch-grid">${cont}${roulette}${top}</div>`;
 }
 let spinTimer=null;
 function spinRoulette(){
-  const cands=jointCandidates().filter(c=>c.score>-3);
+  const tq=togetherQueue();
+  const cands=tq.length>=2?tq.map(c=>({...c,score:c.score+c.a.priority*3})):jointCandidates().filter(c=>c.score>-3);
   if(!cands.length){toast('Некого крутить — добавь тайтлов');return}
   const disp=$('roulette-display'),res=$('roulette-result'),btn=$('spin-btn');
   clearTimeout(spinTimer);res.innerHTML='';btn.disabled=true;busy=true;
@@ -1459,8 +1660,8 @@ function spinRoulette(){
     res.innerHTML=`<div class="roulette-result">
       <div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap">
         ${a.poster?`<img src="${esc(a.poster)}" style="width:60px;height:86px;border-radius:6px;object-fit:cover">`:''}
-        <div style="text-align:left"><div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700">${esc(a.title)}</div>
-        <div style="font-size:11px;color:var(--tm)">${[a.year,a.type,a.episodes?a.episodes+' эп.':null,a.malScore?'MAL ★ '+a.malScore:null].filter(Boolean).join(' · ')}</div>${whyTags(winner.why)}</div>
+        <div style="text-align:left"><div style="font-family:var(--head);font-size:16px;font-weight:700">${esc(a.title)}</div>
+        <div style="font-size:14;color:var(--tm)">${[a.year,a.type,a.episodes?a.episodes+' эп.':null,a.malScore?'MAL ★ '+a.malScore:null].filter(Boolean).join(' · ')}</div>${whyTags(winner.why)}</div>
       </div>
       <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
         <button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим вместе ▶</button>
@@ -1477,7 +1678,7 @@ function renderFeed(){
   const ev=Object.entries(store.activity).map(([id,e])=>({id,...e})).filter(e=>e.who&&e.at).sort((a,b)=>b.at-a.at).slice(0,200);
   const r=readAt(),n=unreadEvents().length;
   if(!ev.length)return`<div class="empty">Тут будет лента: кто что добавил, посмотрел, оценил и прокомментировал.${fb.roomRef?'':'<br>Подключите общую базу во вкладке «Синхра» — и видно станет обоим.'}</div>`;
-  let out=`<div class="filter-bar" style="justify-content:space-between"><span style="font-size:12px;color:var(--tm)">${n?`<b style="color:var(--go)">${n}</b> новых от ${me?(other(me)==='ilya'?'Ильи':'Кирилла'):''}`:'Всё прочитано'}</span>${n?`<button class="btn btn-sm" onclick="markRead()">✓ Прочитано</button>`:''}</div>`;
+  let out=`<div class="filter-bar" style="justify-content:space-between"><span style="font-size:15;color:var(--tm)">${n?`<b style="color:var(--go)">${n}</b> новых от ${me?(other(me)==='ilya'?'Ильи':'Кирилла'):''}`:'Всё прочитано'}</span>${n?`<button class="btn btn-sm" onclick="markRead()">✓ Прочитано</button>`:''}</div>`;
   let day='';
   ev.forEach(e=>{
     const d=dayLabel(e.at);
@@ -1495,11 +1696,11 @@ function renderProfiles(){
   return`<div class="profiles-grid">${UIDS.map(uid=>{
     const p=store.profiles[uid],mine=uid===me,u=USERS[uid];
     const L=live();
-    const found=L.filter(a=>a.foundBy===uid||a.foundBy==='both').length;
+    const watched=L.filter(a=>WATCHED(a.u[uid].status)).length,planned=L.filter(a=>['planned','try_ep1'].includes(a.u[uid].status)).length;
     const seen=L.filter(a=>SEEN.has(a.u[uid].status)).length;
     const chips=(list,type,cls,src)=>src.map((g,i)=>`<span class="gtag clickable ${list.includes(g)?cls:''}" ${mine?`onclick="togglePG('${type}',${i})"`:''}>${g}</span>`).join('');
     return`<div class="profile-card ${mine?'':'ro'}">
-      <div class="profile-hdr"><div class="avatar ${u.cls}">${u.av}</div><div><div class="profile-name">${u.name}${mine?' <span style="font-size:11px;color:var(--tm)">(ты)</span>':''}</div><div class="profile-meta">нашёл ${found} · посмотрел ${seen}${mine?'':' · правит только он сам'}</div></div></div>
+      <div class="profile-hdr"><div class="avatar ${u.cls}">${u.av}</div><div><div class="profile-name">${u.name}${mine?' <span style="font-size:14;color:var(--tm)">(ты)</span>':''}</div><div class="profile-meta">смотрел ${watched} · досмотрел ${seen} · в планах ${planned}${mine?'':' · правит только он сам'}</div></div></div>
       <div class="sec-label">Любимые жанры</div><div>${chips(p.favGenres,'favGenres','sel-on',GENRES_S)}</div>
       <div class="sec-label neg">Не нравятся жанры</div><div>${chips(p.disGenres,'disGenres','neg-on',GENRES_S)}</div>
       <div class="sec-label theme">Любимые темы</div><div>${chips(p.favThemes,'favThemes','th-on',THEMES_S)}</div>
@@ -1524,8 +1725,8 @@ function computeGenreStats(list,uid){
   return Object.entries(by).filter(([,v])=>v.count>=2).map(([g,v])=>({genre:g,avg:v.sum/v.count,count:v.count})).sort((a,b)=>b.avg-a.avg).slice(0,10);
 }
 function renderGenreBars(stats,cls){
-  if(!stats||!stats.length)return'<div style="color:var(--tm);font-size:12px">Недостаточно данных</div>';
-  return stats.map(s=>`<div class="bar-row"><span class="bar-label">${esc(s.genre)}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${(s.avg*10).toFixed(1)}%"></div></div><span class="bar-val">${s.avg.toFixed(1)}</span><span style="color:var(--td);font-size:10px;width:28px">×${s.count}</span></div>`).join('');
+  if(!stats||!stats.length)return'<div style="color:var(--tm);font-size:15">Недостаточно данных</div>';
+  return stats.map(s=>`<div class="bar-row"><span class="bar-label">${esc(s.genre)}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${(s.avg*10).toFixed(1)}%"></div></div><span class="bar-val">${s.avg.toFixed(1)}</span><span style="color:var(--td);font-size:13;width:28px">×${s.count}</span></div>`).join('');
 }
 function computeCompatibility(both){
   if(both.length<2)return{score:0,desc:'',avgDiff:0};
@@ -1545,10 +1746,10 @@ function renderTastePattern(both){
   const iF=stats.filter(s=>s.gap<=-.8).sort((a,b)=>a.gap-b.gap).slice(0,5);
   const common=stats.filter(s=>Math.abs(s.gap)<.5&&s.count>=4&&s.kDev>=0&&s.iDev>=0).sort((a,b)=>(b.kDev+b.iDev)-(a.kDev+a.iDev)).slice(0,5);
   if(!kF.length&&!iF.length&&!common.length)return'';
-  const col=(title,sub,color,bg,items,fmt)=>items.length?`<div><div style="font-size:11px;color:${color};margin-bottom:6px;font-weight:500">${title}</div><div style="font-size:10px;color:var(--tm);margin-bottom:6px">${sub}</div>${items.map(s=>`<div style="padding:4px 8px;background:${bg};border-radius:4px;margin-bottom:3px;font-size:11px;display:flex;justify-content:space-between"><span>${esc(s.genre)}</span><span style="color:var(--tm)">${fmt(s)}</span></div>`).join('')}</div>`:'';
+  const col=(title,sub,color,bg,items,fmt)=>items.length?`<div><div style="font-size:14;color:${color};margin-bottom:6px;font-weight:500">${title}</div><div style="font-size:13;color:var(--tm);margin-bottom:6px">${sub}</div>${items.map(s=>`<div style="padding:4px 8px;background:${bg};border-radius:4px;margin-bottom:3px;font-size:14;display:flex;justify-content:space-between"><span>${esc(s.genre)}</span><span style="color:var(--tm)">${fmt(s)}</span></div>`).join('')}</div>`:'';
   return`<div class="a-card analytics-full">
     <div class="a-title">🎭 Паттерн вкусов <span class="a-title-sub">относительно своей средней оценки у каждого</span></div>
-    <div style="font-size:11px;color:var(--tm);margin-bottom:10px">На общих тайтлах Кирилл в среднем ставит <strong style="color:var(--k-col)">${kM.toFixed(1)}</strong>, Илья — <strong style="color:var(--i-col)">${iM.toFixed(1)}</strong>.</div>
+    <div style="font-size:14;color:var(--tm);margin-bottom:10px">На общих тайтлах Кирилл в среднем ставит <strong style="color:var(--k-col)">${kM.toFixed(1)}</strong>, Илья — <strong style="color:var(--i-col)">${iM.toFixed(1)}</strong>.</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
       ${col('✓ Безопасная зона','обоим заходит выше среднего','var(--gr)','rgba(43,207,150,.08)',common,s=>'×'+s.count)}
       ${col('Кирилл ценит больше','Кирилл поднимает, Илья опускает','var(--k-col)','rgba(123,108,245,.08)',kF,s=>'Δ+'+s.gap.toFixed(1))}
@@ -1567,22 +1768,18 @@ function renderAnalytics(){
   const pairRow=(a,extra)=>`<div class="compat-row"><span class="compat-title">${esc(a.title)}</span><span class="compat-scores"><span class="score-k">К ${a.u.kirill.rating}</span><span class="score-i">И ${a.u.ilya.rating}</span>${extra}</span></div>`;
   const total=L.length,cnt=f=>L.filter(f).length,pct=v=>total?(v/total*100).toFixed(0):0;
   const prog=[['Оба посмотрели',cnt(a=>SEEN.has(a.u.kirill.status)&&SEEN.has(a.u.ilya.status)),'k'],['Смотрим сейчас',cnt(a=>UIDS.some(k=>ACTIVE.has(a.u[k].status))),'i'],['Кирилл не видел',cnt(a=>UNSEEN.has(a.u.kirill.status)),'go'],['Илья не видел',cnt(a=>UNSEEN.has(a.u.ilya.status)),'go'],['Кто-то бросил',cnt(a=>UIDS.some(k=>NOPE.has(a.u[k].status))),'re']];
-  const bg={k:'',i:'',go:'background:linear-gradient(90deg,#f0aa2e,#f0c070)',re:'background:linear-gradient(90deg,#f05050,#f08080)'};
-  // Зависло: один нашёл — второй не досмотрел или не начал
+  const bg={k:'',i:'',go:'background:var(--go)',re:'background:var(--re)'};
+  // Одному зашло (8+), второй бросил или отказался
   const stuck=UIDS.map(giver=>{
     const taker=other(giver);
-    const items=L.filter(a=>a.foundBy===giver).map(a=>{
-      const t=a.u[taker];
-      if(NOPE.has(t.status))return{a,why:ST[t.status].l+(t.comment?' · '+t.comment:''),c:'var(--re)'};
-      if(UNSEEN.has(t.status)&&rated(a,giver)&&a.u[giver].rating>=8)return{a,why:'ещё не начал',c:'var(--go)'};
-      return null;
-    }).filter(Boolean);
+    const items=L.filter(a=>rated(a,giver)&&a.u[giver].rating>=8&&NOPE.has(a.u[taker].status))
+      .map(a=>({a,why:ST[a.u[taker].status].l+(a.u[taker].comment?' · '+a.u[taker].comment:''),c:'var(--re)'}));
     return{giver,taker,items};
   });
   const genreCard=uid=>{const s=gs(uid);return`<div class="a-card"><div class="a-title">🎨 Жанры: ${USERS[uid].name} <span class="a-title-sub">средняя оценка, мин. 2 тайтла</span></div>${renderGenreBars(s,USERS[uid].cls)}</div>`};
   return`<div class="analytics-grid">
     <div class="a-card"><div class="a-title">🎯 Совместимость <span class="a-title-sub">по ${both.length} тайтлам, которые оценили оба</span></div>
-      ${both.length>=2?`<div class="compat-big"><span class="compat-num">${compat.score}</span><span class="compat-max">/ 100</span></div><div class="compat-desc">${compat.desc}<br>Средняя разница в оценках: <strong style="color:var(--tx)">${compat.avgDiff.toFixed(1)}</strong> балла</div>`:'<div style="color:var(--tm);font-size:12px">Нужно минимум 2 тайтла с оценками обоих</div>'}
+      ${both.length>=2?`<div class="compat-big"><span class="compat-num">${compat.score}</span><span class="compat-max">/ 100</span></div><div class="compat-desc">${compat.desc}<br>Средняя разница в оценках: <strong style="color:var(--tx)">${compat.avgDiff.toFixed(1)}</strong> балла</div>`:'<div style="color:var(--tm);font-size:15">Нужно минимум 2 тайтла с оценками обоих</div>'}
     </div>
     <div class="a-card"><div class="a-title">📊 Прогресс</div>
       ${prog.map(([l,v,c])=>`<div class="bar-row"><span class="bar-label">${l}</span><div class="bar-track"><div class="bar-fill ${c==='k'||c==='i'?c:''}" style="width:${pct(v)}%;${bg[c]}"></div></div><span class="bar-val">${v}</span></div>`).join('')}
@@ -1591,9 +1788,9 @@ function renderAnalytics(){
     ${perfect.length?`<div class="a-card"><div class="a-title">💎 Идеальные совпадения <span class="a-title-sub">оба 8+</span></div>${perfect.slice(0,8).map(a=>pairRow(a,'<span class="score-match">оба 👍</span>')).join('')}</div>`:''}
     ${mism.length?`<div class="a-card"><div class="a-title">⚠️ Расхождения <span class="a-title-sub">разница 3+</span></div>${mism.slice(0,8).map(a=>{const d=Math.round((a.u.kirill.rating-a.u.ilya.rating)*10)/10;return pairRow(a,`<span class="score-diff">${d>0?'К +'+d:'И +'+(-d)}</span>`)}).join('')}</div>`:''}
     ${renderTastePattern(both)}
-    ${stuck.some(s=>s.items.length)?`<div class="a-card analytics-full"><div class="a-title">🚧 Советы, которые зависли <span class="a-title-sub">один нашёл — второй бросил или ещё не начал</span></div>
+    ${stuck.some(s=>s.items.length)?`<div class="a-card analytics-full"><div class="a-title">💔 Одному зашло, другому нет <span class="a-title-sub">один поставил 8+, второй бросил или отказался</span></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
-      ${stuck.map(s=>`<div><div style="font-size:11px;color:var(--tm);margin-bottom:6px">${USERS[s.giver].name} → ${USERS[s.taker].name} · ${s.items.length}</div>${s.items.map(x=>`<div class="dropout-item"><span class="dropout-title">${esc(x.a.title)}${rated(x.a,s.giver)?` <span style="color:var(--tm);font-size:10px">(${USERS[s.giver].av}: ${x.a.u[s.giver].rating})</span>`:''}</span><span class="dropout-why" style="color:${x.c};max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(x.why)}">${esc(x.why)}</span></div>`).join('')||'<div style="font-size:11px;color:var(--td)">чисто</div>'}</div>`).join('')}
+      ${stuck.map(s=>`<div><div style="font-size:14;color:var(--tm);margin-bottom:6px">${USERS[s.giver].name} в восторге, ${USERS[s.taker].name} — нет · ${s.items.length}</div>${s.items.map(x=>`<div class="dropout-item"><span class="dropout-title">${esc(x.a.title)}${rated(x.a,s.giver)?` <span style="color:var(--tm);font-size:13">(${USERS[s.giver].av}: ${x.a.u[s.giver].rating})</span>`:''}</span><span class="dropout-why" style="color:${x.c};max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(x.why)}">${esc(x.why)}</span></div>`).join('')||'<div style="font-size:14;color:var(--td)">чисто</div>'}</div>`).join('')}
       </div></div>`:''}
   </div>`;
 }
@@ -1639,7 +1836,7 @@ function renderTools(){
       <div class="tool-title">📥 Импорт с Шикимори</div>
       <div class="tool-sub">Шикимори → профиль → Настройки → Список → «Экспорт» (JSON). Загрузи файл — статусы, оценки и серии лягут в личные поля выбранного человека. Совпадения ищутся по MAL ID и названию, остальное добавится новыми тайтлами.</div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <span style="font-size:11px;color:var(--tm)">Чей список:</span>
+        <span style="font-size:14;color:var(--tm)">Чей список:</span>
         <select class="sel" id="shiki-who">${UIDS.map(k=>`<option value="${k}" ${k===me?'selected':''}>${USERS[k].name}</option>`).join('')}</select>
         <button class="btn btn-primary btn-sm" onclick="$('imp-shiki').click()">Выбрать файл…</button>
       </div>
@@ -1651,7 +1848,7 @@ function renderTools(){
       ${row(d.missingMeta.length,'без MAL/постера')}
       ${row(d.noGenres.length,'без жанров и тем')}
       ${UIDS.map((k,i)=>row(d.noRating[i].length,`посмотрено ${k==='kirill'?'Кириллом':'Ильёй'} без оценки`)).join('')}
-      ${d.dup.length?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--tm);font-size:11px">Показать дубли</summary><div style="margin-top:6px;font-size:11px;color:var(--tm);line-height:1.8">${d.dup.slice(0,20).map(([a,b])=>`• ${esc(a.title)} ⇄ ${esc(b.title)}`).join('<br>')}</div></details>`:''}
+      ${d.dup.length?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--tm);font-size:14">Показать дубли</summary><div style="margin-top:6px;font-size:14;color:var(--tm);line-height:1.8">${d.dup.slice(0,20).map(([a,b])=>`• ${esc(a.title)} ⇄ ${esc(b.title)}`).join('<br>')}</div></details>`:''}
       <div class="mini-actions"><button class="btn btn-sm" onclick="setTab('sync')">Подтянуть данные</button></div>
     </div>
     <div class="tool-card">
@@ -1663,24 +1860,24 @@ function renderTools(){
     <div class="tool-card">
       <div class="tool-title">📌 Очередь вечера</div>
       <div class="tool-sub">Топ кандидатов на двоих из базы.</div>
-      ${top.length?top.map(({a,score,why})=>`<div class="w-row">${wPoster(a)}<div class="w-info"><div class="w-name">${esc(a.title)} <span class="score-pill" style="font-size:11px">${score>0?'+':''}${score}</span></div>${whyTags(why)}<div class="mini-actions"><button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим ▶</button><button class="btn btn-sm" onclick="setPriority('${a.id}',${(a.priority||0)+1})">+ приоритет</button></div></div></div>`).join(''):'<div class="empty">Кандидатов нет 😄</div>'}
+      ${top.length?top.map(({a,score,why})=>`<div class="w-row">${wPoster(a)}<div class="w-info"><div class="w-name">${esc(a.title)} <span class="score-pill" style="font-size:14">${score>0?'+':''}${score}</span></div>${whyTags(why)}<div class="mini-actions"><button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим ▶</button><button class="btn btn-sm" onclick="setPriority('${a.id}',${(a.priority||0)+1})">+ приоритет</button></div></div></div>`).join(''):'<div class="empty">Кандидатов нет 😄</div>'}
     </div>
     <div class="tool-card">
-      <div class="tool-title">🗑 Корзина <span style="font-size:11px;color:var(--tm);font-weight:400">${trash.length}</span></div>
+      <div class="tool-title">🗑 Корзина <span style="font-size:14;color:var(--tm);font-weight:400">${trash.length}</span></div>
       <div class="tool-sub">Убранное из списка. Видно обоим, любой может вернуть.</div>
-      ${trash.length?trash.slice(0,30).map(a=>`<div class="issue-row"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.title)}</span><span style="color:var(--td);font-size:10px">${a.deletedBy?USERS[a.deletedBy]?.name:''} ${ago(a.deletedAt)}</span><button class="btn btn-sm" onclick="restoreAnime('${a.id}')">Вернуть</button><button class="btn btn-sm btn-danger" onclick="purgeAnime('${a.id}')" title="Удалить насовсем">✕</button></div>`).join(''):'<div style="font-size:11px;color:var(--td)">Пусто</div>'}
+      ${trash.length?trash.slice(0,30).map(a=>`<div class="issue-row"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.title)}</span><span style="color:var(--td);font-size:13">${a.deletedBy?USERS[a.deletedBy]?.name:''} ${ago(a.deletedAt)}</span><button class="btn btn-sm" onclick="restoreAnime('${a.id}')">Вернуть</button><button class="btn btn-sm btn-danger" onclick="purgeAnime('${a.id}')" title="Удалить насовсем">✕</button></div>`).join(''):'<div style="font-size:14;color:var(--td)">Пусто</div>'}
     </div>
     <div class="tool-card">
       <div class="tool-title">🛟 Бэкапы в браузере</div>
       <div class="tool-sub">Делаются сами перед заменой базы, импортом и подключением к комнате (хранятся последние 3). JSON-файл надёжнее — качай иногда.</div>
-      ${backups.length?backups.map((b,i)=>`<div class="issue-row"><b>${Object.keys(b.anime||{}).length}</b><span>${new Date(b.at).toLocaleString('ru-RU')} · ${esc(b.reason||'')}</span><button class="btn btn-sm" style="margin-left:auto" onclick="restoreBackup(${i})">Откатить</button></div>`).join(''):'<div style="font-size:11px;color:var(--td)">Пока нет</div>'}
+      ${backups.length?backups.map((b,i)=>`<div class="issue-row"><b>${Object.keys(b.anime||{}).length}</b><span>${new Date(b.at).toLocaleString('ru-RU')} · ${esc(b.reason||'')}</span><button class="btn btn-sm" style="margin-left:auto" onclick="restoreBackup(${i})">Откатить</button></div>`).join(''):'<div style="font-size:14;color:var(--td)">Пока нет</div>'}
       <div class="mini-actions"><button class="btn btn-sm" onclick="makeBackup('вручную');toast('Бэкап сохранён');render()">Сделать бэкап сейчас</button></div>
     </div>
   </div>`;
 }
 
 // ─── Синхра, экспорт ─────────────────────────────────────────
-const CLAUDE_NOTE='АнимеБаза v6 — общая база аниме двух друзей, Кирилла и Ильи. Они на равных: оба находят тайтлы и советуют их друг другу. У каждого тайтла общие поля: название, жанры и темы по системе Шикимори, данные MyAnimeList (year, type, episodes, malScore, malId, poster), franchise, note (общая заметка — правят оба; в старых записях там вперемешку слова обоих), sourceUrl (где смотреть), priority 0–5 (приоритет совместного просмотра), foundBy — кто нашёл (kirill / ilya / both / пусто — независимо). Личные поля каждого — в u.kirill и u.ilya: status (none — не видел, planned — в планах, try_ep1 — хочет глянуть первую серию и решить, watching, rewatching, completed, rewatch_planned — хочет пересмотреть, on_hold, dropped — бросил, skip — не интересно), rating 1–10, можно с десятыми, например 7.5 (при статусе none/planned это ожидание, а не оценка), ep — серия, на которой остановился, comment — личный комментарий. В profiles — любимые и нелюбимые жанры и темы каждого и пожелания своими словами. Используй для рекомендаций обоим: совпадающие высокие оценки — эталон общего вкуса, комментарии — что именно зашло или раздражало; предлагай тайтлы, которых нет в базе.';
+const CLAUDE_NOTE='АнимеБаза v6 — общая база аниме двух друзей, Кирилла и Ильи. Они на равных: оба находят тайтлы и советуют их друг другу. У каждого тайтла общие поля: название, жанры и темы по системе Шикимори, данные MyAnimeList (year, type, episodes, malScore, malId, poster), franchise, note (общая заметка — правят оба; в старых записях там вперемешку слова обоих), sourceUrl (где смотреть), priority 0–5 (0 — не в общей очереди «Вместе», 1–5 — в очереди, чем больше, тем сильнее хочется), Личные поля каждого — в u.kirill и u.ilya: status (none — не видел, planned — в планах, try_ep1 — хочет глянуть первую серию и решить, watching, rewatching, completed, rewatch_planned — хочет пересмотреть, on_hold, dropped — бросил, skip — не интересно), rating 1–10, можно с десятыми, например 7.5 (при статусе none/planned это ожидание, а не оценка), ep — серия, на которой остановился, comment — личный комментарий. В profiles — любимые и нелюбимые жанры и темы каждого и пожелания своими словами. Используй для рекомендаций обоим: совпадающие высокие оценки — эталон общего вкуса, комментарии — что именно зашло или раздражало; предлагай тайтлы, которых нет в базе.';
 function exportFile(){
   const L=live();
   const avg=uid=>{const r=L.filter(a=>rated(a,uid));return r.length?+(r.reduce((s,a)=>s+a.u[uid].rating,0)/r.length).toFixed(1):null};
@@ -1713,7 +1910,7 @@ function renderSync(){
       <div class="code" id="rules-box">${esc(FB_RULES)}</div>
       <div class="mini-actions" style="margin-bottom:12px"><button class="btn btn-sm" onclick="copyText('rules-box')">Скопировать правила</button></div>
       <div class="f-label">firebaseConfig</div>
-      <textarea class="ai-box" id="cfg-text" style="min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:11px" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;...&quot;,&#10;  authDomain: &quot;...&quot;,&#10;  databaseURL: &quot;https://...firebasedatabase.app&quot;,&#10;  ...&#10;};"></textarea>
+      <textarea class="ai-box" id="cfg-text" style="min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:14" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;...&quot;,&#10;  authDomain: &quot;...&quot;,&#10;  databaseURL: &quot;https://...firebasedatabase.app&quot;,&#10;  ...&#10;};"></textarea>
       <div class="mini-actions"><button class="btn btn-primary" onclick="saveCfg()">Сохранить конфиг</button></div>
       <div class="sync-desc" style="margin:10px 0 0">Конфиг не секретный. Секрет — код комнаты: у кого он есть, тот видит и правит базу. Не публикуй ссылку-приглашение.</div>
     </div>`;
@@ -1754,9 +1951,9 @@ function renderSync(){
       <div class="sync-icon">🖼️</div><div class="sync-title">Подтянуть постеры и данные</div>
       <div class="sync-desc">С Шикимори (если он недоступен — с MyAnimeList через Jikan): постер, год, тип, число серий, оценка, жанры и темы (если пустые). Ищет по русскому названию, ~0.7 с на тайтл; у кого уже есть ID — одним запросом. Первый результат может промахнуться — поправишь кликом по постеру. <strong style="color:var(--tx)">Без данных: ${missing} из ${live().length}</strong></div>
       <div id="bulk-progress-wrap" style="display:none;margin-bottom:10px">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px"><span id="bulk-status">Подготовка…</span><span id="bulk-count" style="font-family:'Syne',sans-serif;color:var(--put)">0/0</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:14"><span id="bulk-status">Подготовка…</span><span id="bulk-count" style="font-family:var(--head);color:var(--put)">0/0</span></div>
         <div class="bar-track" style="height:8px"><div id="bulk-bar" class="bar-fill k" style="width:0%;transition:width .2s"></div></div>
-        <div id="bulk-current" style="font-size:10px;color:var(--tm);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <div id="bulk-current" style="font-size:13;color:var(--tm);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
       </div>
       <button id="bulk-btn" class="btn btn-primary" ${missing?'':'disabled'} onclick="bulkFetchMeta()">${missing?`Найти данные для ${missing} тайтлов`:'Всё уже подтянуто ✓'}</button>
       <div id="bulk-report" style="margin-top:10px">${lastBulkReport}</div>
