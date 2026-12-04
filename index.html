@@ -794,6 +794,34 @@ function importShikiFile(ev){
   reader.readAsText(file);ev.target.value='';
 }
 
+// Выгрузка личного списка в формате импорта Шикимори (JSON-массив user_rates, target_id = MAL ID)
+const TO_SHIKI={awaiting:'planned',planned:'planned',try_ep1:'planned',watching:'watching',rewatching:'rewatching',
+  completed:'completed',rewatch_planned:'completed',on_hold:'on_hold',dropped:'dropped'};
+function shikiExportList(who){
+  const out=[],noId=[];
+  live().forEach(a=>{
+    const x=a.u[who],st=TO_SHIKI[x.status];
+    if(!st)return;
+    if(!a.malId){noId.push(a.title);return}
+    const score=WATCHED(x.status)&&x.rating!=null?Math.min(10,Math.max(0,Math.round(x.rating))):0;
+    const ep=['watching','rewatching','on_hold','dropped'].includes(st)&&x.ep>0?Math.round(x.ep):0;
+    out.push({target_title:a.title,target_id:a.malId,target_type:'Anime',score,status:st,
+      rewatches:0,episodes:ep,text:(x.comment||'').trim()});
+  });
+  return{out,noId};
+}
+function exportShikiFile(){
+  const who=($('shiki-who')&&$('shiki-who').value)||me;
+  const{out,noId}=shikiExportList(who);
+  if(!out.length){toast(noId.length?`Нечего выгружать: у ${noId.length} тайтлов нет MAL ID`:'Нечего выгружать: в списке нет статусов');return}
+  if(noId.length&&!confirm(`Выгружу ${out.length} тайтлов.\n\nБез MAL ID пропущу ${noId.length}: ${noId.slice(0,8).join(', ')}${noId.length>8?'…':''}\nИх можно привязать кнопкой «Найти данные…» во вкладке «Синхра».\n\nПродолжить?`))return;
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),el=document.createElement('a');
+  el.href=url;el.download=`shikimori-${who}-${new Date().toISOString().slice(0,10)}.json`;el.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  toast(`Файл готов: ${out.length} тайтлов. Загрузи его на Шикимори → Настройки → Список → «Импорт»`);
+}
+
 // ─── Бэкапы (локально в браузере) ────────────────────────────
 function getBackups(){return lsGet(LS.backup)||[]}
 function makeBackup(reason){
@@ -2284,12 +2312,14 @@ function renderTools(){
   const row=(n,label,color='var(--go)')=>`<div class="issue-row"><b style="color:${n?'var(--tx)':'var(--gr)'}">${n}</b><span>${label}</span><span style="margin-left:auto;color:${n?color:'var(--gr)'}">${n?'проверить':'ок'}</span></div>`;
   return`<div class="tools-grid">
     <div class="tool-card">
-      <div class="tool-title">📥 Импорт с Шикимори</div>
-      <div class="tool-sub">Шикимори → профиль → Настройки → Список → «Экспорт» (JSON). Загрузи файл — статусы, оценки и серии лягут в личные поля выбранного человека. Совпадения ищутся по MAL ID и названию, остальное добавится новыми тайтлами.</div>
+      <div class="tool-title">🔄 Шикимори</div>
+      <div class="tool-sub"><b>Загрузить оттуда:</b> Шикимори → профиль → Настройки → Список → «Экспорт» (JSON). Статусы, оценки и серии лягут в личные поля выбранного человека. Совпадения ищутся по MAL ID и названию, остальное добавится новыми тайтлами.</div>
+      <div class="tool-sub"><b>Выгрузить туда:</b> скачай файл и загрузи его на Шикимори → профиль → Настройки → Список → «Импорт». Там же выбери, заменять ли то, что уже есть в списке. «Жду выхода» и «Глянуть 1 серию» станут «Запланировано», «Пересмотреть» — «Просмотрено», оценки округлятся до целых. «Не интересно» и «Не видел» не выгружаются.</div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <span style="font-size:14px;color:var(--tm)">Чей список:</span>
         <select class="sel" id="shiki-who">${UIDS.map(k=>`<option value="${k}" ${k===me?'selected':''}>${USERS[k].name}</option>`).join('')}</select>
-        <button class="btn btn-primary btn-sm" onclick="$('imp-shiki').click()">Выбрать файл…</button>
+        <button class="btn btn-primary btn-sm" onclick="$('imp-shiki').click()">⬆ Загрузить файл…</button>
+        <button class="btn btn-sm" onclick="exportShikiFile()">⬇ Выгрузить для Шикимори</button>
       </div>
     </div>
     <div class="tool-card">
