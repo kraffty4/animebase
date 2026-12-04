@@ -371,6 +371,40 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pu)}
 .w-quote{font-size:14px;color:var(--tm);margin-top:6px;font-style:italic}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .cnt{font-family:var(--head);font-size:15px;color:var(--tm);font-weight:600}
+
+/* Подбор */
+.rec-modes{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.taste{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.taste .gtag b{font-weight:700;margin-left:4px}
+.rec-go{width:100%;min-height:52px;font-size:17px;margin-top:10px}
+.rec-progress{margin-top:10px;color:var(--tm)}
+.rec{display:flex;gap:14px;padding:14px;border:1.5px solid var(--b1);border-radius:14px;margin-bottom:10px;background:var(--s2);align-items:flex-start}
+.rec-poster{width:84px;height:120px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--s3)}
+.rec-info{flex:1;min-width:0}
+.rec-title{font-weight:700;font-size:18px;line-height:1.3;color:var(--tx);text-decoration:none}
+.rec-title:hover{color:var(--pu);text-decoration:underline}
+.rec-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px;color:var(--tm);font-size:15px}
+.rec .gtag.hit{background:var(--pu2);color:var(--put);border-color:var(--pu)}
+.rec-desc{font-size:15px;color:var(--tm);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.rec-desc.open{display:block}
+.rec-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:620px){.rec{padding:12px;gap:10px}.rec-poster{width:64px;height:92px}.rec-title{font-size:17px}}
+
+/* Сезоны */
+.seasons{margin:2px 0 10px}
+.sz-toggle{min-height:38px}
+.sz-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.sz-row{background:var(--s2);border-radius:12px;padding:8px 12px;border:1.5px solid var(--b1)}
+.sz-row.cur{border-color:var(--pu)}
+.sz-row.out{border-style:dashed;background:transparent}
+.sz-head{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.sz-title{font-weight:600;font-size:15px;color:var(--tx);text-decoration:none}
+.sz-title:hover{color:var(--pu);text-decoration:underline}
+.sz-meta{font-size:14px;color:var(--tm)}
+.sz-users{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.sz-user{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sz-sel{min-height:38px;margin-top:6px;font-size:14px;width:auto}
+.sz-note{color:var(--tm);margin-top:8px}
 </style>
 </head>
 <body>
@@ -556,7 +590,7 @@ function dayLabel(ts){
 
 // ─── Хранилище ───────────────────────────────────────────────
 const LS={data:'ab6_data',me:'ab6_me',cfg:'ab6_fbcfg',room:'ab6_room',outbox:'ab6_outbox',backup:'ab6_backups'};
-const SHARED_FIELDS=['title','note','genres','themes','year','type','episodes','malScore','malId','poster','franchise','sourceUrl','priority','foundBy'];
+const SHARED_FIELDS=['title','note','genres','themes','year','type','episodes','malScore','malId','poster','franchise','shikiFr','sourceUrl','priority','foundBy'];
 const USER_FIELDS=['status','rating','ep','comment'];
 function emptyUser(){return{status:'none',rating:null,ep:null,comment:'',at:null}}
 function defProfile(uid){return{name:USERS[uid].name,favGenres:[],disGenres:[],favThemes:[],disThemes:[],notes:''}}
@@ -568,7 +602,7 @@ function normAnime(a,id){
   a=a||{};const u=a.u||{};
   const out={id,title:String(a.title||'Без названия'),genres:arr(a.genres),themes:arr(a.themes),
     year:numOrNull(a.year),type:a.type||null,episodes:numOrNull(a.episodes),malScore:numOrNull(a.malScore),malId:numOrNull(a.malId),
-    poster:a.poster||null,franchise:a.franchise||null,note:a.note||'',sourceUrl:a.sourceUrl||null,priority:+a.priority||0,
+    poster:a.poster||null,franchise:a.franchise||null,shikiFr:typeof a.shikiFr==='string'&&a.shikiFr?a.shikiFr:null,note:a.note||'',sourceUrl:a.sourceUrl||null,priority:+a.priority||0,
     foundBy:FOUND[a.foundBy]?a.foundBy:'',addedBy:USERS[a.addedBy]?a.addedBy:null,addedAt:numOrNull(a.addedAt),
     deleted:!!a.deleted,deletedBy:a.deletedBy||null,deletedAt:numOrNull(a.deletedAt),u:{}};
   UIDS.forEach(k=>{const x=u[k]||{};out.u[k]={status:ST[x.status]?x.status:'none',rating:roundR(x.rating),ep:numOrNull(x.ep),comment:x.comment||'',at:numOrNull(x.at)}});
@@ -930,10 +964,10 @@ function renderOnboarding(){
 }
 
 // ─── UI-состояние и рендер ───────────────────────────────────
-const ui={tab:'list',filter:'all',search:'',sort:'pair',page:1,group:false,showForm:false,editId:null,form:null,quick:null};
+const ui={tab:'list',filter:'all',search:'',sort:'pair',page:1,group:false,showForm:false,editId:null,form:null,quick:null,seasonsOpen:new Set()};
 const PAGE_SIZE=15;
 let pendingRender=false,busy=false;
-const TABS=[['list','Все тайтлы'],['together','🍿 Вместе'],['mine','📋 Мой список'],['feed','Лента'],['analytics','Статистика'],['profiles','Профили'],['tools','Инструменты'],['sync','Синхра']];
+const TABS=[['list','Все тайтлы'],['together','🍿 Вместе'],['mine','📋 Мой список'],['recs','✨ Подбор'],['feed','Лента'],['analytics','Статистика'],['profiles','Профили'],['tools','Инструменты'],['sync','Синхра']];
 
 function isEditing(){
   if(busy||ui.showForm||ui.quick)return true;
@@ -955,7 +989,7 @@ function render(){
   $('me-pill').innerHTML=me?`<span class="u-av ${USERS[me].cls} me">${USERS[me].av}</span>ты: <b>${USERS[me].name}</b>`:'кто ты?';
   $('add-btn').innerHTML=ui.tab==='list'&&Object.keys(store.anime).length?`<button class="btn btn-primary" onclick="openAdd()">+ Добавить</button>`:'';
   const el=$('content');
-  const R={list:renderList,together:renderTogether,mine:renderMine,feed:renderFeed,analytics:renderAnalytics,profiles:renderProfiles,tools:renderTools,sync:renderSync}[ui.tab]||renderList;
+  const R={list:renderList,together:renderTogether,mine:renderMine,recs:renderRecs,feed:renderFeed,analytics:renderAnalytics,profiles:renderProfiles,tools:renderTools,sync:renderSync}[ui.tab]||renderList;
   el.innerHTML=R();
 }
 function renderTabs(){
@@ -1021,22 +1055,22 @@ function renderEmptyStart(){
 function renderList(){
   if(!Object.keys(store.anime).length&&!ui.showForm)return renderEmptyStart();
   const q=ui.search.trim().toLowerCase();
-  const sorted=live().filter(a=>(!q||a.title.toLowerCase().includes(q)||(a.franchise||'').toLowerCase().includes(q))&&passFilter(a,ui.filter)).sort(sortFn);
+  const sorted=foldSeasons(live().filter(a=>(!q||a.title.toLowerCase().includes(q)||(a.franchise||'').toLowerCase().includes(q))&&passFilter(a,ui.filter)).sort(sortFn));
+  if(!frAuto&&me&&live().some(a=>a.malId&&!a.shikiFr)){frAuto=true;setTimeout(()=>ensureFranchises(live()),2500)}
   const nNew=live().filter(isNew).length;
   const bar=`<div class="filter-bar">
     <input class="search-input" placeholder="Поиск..." value="${esc(ui.search)}" oninput="updateSearch(this.value)">
     <select class="sel" onchange="ui.sort=this.value;ui.page=1;render()">${SORTS.map(([k,l])=>`<option value="${k}" ${ui.sort===k?'selected':''}>${l}</option>`).join('')}</select>
     <div class="chips">${FILTERS.map(([k,l])=>`<button class="chip ${ui.filter===k?'active':''}" onclick="ui.filter='${k}';ui.page=1;render()">${l}${k==='new'&&nNew?` ${nNew}`:''}</button>`).join('')}
-    <button class="chip ${ui.group?'active':''}" onclick="ui.group=!ui.group;ui.page=1;render()" title="Сгруппировать сезоны франшиз">⛓ Франшизы</button></div>
+</div>
   </div>`;
   const addForm=ui.showForm&&!ui.editId?renderForm():'';
   let cards='';
   if(!sorted.length)cards=`<div class="empty">${ui.filter==='new'?'Ничего нового — ты в курсе всего 👌':'Ничего не найдено'}</div>`;
-  else if(ui.group)cards=renderGrouped(sorted);
   else{
     const totalPages=Math.ceil(sorted.length/PAGE_SIZE);
     if(ui.page>totalPages)ui.page=totalPages;
-    cards=sorted.slice((ui.page-1)*PAGE_SIZE,ui.page*PAGE_SIZE).map(a=>renderCard(a)+(ui.showForm&&ui.editId===a.id?renderForm():'')).join('');
+    cards=sorted.slice((ui.page-1)*PAGE_SIZE,ui.page*PAGE_SIZE).map(a=>renderCard(a)+(ui.showForm&&ui.editId&&(ui.editId===a.id||seasonsOf(a).some(x=>x.id===ui.editId))?renderForm():'')).join('');
     if(totalPages>1){
       const go=p=>`ui.page=${p};render();window.scrollTo({top:0,behavior:'smooth'})`;
       cards+=`<div style="display:flex;align-items:center;justify-content:center;gap:5px;padding:18px 0 4px;flex-wrap:wrap">
@@ -1044,7 +1078,7 @@ function renderList(){
         ${Array.from({length:totalPages},(_,i)=>i+1).map(p=>`<button class="btn btn-sm ${ui.page===p?'btn-primary':''}" onclick="${go(p)}">${p}</button>`).join('')}
         <button class="btn btn-sm" ${ui.page===totalPages?'disabled':''} onclick="${go(ui.page+1)}">Вперёд →</button>
       </div>
-      <div style="text-align:center;font-size:14;color:var(--tm);padding-bottom:8px">${sorted.length} тайтлов · страница ${ui.page} из ${totalPages}</div>`;
+      <div style="text-align:center;font-size:14px;color:var(--tm);padding-bottom:8px">${sorted.length} карточек · страница ${ui.page} из ${totalPages}</div>`;
     }
   }
   const newBar=ui.filter==='new'&&nNew?`<div class="mini-actions" style="margin:-4px 0 12px"><button class="btn btn-sm" onclick="markRead()">✓ Отметить всё прочитанным</button></div>`:'';
@@ -1098,7 +1132,7 @@ function renderCard(a){
   return`<div class="anime-card ${nw?'is-new':''}" id="card-${a.id}">
     <div style="flex-shrink:0;cursor:pointer;position:relative" onclick="openPosterPicker('${a.id}')" title="Сменить постер">
       ${poster}
-      <div style="position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border-radius:3px;padding:1px 4px;font-size:12;opacity:.8">↻</div>
+      <div style="position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border-radius:3px;padding:1px 4px;font-size:12px;opacity:.8">↻</div>
     </div>
     <div class="card-body">
       <div class="card-info">
@@ -1112,6 +1146,7 @@ function renderCard(a){
         </div>
         <div class="card-users">${UIDS.map(k=>userRow(a,k)).join('')}</div>
         ${ui.quick&&ui.quick.id===a.id&&me?quickPanel(a):''}
+        ${seasonsBlock(a)}
         ${genres}${noteLine}${comments}
       </div>
       <div class="card-actions">
@@ -1197,6 +1232,100 @@ function applyView(){
 }
 function cycleZoom(){const z=curZoom(),n=ZOOMS[(ZOOMS.indexOf(z)+1)%ZOOMS.length];localStorage.setItem('ab6_zoom',n);applyView();toast(n>1?`Текст крупнее: ${Math.round(n*100)}%`:'Обычный размер текста')}
 function toggleTheme(){localStorage.setItem('ab6_theme',localStorage.getItem('ab6_theme')==='light'?'dark':'light');applyView()}
+// ─── Сезоны: тайтлы одной франшизы Шикимори (поле shikiFr; «-» — проверено, франшизы нет) ───
+const frKey=a=>a.shikiFr&&a.shikiFr!=='-'?a.shikiFr:null;
+const seasonOrder=(x,y)=>(x.year||9999)-(y.year||9999)||(x.type==='TV'?0:1)-(y.type==='TV'?0:1)||(x.addedAt||0)-(y.addedAt||0);
+function seasonsOf(a){const k=frKey(a);return k?live().filter(x=>frKey(x)===k):[a]}
+// В списке из каждой франшизы остаётся одна карточка — самый ранний из подошедших под фильтр сезонов
+function foldSeasons(list){
+  const by=new Map();
+  list.forEach(a=>{const k=frKey(a);if(k){if(!by.has(k))by.set(k,[]);by.get(k).push(a)}});
+  const out=[],done=new Set();
+  list.forEach(a=>{const k=frKey(a);if(!k){out.push(a);return}if(done.has(k))return;done.add(k);out.push(by.get(k).slice().sort(seasonOrder)[0])});
+  return out;
+}
+let frAuto=false;
+const frCache={};
+// Узнать франшизу для тайтлов с malId, у которых её ещё нет (по 50 за запрос)
+async function ensureFranchises(list){
+  const need=list.filter(a=>a.malId&&!a.shikiFr&&!a.deleted);
+  if(!need.length)return;
+  const up={};
+  for(let i=0;i<need.length;i+=50){
+    const part=need.slice(i,i+50);
+    try{
+      const res=await shikiGql(`ids: "${part.map(a=>+a.malId).join(',')}", limit: 50`);
+      part.forEach(a=>{const r=res.find(x=>x.malId===+a.malId);if(r)up[`anime/${a.id}/shikiFr`]=r.shikiFr||'-'});
+    }catch(e){console.warn('franchise lookup failed',e);return}
+  }
+  if(Object.keys(up).length){commit(up,null,{silent:true});scheduleRender()}
+}
+async function loadFranchise(key){
+  frCache[key]='loading';
+  try{
+    const list=await shikiGql(`franchise: ${JSON.stringify(key)}, limit: 50, kind: "tv,movie,ona,ova"`);
+    list.sort((x,y)=>(x.date||'9999')<(y.date||'9999')?-1:(x.date||'9999')>(y.date||'9999')?1:0);
+    frCache[key]=list;
+  }catch(e){frCache[key]={err:String(e.message||e)}}
+}
+async function toggleSeasons(id){
+  const a=store.anime[id];if(!a)return;
+  if(ui.seasonsOpen.has(id)){ui.seasonsOpen.delete(id);render();return}
+  ui.seasonsOpen.add(id);render();
+  if(!a.shikiFr&&a.malId){await ensureFranchises([a])}
+  const k=frKey(store.anime[id]||a);
+  if(k&&!Array.isArray(frCache[k]))await loadFranchise(k);
+  render();
+}
+function seasonUserRow(m,uid){
+  const x=m.u[uid];
+  if(uid===me)return`<div class="sz-user">${avatar(uid)}${statusSelect(m.id,x.status)}<button class="score-btn" onclick="openQuick('${m.id}')" title="Оценка и комментарий за этот сезон">${x.rating==null?'<span class="rate-cta">★ оценить</span>':scoreHtml(x)}<span class="pen">✎</span></button>${epCtl(m,uid)}</div>`;
+  return`<div class="sz-user">${avatar(uid)}${badge(x.status)}${x.rating!=null?scoreHtml(x):''}${epCtl(m,uid)}</div>`;
+}
+function seasonsBlock(a){
+  const k=frKey(a),members=seasonsOf(a);
+  if(!k&&(a.shikiFr==='-'||!a.malId))return'';
+  const open=ui.seasonsOpen.has(a.id),fr=k?frCache[k]:null,list=Array.isArray(fr)?fr:null;
+  const label=list?`в базе ${members.length} из ${list.length}`:members.length>1?`в базе ${members.length}`:'';
+  const btn=`<button class="tg-btn sz-toggle ${open?'on':''}" onclick="toggleSeasons('${a.id}')">📺 Сезоны${label?' · '+label:''} ${open?'▴':'▾'}</button>`;
+  if(!open)return`<div class="seasons">${btn}</div>`;
+  let body;
+  if(!k)body=a.shikiFr==='-'?'<div class="sz-note">На Шикимори у этого тайтла нет других сезонов.</div>':'<div class="sz-note">Узнаю франшизу на Шикимори…</div>';
+  else if(fr==='loading'||!fr)body='<div class="sz-note">Загружаю сезоны с Шикимори…</div>';
+  else if(fr.err)body=`<div class="warn" style="margin:6px 0 0">Шикимори не ответил: ${esc(fr.err)}</div>`;
+  else{
+    const byMal=new Map(members.filter(m=>m.malId).map(m=>[+m.malId,m]));
+    // Общее начало названий убираем: «… 2. Часть 2» → «Сезон 2. Часть 2»
+    let lcp=list.length>1?list.reduce((p,r)=>{let i=0;while(i<p.length&&p[i]===r.title[i])i++;return p.slice(0,i)},list[0].title):'';
+    // Обрезаем до границы слова, если общее начало кончается посреди слова
+    const wordEnd=list.every(r=>{const c=r.title[lcp.length];return c===undefined||/[\s.:—-]/.test(c)});
+    lcp=lcp.length>=8?(wordEnd?lcp:lcp.replace(/[^\s.:—-]*$/,'')):'';
+    const short=t=>{if(!lcp||!t.startsWith(lcp))return t;const rest=t.slice(lcp.length).replace(/^[\s.:—-]+/,'');return!rest?'Сезон 1':/^\d/.test(rest)?'Сезон '+rest:/^часть/i.test(rest)?'Сезон 1. '+rest:rest};
+    const rows=list.map(r=>{
+      const m=byMal.get(r.malId);byMal.delete(r.malId);
+      const meta=[r.year||(r.status==='anons'?'анонс':null),r.type,r.episodes?r.episodes+' эп.':null].filter(Boolean).join(' · ');
+      const head=`<div class="sz-head"><a class="sz-title" href="${SHIKI}/animes/${r.malId}" target="_blank" rel="noopener" title="${esc(r.title)}">${esc(short(r.title))}</a><span class="sz-meta">${esc(meta)}${r.malScore?` · <span class="mal-score">★ ${r.malScore}</span>`:''}</span></div>`;
+      if(m)return`<div class="sz-row ${m.id===a.id?'cur':''}">${head}<div class="sz-users">${UIDS.map(u=>seasonUserRow(m,u)).join('')}</div>${ui.quick&&ui.quick.id===m.id&&m.id!==a.id&&me?quickPanel(m):''}</div>`;
+      return`<div class="sz-row out">${head}<select class="sel sz-sel" onchange="addSeason('${esc(k)}',${r.malId},this.value);this.value=''"><option value="">＋ Добавить в базу как…</option>${['planned','try_ep1','watching','completed','skip'].map(s=>`<option value="${s}">${ST[s].l}</option>`).join('')}</select></div>`;
+    });
+    // Сезоны из базы, которых нет в ответе Шикимори (например, спешлы)
+    byMal.forEach(m=>rows.push(`<div class="sz-row ${m.id===a.id?'cur':''}"><div class="sz-head"><span class="sz-title">${esc(m.title)}</span><span class="sz-meta">${esc([m.year,m.type].filter(Boolean).join(' · '))}</span></div><div class="sz-users">${UIDS.map(u=>seasonUserRow(m,u)).join('')}</div>${ui.quick&&ui.quick.id===m.id&&m.id!==a.id&&me?quickPanel(m):''}</div>`));
+    body=`<div class="sz-list">${rows.join('')}</div>`;
+  }
+  return`<div class="seasons">${btn}${body}</div>`;
+}
+function addSeason(key,malId,status){
+  if(!status)return;
+  if(!me){renderOnboarding();return}
+  const list=frCache[key],r=Array.isArray(list)&&list.find(x=>x.malId===malId);if(!r)return;
+  const ex=Object.values(store.anime).find(a=>+a.malId===malId);
+  if(ex){toast(ex.deleted?'Этот сезон в корзине — верни его в «Инструментах»':'Уже в базе');return}
+  const id=newId('a'),now=Date.now();
+  const a=normAnime({title:r.title,malId,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,poster:r.posterLarge||r.poster,
+    genres:r.genres,themes:r.themes,shikiFr:key,addedBy:me,addedAt:now,u:{[me]:{status,at:now}}},id);
+  commit({['anime/'+id]:a},{kind:'add',anime:id,title:a.title,text:`добавил сезон · ${ST[status].l.toLowerCase()}`});
+  toast(`Сезон в базе: ${ST[status].l}`);
+}
 function markRead(){if(!me)return;commit({[`meta/readAt/${me}`]:Date.now()});toast('Всё прочитано ✓')}
 function delAnime(id){
   const a=store.anime[id];if(!a)return;
@@ -1231,7 +1360,7 @@ function userBlock(uid){
   const x=ui.form.u[uid],mine=uid===me,cls=USERS[uid].cls;
   const rating=x.rating!=null
     ?`<input class="rv rv-num" id="rn-${uid}" type="text" inputmode="decimal" autocomplete="off" value="${fmtR(x.rating)}" onchange="setFormRating('${uid}',this.value)">/10<input type="range" id="rr-${uid}" min="1" max="10" step="0.1" value="${x.rating}" oninput="setFormRating('${uid}',this.value)">`
-    :`<span style="font-size:14;color:var(--td)">без оценки</span>`;
+    :`<span style="font-size:14px;color:var(--td)">без оценки</span>`;
   const inner=`<div class="ub-grid">
       <div><label class="f-label">Статус</label><select class="f-input sel" onchange="fset('u.${uid}.status',this.value)">${ST_ORDER.map(k=>`<option value="${k}" ${x.status===k?'selected':''}>${ST[k].l}</option>`).join('')}</select></div>
       <div><label class="ihr-row"><input type="checkbox" ${x.rating!=null?'checked':''} onchange="fset('u.${uid}.rating',this.checked?7:null);render()" style="accent-color:var(--pu)"> Оценка <span style="color:var(--td)">(до просмотра — ожидание)</span></label>${rating}</div>
@@ -1249,7 +1378,7 @@ function renderForm(){
     <div class="form-title">${ui.editId?'Редактировать':'Добавить аниме'}</div>
     <div class="form-grid">
       <div class="form-full autocomplete-wrap">
-        <label class="f-label">Название <span style="color:var(--td);font-size:12">(начни вводить — подтянутся данные с Шикимори)</span></label>
+        <label class="f-label">Название <span style="color:var(--td);font-size:12px">(начни вводить — подтянутся данные с Шикимори)</span></label>
         <input class="f-input" data-title-input value="${esc(f.title==='Без названия'?'':f.title)}" placeholder="Например: Vinland Saga" oninput="fset('title',this.value);scheduleJikanSearch(this.value)" autocomplete="off">
         <div class="ac-dropdown" id="ac-dropdown"></div>
         ${fetchedMeta}
@@ -1264,11 +1393,11 @@ function renderForm(){
         <label class="f-label">Темы</label>
         <div>${THEMES_S.map((t,i)=>`<span class="gtag clickable ${f.themes.includes(t)?'th-on':''}" onclick="toggleFormTag('themes',${i},this)">${t}</span>`).join('')}</div>
       </div>
-      <div class="form-full"><label class="f-label">Франшиза <span style="color:var(--td);font-size:12">(для группировки сезонов; пусто — по названию)</span></label>
+      <div class="form-full"><label class="f-label">Франшиза <span style="color:var(--td);font-size:12px">(для группировки сезонов; пусто — по названию)</span></label>
         <input class="f-input" list="franchise-list" value="${esc(f.franchise||'')}" placeholder="Авто" oninput="fset('franchise',this.value.trim()||null)">
         <datalist id="franchise-list">${[...new Set(live().map(x=>x.franchise).filter(Boolean))].map(fr=>`<option value="${esc(fr)}">`).join('')}</datalist>
       </div>
-      <div class="form-full"><label class="f-label">Общая заметка <span style="color:var(--td);font-size:12">(правят оба; личное — в своём комментарии выше)</span></label><input class="f-input" value="${esc(f.note||'')}" placeholder="Общие заметки..." oninput="fset('note',this.value)"></div>
+      <div class="form-full"><label class="f-label">Общая заметка <span style="color:var(--td);font-size:12px">(правят оба; личное — в своём комментарии выше)</span></label><input class="f-input" value="${esc(f.note||'')}" placeholder="Общие заметки..." oninput="fset('note',this.value)"></div>
       <div class="form-full"><label class="f-label">Ссылка, где смотреть</label><input class="f-input" value="${esc(f.sourceUrl||'')}" placeholder="https://..." oninput="fset('sourceUrl',this.value.trim()||null)"></div>
     </div>
     <div class="form-actions"><button class="btn" onclick="closeForm()">Отмена</button><button class="btn btn-primary" onclick="saveForm()">Сохранить</button></div>
@@ -1327,7 +1456,7 @@ const SHIKI='https://shikimori.io';
 const TAGN=s=>String(s||'').toLowerCase().replace(/[ёэ]/g,'е').trim();
 const TAG_MAP=(()=>{const m={};[...GENRES_S,...THEMES_S].forEach(t=>m[TAGN(t)]=t);return m})();
 const SHIKI_KIND={tv:'TV',movie:'Movie',ova:'OVA',ona:'ONA',special:'Special',tv_special:'TV Special',music:'Music',pv:'PV',cm:'CM'};
-const GQL_FIELDS='id russian name kind score episodes episodesAired airedOn { year } poster { mainUrl previewUrl } genres { russian kind }';
+const GQL_FIELDS='id russian name kind status score episodes episodesAired franchise airedOn { year date } poster { mainUrl previewUrl } genres { russian kind }';
 let shikiLast=0;
 async function shikiGql(args){
   const wait=Math.max(0,700-(Date.now()-shikiLast));
@@ -1345,7 +1474,8 @@ function mapShiki(a){
   const g=a.genres||[],tag=x=>TAG_MAP[TAGN(x.russian)];
   return{malId:+a.id,title:a.russian||a.name,titleEn:a.name,year:a.airedOn?.year||null,type:SHIKI_KIND[a.kind]||a.kind||null,
     episodes:a.episodes||a.episodesAired||null,malScore:a.score||null,poster:a.poster?.previewUrl||null,posterLarge:a.poster?.mainUrl||null,
-    genres:g.filter(x=>x.kind==='genre').map(tag).filter(Boolean),themes:g.filter(x=>x.kind!=='genre').map(tag).filter(Boolean)};
+    genres:g.filter(x=>x.kind==='genre').map(tag).filter(Boolean),themes:g.filter(x=>x.kind!=='genre').map(tag).filter(Boolean),
+    shikiFr:a.franchise||'-',date:a.airedOn?.date||null,status:a.status||null};
 }
 const metaCache={};
 async function metaSearch(q){
@@ -1440,7 +1570,7 @@ function hideAutocomplete(){const w=$('ac-dropdown');if(w)w.innerHTML=''}
 function pickSuggestion(i){
   const r=window.__acResults?.[i];if(!r)return;
   const f=ui.form;
-  Object.assign(f,{title:r.title,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,malId:r.malId,poster:r.posterLarge||r.poster});
+  Object.assign(f,{title:r.title,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,malId:r.malId,poster:r.posterLarge||r.poster,shikiFr:r.shikiFr||null});
   f.genres=[...new Set([...f.genres,...r.genres])];
   f.themes=[...new Set([...f.themes,...r.themes])];
   hideAutocomplete();render();toast('Данные подтянуты ✓');
@@ -1455,6 +1585,7 @@ function metaUpdates(a,r,force){
   ['year','type','episodes','malScore'].forEach(k=>{const v=force?(r[k]??a[k]):(a[k]??r[k]);if(v!=null&&v!==a[k])up[p+k]=v});
   if(!a.genres.length&&r.genres.length)up[p+'genres']=r.genres;
   if(!a.themes.length&&r.themes.length)up[p+'themes']=r.themes;
+  if(r.shikiFr&&a.shikiFr!==r.shikiFr)up[p+'shikiFr']=r.shikiFr;
   return up;
 }
 async function openPosterPicker(id){
@@ -1462,21 +1593,21 @@ async function openPosterPicker(id){
   if(picker.style.display==='block'){picker.style.display='none';return}
   document.querySelectorAll('.poster-picker').forEach(p=>p.style.display='none');
   picker.style.display='block';
-  picker.innerHTML='<div style="padding:10px;color:var(--tm);font-size:14">Ищу варианты на Шикимори…</div>';
+  picker.innerHTML='<div style="padding:10px;color:var(--tm);font-size:14px">Ищу варианты на Шикимори…</div>';
   let results=a.malId?[...await metaById(a.malId)]:[];
   const seen=new Set(results.map(r=>r.malId));
   for(const q of[a.title,trimSubtitle(a.title)]){
     if(results.length>=6)break;
     (await metaSearch(q)).forEach(r=>{if(!seen.has(r.malId)){results.push(r);seen.add(r.malId)}});
   }
-  if(!results.length){picker.innerHTML='<div style="padding:10px;color:var(--re);font-size:14">Ничего не нашлось. Открой ✎ и начни вводить название заново.</div>';return}
+  if(!results.length){picker.innerHTML='<div style="padding:10px;color:var(--re);font-size:14px">Ничего не нашлось. Открой ✎ и начни вводить название заново.</div>';return}
   window.__pickerResults={...(window.__pickerResults||{}),[id]:results};
-  picker.innerHTML=`<div style="padding:8px 10px;background:var(--s2);font-size:14;color:var(--tm)">Выбери правильный тайтл для: <strong style="color:var(--tx)">${esc(a.title)}</strong></div>
+  picker.innerHTML=`<div style="padding:8px 10px;background:var(--s2);font-size:14px;color:var(--tm)">Выбери правильный тайтл для: <strong style="color:var(--tx)">${esc(a.title)}</strong></div>
     <div style="display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:var(--s2)">
       ${results.slice(0,7).map((r,i)=>`<div style="flex-shrink:0;width:90px;cursor:pointer;text-align:center" onclick="applyPosterChoice('${id}',${i})">
         ${r.poster?`<img src="${esc(r.poster)}" style="width:90px;height:130px;object-fit:cover;border-radius:4px;border:2px solid ${r.malId===a.malId?'var(--gr)':'transparent'}">`:'<div style="width:90px;height:130px;background:var(--s3);border-radius:4px"></div>'}
-        <div style="font-size:13;color:var(--tx);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(r.title)}">${esc(r.title)}</div>
-        <div style="font-size:12;color:var(--tm)">${[r.year,r.type,r.malScore?'★'+r.malScore:''].filter(Boolean).join(' · ')}</div>
+        <div style="font-size:13px;color:var(--tx);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(r.title)}">${esc(r.title)}</div>
+        <div style="font-size:12px;color:var(--tm)">${[r.year,r.type,r.malScore?'★'+r.malScore:''].filter(Boolean).join(' · ')}</div>
       </div>`).join('')}
     </div>
     <div style="padding:6px 10px;background:var(--s2);border-top:1px solid var(--b1);display:flex;gap:6px;justify-content:flex-end">
@@ -1513,7 +1644,7 @@ async function bulkFetchMeta(){
   commit(batch,found?{kind:'meta',text:`подтянул данные с Шикимори для ${found} тайтлов`}:null,{silent:true});
   busy=false;
   status.textContent=bulkCancelled?'Остановлено':'Готово!';btn.textContent='Ещё раз';btn.disabled=false;btn.onclick=bulkFetchMeta;
-  lastBulkReport=`<div style="padding:10px;background:var(--s2);border-radius:var(--rs);font-size:14;line-height:1.6">✓ Подтянуто: <strong style="color:var(--gr)">${found}</strong>${missed.length?`<br>⚠ Не нашлось: <strong style="color:var(--re)">${missed.length}</strong><details style="margin-top:6px"><summary style="cursor:pointer;color:var(--tm)">Список</summary><div style="margin-top:6px;color:var(--tm);font-size:13;line-height:1.8">${missed.map(t=>'• '+esc(t)).join('<br>')}</div></details><div style="margin-top:6px;color:var(--tm);font-size:13">Для них: клик по постеру в списке → выбрать вручную.</div>`:''}</div>`;
+  lastBulkReport=`<div style="padding:10px;background:var(--s2);border-radius:var(--rs);font-size:14px;line-height:1.6">✓ Подтянуто: <strong style="color:var(--gr)">${found}</strong>${missed.length?`<br>⚠ Не нашлось: <strong style="color:var(--re)">${missed.length}</strong><details style="margin-top:6px"><summary style="cursor:pointer;color:var(--tm)">Список</summary><div style="margin-top:6px;color:var(--tm);font-size:13px;line-height:1.8">${missed.map(t=>'• '+esc(t)).join('<br>')}</div></details><div style="margin-top:6px;color:var(--tm);font-size:13px">Для них: клик по постеру в списке → выбрать вручную.</div>`:''}</div>`;
   report.innerHTML=lastBulkReport;
   toast(`Готово: ${found} подтянуто`);
   if(pendingRender)setTimeout(scheduleRender,1500);
@@ -1546,7 +1677,7 @@ function renderGrouped(sorted){
       <div class="fr-body">${cards}</div>
     </div>`;
   }
-  return out+`<div style="text-align:center;font-size:14;color:var(--tm);padding:14px 0 4px">${sorted.length} тайтлов · ${groups.size} групп</div>`;
+  return out+`<div style="text-align:center;font-size:14px;color:var(--tm);padding:14px 0 4px">${sorted.length} тайтлов · ${groups.size} групп</div>`;
 }
 
 // ─── Что смотреть ────────────────────────────────────────────
@@ -1661,7 +1792,7 @@ function spinRoulette(){
       <div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap">
         ${a.poster?`<img src="${esc(a.poster)}" style="width:60px;height:86px;border-radius:6px;object-fit:cover">`:''}
         <div style="text-align:left"><div style="font-family:var(--head);font-size:16px;font-weight:700">${esc(a.title)}</div>
-        <div style="font-size:14;color:var(--tm)">${[a.year,a.type,a.episodes?a.episodes+' эп.':null,a.malScore?'MAL ★ '+a.malScore:null].filter(Boolean).join(' · ')}</div>${whyTags(winner.why)}</div>
+        <div style="font-size:14px;color:var(--tm)">${[a.year,a.type,a.episodes?a.episodes+' эп.':null,a.malScore?'MAL ★ '+a.malScore:null].filter(Boolean).join(' · ')}</div>${whyTags(winner.why)}</div>
       </div>
       <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
         <button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим вместе ▶</button>
@@ -1673,12 +1804,211 @@ function spinRoulette(){
   spin();
 }
 
+// ─── Подбор с Шикимори ───────────────────────────────────────
+// Вкус = любимые жанры и темы из профиля + жанры тайтлов, которые человек оценил (8+ тянет вверх, низкие — вниз, брошенное — вниз).
+// Нелюбимые жанры исключаются прямо в запросе к Шикимори («!id»). Всё, что уже есть в базе (и в корзине), пропускается.
+const REC={mode:'both',loading:false,progress:'',items:null,sequels:[],shown:20,at:0,err:''};
+try{const c=JSON.parse(localStorage.getItem('ab6_recs')||'null');if(c&&Array.isArray(c.items))Object.assign(REC,{mode:c.mode||'both',items:c.items,sequels:c.sequels||[],at:c.at||0})}catch{}
+let shikiGenreIds=null;
+async function loadShikiGenres(){
+  if(shikiGenreIds)return shikiGenreIds;
+  try{const c=JSON.parse(localStorage.getItem('ab6_shiki_genres')||'null');if(c&&c.at>Date.now()-30*864e5){shikiGenreIds=c.map;return shikiGenreIds}}catch{}
+  const res=await fetch(SHIKI+'/api/graphql',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:'{ genres(entryType: Anime) { id russian } }'}),signal:AbortSignal.timeout(15000)});
+  const j=await res.json();const map={};
+  (j.data?.genres||[]).forEach(g=>{const t=TAG_MAP[TAGN(g.russian)];if(t)map[t]=g.id});
+  if(!Object.keys(map).length)throw new Error('Шикимори не отдал список жанров');
+  localStorage.setItem('ab6_shiki_genres',JSON.stringify({at:Date.now(),map}));
+  return shikiGenreIds=map;
+}
+function tasteOf(uid){
+  const w={},dis=new Set(),p=store.profiles[uid]||{};
+  const add=(t,v)=>{w[t]=(w[t]||0)+v};
+  [...(p.favGenres||[]),...(p.favThemes||[])].forEach(t=>add(t,4));
+  [...(p.disGenres||[]),...(p.disThemes||[])].forEach(t=>dis.add(t));
+  live().forEach(a=>{
+    const x=a.u[uid],tags=[...a.genres,...a.themes];if(!tags.length)return;
+    if(rated(a,uid))tags.forEach(t=>add(t,(x.rating-6.5)*.5));
+    if(NOPE.has(x.status))tags.forEach(t=>add(t,-.8));
+    else if(x.status!=='none')tags.forEach(t=>add(t,.4));
+  });
+  return{w,dis};
+}
+function recTaste(mode){
+  const uids=mode==='both'?UIDS:[mode];
+  const w={},dis=new Set();
+  uids.forEach(u=>{const t=tasteOf(u);Object.entries(t.w).forEach(([k,v])=>w[k]=(w[k]||0)+v);t.dis.forEach(d=>dis.add(d))});
+  dis.forEach(d=>delete w[d]);
+  // Темы (исекай, гарем, супер сила…) говорят о вкусе больше, чем общие жанры вроде «Фэнтэзи», которые стоят почти везде
+  Object.keys(w).forEach(k=>{if(THEMES_S.includes(k))w[k]*=2});
+  const top=Object.entries(w).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  return{w,dis:[...dis],top};
+}
+function recClean(t){return String(t||'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim()}
+async function fetchRecs(){
+  if(REC.loading)return;
+  if(REC.mode!=='both'&&!me){renderOnboarding();return}
+  const taste=recTaste(REC.mode);
+  if(taste.top.length<2){toast('Мало данных о вкусе: отметьте любимые жанры в «Профилях» или оцените пару тайтлов');return}
+  REC.loading=true;REC.err='';REC.progress='Загружаю жанры Шикимори…';busy=true;render();
+  try{
+    const ids=await loadShikiGenres();
+    const topAll=taste.top.map(([t])=>t).filter(t=>ids[t]);
+    const tg=topAll.filter(t=>GENRES_S.includes(t)).slice(0,3),tt=topAll.filter(t=>THEMES_S.includes(t)).slice(0,3);
+    const not=[...taste.dis.filter(t=>ids[t]).map(t=>'!'+ids[t]),'!15'];// 15 — «Детское» на Шикимори
+    const combos=[...tt.map(t=>[t]),...tg.map(t=>[t]),[tg[0],tt[0]],[tg[0],tt[1]],[tg[1],tt[0]],[tg[0],tg[1]]].filter(c=>c.every(Boolean));
+    const F='id russian name kind score episodes episodesAired franchise description airedOn { year } poster { mainUrl previewUrl } genres { russian kind }';
+    const pool=new Map();
+    for(let i=0;i<combos.length;i++){
+      REC.progress=`Ищу на Шикимори: ${combos[i].join(' + ')} (${i+1} из ${combos.length})…`;updateRecProgress();
+      const g=[...combos[i].map(t=>ids[t]),...not].join(',');
+      const wait=Math.max(0,700-(Date.now()-shikiLast));if(wait)await new Promise(r=>setTimeout(r,wait));shikiLast=Date.now();
+      const res=await fetch(SHIKI+'/api/graphql',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(15000),
+        body:JSON.stringify({query:`{ animes(genre: "${g}", limit: 40, order: ranked, kind: "tv,ona,movie", score: 7, status: "released,ongoing") { ${F} } }`})});
+      if(res.status===429){await new Promise(r=>setTimeout(r,2500));i--;continue}
+      if(!res.ok)throw new Error('Шикимори ответил '+res.status);
+      const j=await res.json();if(j.errors)throw new Error(j.errors[0]?.message||'ошибка Шикимори');
+      (j.data?.animes||[]).forEach(a=>{if(!pool.has(a.id))pool.set(a.id,a)});
+    }
+    REC.progress='Сверяю с базой…';updateRecProgress();
+    // Франшизы того, что уже есть в базе: продолжения показываем отдельно
+    const all=Object.values(store.anime),have=new Set(all.map(a=>+a.malId).filter(Boolean)),haveT=new Set(all.map(a=>norm(a.title)));
+    const prefixes=[...haveT].filter(t=>t.length>=6);
+    const maxW=Math.max(...taste.top.map(([,v])=>v),1);
+    const baseIds=[...have],fr=new Set();
+    for(let i=0;i<baseIds.length;i+=50){
+      const wait=Math.max(0,700-(Date.now()-shikiLast));if(wait)await new Promise(r=>setTimeout(r,wait));shikiLast=Date.now();
+      try{const res=await fetch(SHIKI+'/api/graphql',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(15000),body:JSON.stringify({query:`{ animes(ids: "${baseIds.slice(i,i+50).join(',')}", limit: 50) { franchise } }`})});
+        const j=await res.json();(j.data?.animes||[]).forEach(a=>a.franchise&&fr.add(a.franchise))}catch(e){console.warn('franchise lookup failed',e)}
+    }
+    const inBase=m=>have.has(m.malId)||haveT.has(norm(m.title));
+    // Совпадение по вкусу (веса 0…1, делим на √числа тегов, чтобы не выигрывали тайтлы с кучей жанров) + качество по Шикимори
+    const mk=raw=>{
+      const m=mapShiki(raw),tags=[...m.genres,...m.themes];
+      if(tags.some(t=>taste.dis.includes(t)))return null;
+      const hits=tags.filter(t=>taste.w[t]>0).sort((a,b)=>taste.w[b]-taste.w[a]);
+      const aff=tags.reduce((s,t)=>s+(taste.w[t]||0)/maxW,0)/Math.sqrt(Math.max(tags.length,1));
+      return{...m,franchiseKey:raw.franchise||null,desc:recClean(raw.description).slice(0,600),hits,score:Math.round((aff*12+((m.malScore||7)-7)*5)*10)/10};
+    };
+    const isSeq=(m,raw)=>(raw.franchise&&fr.has(raw.franchise))||prefixes.some(t=>norm(m.title).startsWith(t));
+    const items=[],sequels=[];
+    pool.forEach(raw=>{
+      const r=mk(raw);if(!r||inBase(r))return;
+      (isSeq(r,raw)?sequels:items).push(r);
+    });
+    items.sort((a,b)=>b.score-a.score);
+    // Из одной франшизы в основной список — один тайтл, самый ранний из найденных
+    const first={};
+    items.forEach(r=>{if(r.franchiseKey){const f=first[r.franchiseKey];if(!f||(r.year||9999)<(f.year||9999))first[r.franchiseKey]=r}});
+    let main=items.filter(r=>!r.franchiseKey||first[r.franchiseKey]===r);
+    // Похоже на продолжение («2», «Часть 2», «сезон»)? Ищем первый сезон франшизы и предлагаем его
+    const SEQ=/(^|[^a-zа-я0-9])(\d+|ii|iii|iv)([^a-zа-я0-9]|$)|сезон|часть|season|part|2nd|3rd/;
+    const sus=main.filter(r=>r.franchiseKey&&SEQ.test(r.title.toLowerCase().replace(/ё/g,'е'))).slice(0,12);
+    for(let i=0;i<sus.length;i++){
+      const r=sus[i];
+      REC.progress=`Ищу первые сезоны (${i+1} из ${sus.length})…`;updateRecProgress();
+      const wait=Math.max(0,700-(Date.now()-shikiLast));if(wait)await new Promise(res=>setTimeout(res,wait));shikiLast=Date.now();
+      let list=[];
+      try{
+        const res=await fetch(SHIKI+'/api/graphql',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(15000),
+          body:JSON.stringify({query:`{ animes(franchise: "${r.franchiseKey}", limit: 50, kind: "tv,ona,movie") { ${F} } }`})});
+        list=((await res.json()).data?.animes||[]).filter(x=>x.airedOn?.year);
+      }catch(e){console.warn('franchise root failed',e);continue}
+      const KO={tv:0,ona:1,movie:2};
+      list.sort((x,y)=>x.airedOn.year-y.airedOn.year||(KO[x.kind]??3)-(KO[y.kind]??3));
+      const rootRaw=list[0];if(!rootRaw||+rootRaw.id===r.malId)continue;
+      const root=mapShiki(rootRaw);
+      if(inBase(root)){main=main.filter(x=>x!==r);sequels.push(r);continue}
+      const rr=mk(rootRaw);
+      main=main.map(x=>x===r?(rr?{...rr,score:Math.max(rr.score,r.score)}:x):x);
+    }
+    const seenId=new Set();
+    REC.items=main.filter(r=>!seenId.has(r.malId)&&seenId.add(r.malId)).sort((a,b)=>b.score-a.score);
+    // Продолжения: по одному на франшизу — самое раннее из тех, что ещё не в базе (его и смотреть следующим)
+    const sf={};sequels.forEach(r=>{const k=r.franchiseKey||r.title;const f=sf[k];if(!f||(r.year||9999)<(f.year||9999))sf[k]=r});
+    REC.sequels=Object.values(sf).sort((a,b)=>(b.malScore||0)-(a.malScore||0)).slice(0,15);REC.shown=20;REC.at=Date.now();
+    localStorage.setItem('ab6_recs',JSON.stringify({mode:REC.mode,items:REC.items.slice(0,150),sequels:REC.sequels,at:REC.at}));
+    toast(`Нашёл ${REC.items.length} новых тайтлов`);
+  }catch(e){console.warn(e);REC.err=String(e.message||e)}
+  REC.loading=false;busy=false;render();
+}
+function updateRecProgress(){const el=$('rec-progress');if(el)el.textContent=REC.progress}
+function setRecMode(m){if(REC.loading)return;REC.mode=m;render()}
+// Добавить рекомендацию в базу со своим статусом (друг увидит её в «Ждут тебя»)
+function addRec(malId,status,together){
+  if(!me){renderOnboarding();return}
+  const r=[...(REC.items||[]),...REC.sequels].find(x=>x.malId===malId);if(!r)return;
+  if(Object.values(store.anime).some(a=>+a.malId===malId)){toast('Уже есть в базе');return}
+  const id=newId('a'),now=Date.now();
+  const a=normAnime({title:r.title,malId:r.malId,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,poster:r.posterLarge||r.poster,
+    genres:r.genres,themes:r.themes,shikiFr:r.franchiseKey||'-',priority:together?1:0,addedBy:me,addedAt:now,u:{[me]:{status,at:now}}},id);
+  commit({['anime/'+id]:a},{kind:'add',anime:id,title:a.title,text:`добавил из подбора · ${ST[status].l.toLowerCase()}${together?' · в очередь «Вместе» 🍿':''}`});
+  toast(together?'В базе и в очереди «Вместе» 🍿':`В базе: ${ST[status].l}`);
+}
+function recRow(r){
+  const inBase=Object.values(store.anime).find(a=>+a.malId===r.malId);
+  const meta=[r.year,r.type,r.episodes?r.episodes+' эп.':null].filter(Boolean).join(' · ');
+  const tags=[...r.genres,...r.themes];
+  const acts=inBase
+    ?`<div class="rec-acts"><span class="ok-box" style="margin:0;padding:6px 12px">✓ В базе: ${esc(ST[inBase.u[me]?.status||'none'].l)}</span><button class="btn btn-sm" onclick="openInList('${inBase.id}')">Открыть карточку</button></div>`
+    :`<div class="rec-acts">
+      <button class="btn btn-sm btn-primary" onclick="addRec(${r.malId},'planned',true)">🍿 Вместе</button>
+      <button class="btn btn-sm" onclick="addRec(${r.malId},'planned')">В планы</button>
+      <button class="btn btn-sm" onclick="addRec(${r.malId},'try_ep1')">Глянуть 1 серию</button>
+      <button class="btn btn-sm" onclick="addRec(${r.malId},'completed')">Уже смотрел</button>
+      <button class="btn btn-sm btn-danger" onclick="addRec(${r.malId},'skip')">Не интересно</button>
+    </div>`;
+  return`<div class="rec">
+    ${r.poster?`<img class="rec-poster" src="${esc(r.posterLarge||r.poster)}" loading="lazy" alt="">`:`<div class="rec-poster"></div>`}
+    <div class="rec-info">
+      <a class="rec-title" href="${SHIKI}/animes/${r.malId}" target="_blank" rel="noopener" title="Открыть на Шикимори">${esc(r.title)}</a>
+      <div class="rec-meta">${meta?`<span>${esc(meta)}</span>`:''}${r.malScore?`<span class="mal-score">★ ${r.malScore}</span>`:''}</div>
+      <div class="genres-row">${tags.map(t=>`<span class="gtag ${r.hits.includes(t)?'hit':(THEMES_S.includes(t)?'theme':'')}">${esc(t)}</span>`).join('')}</div>
+      ${r.desc?`<div class="rec-desc" onclick="this.classList.toggle('open')" title="Нажми, чтобы развернуть">${esc(r.desc)}</div>`:''}
+      ${acts}
+    </div>
+  </div>`;
+}
+function renderRecs(){
+  const o=me?other(me):null;
+  const modes=[['both','Для нас двоих'],...(me?[[me,'Только для меня'],[o,'Для '+(o==='ilya'?'Ильи':'Кирилла')]]:[])];
+  if(REC.mode!=='both'&&!UIDS.includes(REC.mode))REC.mode='both';
+  const taste=recTaste(REC.mode);
+  const fresh=(REC.items||[]).filter(r=>!Object.values(store.anime).some(a=>+a.malId===r.malId));
+  const added=(REC.items||[]).filter(r=>Object.values(store.anime).some(a=>+a.malId===r.malId));
+  const list=[...added.filter(r=>Date.now()-(Object.values(store.anime).find(a=>+a.malId===r.malId)?.addedAt||0)<6*3600e3),...fresh];
+  return`<div class="watch-grid">
+    <div class="w-card">
+      <div class="w-title">✨ Подбор с Шикимори</div>
+      <div class="w-sub">Ищу тайтлы с оценкой от 7 по вашим любимым жанрам и темам — из «Профилей» и из того, что вы уже оценили. Всё, что есть в базе, пропускаю. Отмечай статус — тайтл попадёт в базу, и друг увидит его в «Ждут тебя».</div>
+      <div class="rec-modes">${modes.map(([k,l])=>`<button class="chip ${REC.mode===k?'active':''}" onclick="setRecMode('${k}')">${l}</button>`).join('')}</div>
+      <div class="f-label">Ищу по вкусу:</div>
+      <div class="taste">${taste.top.slice(0,8).map(([t])=>`<span class="gtag hit" style="background:var(--pu2);color:var(--put);border-color:var(--pu)">${esc(t)}</span>`).join('')||'<span style="color:var(--tm)">пока нечего — отметьте любимые жанры в «Профилях»</span>'}</div>
+      ${taste.dis.length?`<div class="f-label" style="margin-top:8px">Не показываю:</div><div class="taste">${taste.dis.map(t=>`<span class="gtag neg-on">${esc(t)}</span>`).join('')}</div>`:''}
+      <button class="btn btn-primary rec-go" onclick="fetchRecs()" ${REC.loading?'disabled':''}>${REC.loading?'Ищу…':REC.items?'🔄 Подобрать заново':'✨ Получить рекомендации'}</button>
+      ${REC.loading?`<div class="rec-progress" id="rec-progress">${esc(REC.progress)}</div>`:''}
+      ${REC.err?`<div class="warn" style="margin-top:10px">Не получилось: ${esc(REC.err)}. Попробуй ещё раз через минуту.</div>`:''}
+      ${REC.at&&!REC.loading?`<div style="color:var(--td);font-size:14px;margin-top:8px">Подборка от ${new Date(REC.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</div>`:''}
+    </div>
+    ${REC.items&&!REC.loading?`<div class="w-card">
+      <div class="sec-head"><div class="w-title">Новое для вас</div><span class="cnt">${fresh.length}</span></div>
+      <div class="w-sub">Сверху — больше совпадений по вкусу. Подсвечены жанры, которые вы любите. Нажми на описание, чтобы развернуть.</div>
+      ${list.length?list.slice(0,REC.shown).map(recRow).join(''):'<div style="color:var(--tm)">Всё разобрали 🎉 Жми «Подобрать заново».</div>'}
+      ${list.length>REC.shown?`<button class="btn" style="width:100%" onclick="REC.shown+=20;render()">Показать ещё (${list.length-REC.shown})</button>`:''}
+    </div>`:''}
+    ${REC.sequels.length&&!REC.loading?`<div class="w-card">
+      <div class="w-title">🔁 Продолжения того, что у вас есть</div>
+      <div class="w-sub">Сезоны и фильмы из франшиз, которые уже лежат в базе.</div>
+      ${REC.sequels.map(recRow).join('')}
+    </div>`:''}
+  </div>`;
+}
+
 // ─── Лента ───────────────────────────────────────────────────
 function renderFeed(){
   const ev=Object.entries(store.activity).map(([id,e])=>({id,...e})).filter(e=>e.who&&e.at).sort((a,b)=>b.at-a.at).slice(0,200);
   const r=readAt(),n=unreadEvents().length;
   if(!ev.length)return`<div class="empty">Тут будет лента: кто что добавил, посмотрел, оценил и прокомментировал.${fb.roomRef?'':'<br>Подключите общую базу во вкладке «Синхра» — и видно станет обоим.'}</div>`;
-  let out=`<div class="filter-bar" style="justify-content:space-between"><span style="font-size:15;color:var(--tm)">${n?`<b style="color:var(--go)">${n}</b> новых от ${me?(other(me)==='ilya'?'Ильи':'Кирилла'):''}`:'Всё прочитано'}</span>${n?`<button class="btn btn-sm" onclick="markRead()">✓ Прочитано</button>`:''}</div>`;
+  let out=`<div class="filter-bar" style="justify-content:space-between"><span style="font-size:15px;color:var(--tm)">${n?`<b style="color:var(--go)">${n}</b> новых от ${me?(other(me)==='ilya'?'Ильи':'Кирилла'):''}`:'Всё прочитано'}</span>${n?`<button class="btn btn-sm" onclick="markRead()">✓ Прочитано</button>`:''}</div>`;
   let day='';
   ev.forEach(e=>{
     const d=dayLabel(e.at);
@@ -1700,7 +2030,7 @@ function renderProfiles(){
     const seen=L.filter(a=>SEEN.has(a.u[uid].status)).length;
     const chips=(list,type,cls,src)=>src.map((g,i)=>`<span class="gtag clickable ${list.includes(g)?cls:''}" ${mine?`onclick="togglePG('${type}',${i})"`:''}>${g}</span>`).join('');
     return`<div class="profile-card ${mine?'':'ro'}">
-      <div class="profile-hdr"><div class="avatar ${u.cls}">${u.av}</div><div><div class="profile-name">${u.name}${mine?' <span style="font-size:14;color:var(--tm)">(ты)</span>':''}</div><div class="profile-meta">смотрел ${watched} · досмотрел ${seen} · в планах ${planned}${mine?'':' · правит только он сам'}</div></div></div>
+      <div class="profile-hdr"><div class="avatar ${u.cls}">${u.av}</div><div><div class="profile-name">${u.name}${mine?' <span style="font-size:14px;color:var(--tm)">(ты)</span>':''}</div><div class="profile-meta">смотрел ${watched} · досмотрел ${seen} · в планах ${planned}${mine?'':' · правит только он сам'}</div></div></div>
       <div class="sec-label">Любимые жанры</div><div>${chips(p.favGenres,'favGenres','sel-on',GENRES_S)}</div>
       <div class="sec-label neg">Не нравятся жанры</div><div>${chips(p.disGenres,'disGenres','neg-on',GENRES_S)}</div>
       <div class="sec-label theme">Любимые темы</div><div>${chips(p.favThemes,'favThemes','th-on',THEMES_S)}</div>
@@ -1725,8 +2055,8 @@ function computeGenreStats(list,uid){
   return Object.entries(by).filter(([,v])=>v.count>=2).map(([g,v])=>({genre:g,avg:v.sum/v.count,count:v.count})).sort((a,b)=>b.avg-a.avg).slice(0,10);
 }
 function renderGenreBars(stats,cls){
-  if(!stats||!stats.length)return'<div style="color:var(--tm);font-size:15">Недостаточно данных</div>';
-  return stats.map(s=>`<div class="bar-row"><span class="bar-label">${esc(s.genre)}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${(s.avg*10).toFixed(1)}%"></div></div><span class="bar-val">${s.avg.toFixed(1)}</span><span style="color:var(--td);font-size:13;width:28px">×${s.count}</span></div>`).join('');
+  if(!stats||!stats.length)return'<div style="color:var(--tm);font-size:15px">Недостаточно данных</div>';
+  return stats.map(s=>`<div class="bar-row"><span class="bar-label">${esc(s.genre)}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${(s.avg*10).toFixed(1)}%"></div></div><span class="bar-val">${s.avg.toFixed(1)}</span><span style="color:var(--td);font-size:13px;width:28px">×${s.count}</span></div>`).join('');
 }
 function computeCompatibility(both){
   if(both.length<2)return{score:0,desc:'',avgDiff:0};
@@ -1746,10 +2076,10 @@ function renderTastePattern(both){
   const iF=stats.filter(s=>s.gap<=-.8).sort((a,b)=>a.gap-b.gap).slice(0,5);
   const common=stats.filter(s=>Math.abs(s.gap)<.5&&s.count>=4&&s.kDev>=0&&s.iDev>=0).sort((a,b)=>(b.kDev+b.iDev)-(a.kDev+a.iDev)).slice(0,5);
   if(!kF.length&&!iF.length&&!common.length)return'';
-  const col=(title,sub,color,bg,items,fmt)=>items.length?`<div><div style="font-size:14;color:${color};margin-bottom:6px;font-weight:500">${title}</div><div style="font-size:13;color:var(--tm);margin-bottom:6px">${sub}</div>${items.map(s=>`<div style="padding:4px 8px;background:${bg};border-radius:4px;margin-bottom:3px;font-size:14;display:flex;justify-content:space-between"><span>${esc(s.genre)}</span><span style="color:var(--tm)">${fmt(s)}</span></div>`).join('')}</div>`:'';
+  const col=(title,sub,color,bg,items,fmt)=>items.length?`<div><div style="font-size:14px;color:${color};margin-bottom:6px;font-weight:500">${title}</div><div style="font-size:13px;color:var(--tm);margin-bottom:6px">${sub}</div>${items.map(s=>`<div style="padding:4px 8px;background:${bg};border-radius:4px;margin-bottom:3px;font-size:14px;display:flex;justify-content:space-between"><span>${esc(s.genre)}</span><span style="color:var(--tm)">${fmt(s)}</span></div>`).join('')}</div>`:'';
   return`<div class="a-card analytics-full">
     <div class="a-title">🎭 Паттерн вкусов <span class="a-title-sub">относительно своей средней оценки у каждого</span></div>
-    <div style="font-size:14;color:var(--tm);margin-bottom:10px">На общих тайтлах Кирилл в среднем ставит <strong style="color:var(--k-col)">${kM.toFixed(1)}</strong>, Илья — <strong style="color:var(--i-col)">${iM.toFixed(1)}</strong>.</div>
+    <div style="font-size:14px;color:var(--tm);margin-bottom:10px">На общих тайтлах Кирилл в среднем ставит <strong style="color:var(--k-col)">${kM.toFixed(1)}</strong>, Илья — <strong style="color:var(--i-col)">${iM.toFixed(1)}</strong>.</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
       ${col('✓ Безопасная зона','обоим заходит выше среднего','var(--gr)','rgba(43,207,150,.08)',common,s=>'×'+s.count)}
       ${col('Кирилл ценит больше','Кирилл поднимает, Илья опускает','var(--k-col)','rgba(123,108,245,.08)',kF,s=>'Δ+'+s.gap.toFixed(1))}
@@ -1779,7 +2109,7 @@ function renderAnalytics(){
   const genreCard=uid=>{const s=gs(uid);return`<div class="a-card"><div class="a-title">🎨 Жанры: ${USERS[uid].name} <span class="a-title-sub">средняя оценка, мин. 2 тайтла</span></div>${renderGenreBars(s,USERS[uid].cls)}</div>`};
   return`<div class="analytics-grid">
     <div class="a-card"><div class="a-title">🎯 Совместимость <span class="a-title-sub">по ${both.length} тайтлам, которые оценили оба</span></div>
-      ${both.length>=2?`<div class="compat-big"><span class="compat-num">${compat.score}</span><span class="compat-max">/ 100</span></div><div class="compat-desc">${compat.desc}<br>Средняя разница в оценках: <strong style="color:var(--tx)">${compat.avgDiff.toFixed(1)}</strong> балла</div>`:'<div style="color:var(--tm);font-size:15">Нужно минимум 2 тайтла с оценками обоих</div>'}
+      ${both.length>=2?`<div class="compat-big"><span class="compat-num">${compat.score}</span><span class="compat-max">/ 100</span></div><div class="compat-desc">${compat.desc}<br>Средняя разница в оценках: <strong style="color:var(--tx)">${compat.avgDiff.toFixed(1)}</strong> балла</div>`:'<div style="color:var(--tm);font-size:15px">Нужно минимум 2 тайтла с оценками обоих</div>'}
     </div>
     <div class="a-card"><div class="a-title">📊 Прогресс</div>
       ${prog.map(([l,v,c])=>`<div class="bar-row"><span class="bar-label">${l}</span><div class="bar-track"><div class="bar-fill ${c==='k'||c==='i'?c:''}" style="width:${pct(v)}%;${bg[c]}"></div></div><span class="bar-val">${v}</span></div>`).join('')}
@@ -1790,7 +2120,7 @@ function renderAnalytics(){
     ${renderTastePattern(both)}
     ${stuck.some(s=>s.items.length)?`<div class="a-card analytics-full"><div class="a-title">💔 Одному зашло, другому нет <span class="a-title-sub">один поставил 8+, второй бросил или отказался</span></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
-      ${stuck.map(s=>`<div><div style="font-size:14;color:var(--tm);margin-bottom:6px">${USERS[s.giver].name} в восторге, ${USERS[s.taker].name} — нет · ${s.items.length}</div>${s.items.map(x=>`<div class="dropout-item"><span class="dropout-title">${esc(x.a.title)}${rated(x.a,s.giver)?` <span style="color:var(--tm);font-size:13">(${USERS[s.giver].av}: ${x.a.u[s.giver].rating})</span>`:''}</span><span class="dropout-why" style="color:${x.c};max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(x.why)}">${esc(x.why)}</span></div>`).join('')||'<div style="font-size:14;color:var(--td)">чисто</div>'}</div>`).join('')}
+      ${stuck.map(s=>`<div><div style="font-size:14px;color:var(--tm);margin-bottom:6px">${USERS[s.giver].name} в восторге, ${USERS[s.taker].name} — нет · ${s.items.length}</div>${s.items.map(x=>`<div class="dropout-item"><span class="dropout-title">${esc(x.a.title)}${rated(x.a,s.giver)?` <span style="color:var(--tm);font-size:13px">(${USERS[s.giver].av}: ${x.a.u[s.giver].rating})</span>`:''}</span><span class="dropout-why" style="color:${x.c};max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(x.why)}">${esc(x.why)}</span></div>`).join('')||'<div style="font-size:14px;color:var(--td)">чисто</div>'}</div>`).join('')}
       </div></div>`:''}
   </div>`;
 }
@@ -1836,7 +2166,7 @@ function renderTools(){
       <div class="tool-title">📥 Импорт с Шикимори</div>
       <div class="tool-sub">Шикимори → профиль → Настройки → Список → «Экспорт» (JSON). Загрузи файл — статусы, оценки и серии лягут в личные поля выбранного человека. Совпадения ищутся по MAL ID и названию, остальное добавится новыми тайтлами.</div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <span style="font-size:14;color:var(--tm)">Чей список:</span>
+        <span style="font-size:14px;color:var(--tm)">Чей список:</span>
         <select class="sel" id="shiki-who">${UIDS.map(k=>`<option value="${k}" ${k===me?'selected':''}>${USERS[k].name}</option>`).join('')}</select>
         <button class="btn btn-primary btn-sm" onclick="$('imp-shiki').click()">Выбрать файл…</button>
       </div>
@@ -1848,7 +2178,7 @@ function renderTools(){
       ${row(d.missingMeta.length,'без MAL/постера')}
       ${row(d.noGenres.length,'без жанров и тем')}
       ${UIDS.map((k,i)=>row(d.noRating[i].length,`посмотрено ${k==='kirill'?'Кириллом':'Ильёй'} без оценки`)).join('')}
-      ${d.dup.length?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--tm);font-size:14">Показать дубли</summary><div style="margin-top:6px;font-size:14;color:var(--tm);line-height:1.8">${d.dup.slice(0,20).map(([a,b])=>`• ${esc(a.title)} ⇄ ${esc(b.title)}`).join('<br>')}</div></details>`:''}
+      ${d.dup.length?`<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--tm);font-size:14px">Показать дубли</summary><div style="margin-top:6px;font-size:14px;color:var(--tm);line-height:1.8">${d.dup.slice(0,20).map(([a,b])=>`• ${esc(a.title)} ⇄ ${esc(b.title)}`).join('<br>')}</div></details>`:''}
       <div class="mini-actions"><button class="btn btn-sm" onclick="setTab('sync')">Подтянуть данные</button></div>
     </div>
     <div class="tool-card">
@@ -1860,17 +2190,17 @@ function renderTools(){
     <div class="tool-card">
       <div class="tool-title">📌 Очередь вечера</div>
       <div class="tool-sub">Топ кандидатов на двоих из базы.</div>
-      ${top.length?top.map(({a,score,why})=>`<div class="w-row">${wPoster(a)}<div class="w-info"><div class="w-name">${esc(a.title)} <span class="score-pill" style="font-size:14">${score>0?'+':''}${score}</span></div>${whyTags(why)}<div class="mini-actions"><button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим ▶</button><button class="btn btn-sm" onclick="setPriority('${a.id}',${(a.priority||0)+1})">+ приоритет</button></div></div></div>`).join(''):'<div class="empty">Кандидатов нет 😄</div>'}
+      ${top.length?top.map(({a,score,why})=>`<div class="w-row">${wPoster(a)}<div class="w-info"><div class="w-name">${esc(a.title)} <span class="score-pill" style="font-size:14px">${score>0?'+':''}${score}</span></div>${whyTags(why)}<div class="mini-actions"><button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим ▶</button><button class="btn btn-sm" onclick="setPriority('${a.id}',${(a.priority||0)+1})">+ приоритет</button></div></div></div>`).join(''):'<div class="empty">Кандидатов нет 😄</div>'}
     </div>
     <div class="tool-card">
-      <div class="tool-title">🗑 Корзина <span style="font-size:14;color:var(--tm);font-weight:400">${trash.length}</span></div>
+      <div class="tool-title">🗑 Корзина <span style="font-size:14px;color:var(--tm);font-weight:400">${trash.length}</span></div>
       <div class="tool-sub">Убранное из списка. Видно обоим, любой может вернуть.</div>
-      ${trash.length?trash.slice(0,30).map(a=>`<div class="issue-row"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.title)}</span><span style="color:var(--td);font-size:13">${a.deletedBy?USERS[a.deletedBy]?.name:''} ${ago(a.deletedAt)}</span><button class="btn btn-sm" onclick="restoreAnime('${a.id}')">Вернуть</button><button class="btn btn-sm btn-danger" onclick="purgeAnime('${a.id}')" title="Удалить насовсем">✕</button></div>`).join(''):'<div style="font-size:14;color:var(--td)">Пусто</div>'}
+      ${trash.length?trash.slice(0,30).map(a=>`<div class="issue-row"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.title)}</span><span style="color:var(--td);font-size:13px">${a.deletedBy?USERS[a.deletedBy]?.name:''} ${ago(a.deletedAt)}</span><button class="btn btn-sm" onclick="restoreAnime('${a.id}')">Вернуть</button><button class="btn btn-sm btn-danger" onclick="purgeAnime('${a.id}')" title="Удалить насовсем">✕</button></div>`).join(''):'<div style="font-size:14px;color:var(--td)">Пусто</div>'}
     </div>
     <div class="tool-card">
       <div class="tool-title">🛟 Бэкапы в браузере</div>
       <div class="tool-sub">Делаются сами перед заменой базы, импортом и подключением к комнате (хранятся последние 3). JSON-файл надёжнее — качай иногда.</div>
-      ${backups.length?backups.map((b,i)=>`<div class="issue-row"><b>${Object.keys(b.anime||{}).length}</b><span>${new Date(b.at).toLocaleString('ru-RU')} · ${esc(b.reason||'')}</span><button class="btn btn-sm" style="margin-left:auto" onclick="restoreBackup(${i})">Откатить</button></div>`).join(''):'<div style="font-size:14;color:var(--td)">Пока нет</div>'}
+      ${backups.length?backups.map((b,i)=>`<div class="issue-row"><b>${Object.keys(b.anime||{}).length}</b><span>${new Date(b.at).toLocaleString('ru-RU')} · ${esc(b.reason||'')}</span><button class="btn btn-sm" style="margin-left:auto" onclick="restoreBackup(${i})">Откатить</button></div>`).join(''):'<div style="font-size:14px;color:var(--td)">Пока нет</div>'}
       <div class="mini-actions"><button class="btn btn-sm" onclick="makeBackup('вручную');toast('Бэкап сохранён');render()">Сделать бэкап сейчас</button></div>
     </div>
   </div>`;
@@ -1910,7 +2240,7 @@ function renderSync(){
       <div class="code" id="rules-box">${esc(FB_RULES)}</div>
       <div class="mini-actions" style="margin-bottom:12px"><button class="btn btn-sm" onclick="copyText('rules-box')">Скопировать правила</button></div>
       <div class="f-label">firebaseConfig</div>
-      <textarea class="ai-box" id="cfg-text" style="min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:14" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;...&quot;,&#10;  authDomain: &quot;...&quot;,&#10;  databaseURL: &quot;https://...firebasedatabase.app&quot;,&#10;  ...&#10;};"></textarea>
+      <textarea class="ai-box" id="cfg-text" style="min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:14px" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;...&quot;,&#10;  authDomain: &quot;...&quot;,&#10;  databaseURL: &quot;https://...firebasedatabase.app&quot;,&#10;  ...&#10;};"></textarea>
       <div class="mini-actions"><button class="btn btn-primary" onclick="saveCfg()">Сохранить конфиг</button></div>
       <div class="sync-desc" style="margin:10px 0 0">Конфиг не секретный. Секрет — код комнаты: у кого он есть, тот видит и правит базу. Не публикуй ссылку-приглашение.</div>
     </div>`;
@@ -1951,9 +2281,9 @@ function renderSync(){
       <div class="sync-icon">🖼️</div><div class="sync-title">Подтянуть постеры и данные</div>
       <div class="sync-desc">С Шикимори (если он недоступен — с MyAnimeList через Jikan): постер, год, тип, число серий, оценка, жанры и темы (если пустые). Ищет по русскому названию, ~0.7 с на тайтл; у кого уже есть ID — одним запросом. Первый результат может промахнуться — поправишь кликом по постеру. <strong style="color:var(--tx)">Без данных: ${missing} из ${live().length}</strong></div>
       <div id="bulk-progress-wrap" style="display:none;margin-bottom:10px">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:14"><span id="bulk-status">Подготовка…</span><span id="bulk-count" style="font-family:var(--head);color:var(--put)">0/0</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:14px"><span id="bulk-status">Подготовка…</span><span id="bulk-count" style="font-family:var(--head);color:var(--put)">0/0</span></div>
         <div class="bar-track" style="height:8px"><div id="bulk-bar" class="bar-fill k" style="width:0%;transition:width .2s"></div></div>
-        <div id="bulk-current" style="font-size:13;color:var(--tm);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+        <div id="bulk-current" style="font-size:13px;color:var(--tm);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
       </div>
       <button id="bulk-btn" class="btn btn-primary" ${missing?'':'disabled'} onclick="bulkFetchMeta()">${missing?`Найти данные для ${missing} тайтлов`:'Всё уже подтянуто ✓'}</button>
       <div id="bulk-report" style="margin-top:10px">${lastBulkReport}</div>
