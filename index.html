@@ -22,7 +22,7 @@
   --k-col:#bfa9ff;--k-bg:#33295c;--i-col:#72e2ff;--i-bg:#11384c;
   --th-col:#8ce8c4;--th-bg:#103328;--th-b:#21604a;
   --st-none:#a9adc8;--st-planned:#ffc05c;--st-try:#4fe0f0;--st-watching:#73b8ff;--st-rewatching:#bfa9ff;
-  --st-completed:#4fe3ab;--st-rewatch:#ff8fbc;--st-hold:#aab8d4;--st-dropped:#ff7272;--st-skip:#ffa45c;
+  --st-completed:#4fe3ab;--st-rewatch:#ff8fbc;--st-hold:#aab8d4;--st-dropped:#ff7272;--st-skip:#ffa45c;--st-await:#e9a6ff;
   --shadow:0 10px 30px rgba(0,0,0,.35);
   --r:16px;--rs:10px;
   --font:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -39,7 +39,7 @@
   --k-col:#5a3ccf;--k-bg:#e9e2ff;--i-col:#05698c;--i-bg:#d6f0fa;
   --th-col:#0b5e45;--th-bg:#ddf3ea;--th-b:#9ed3bf;
   --st-none:#5d5872;--st-planned:#8f5200;--st-try:#00727f;--st-watching:#1d5cbf;--st-rewatching:#5a3ccf;
-  --st-completed:#08724b;--st-rewatch:#b0185e;--st-hold:#4a5a78;--st-dropped:#c22626;--st-skip:#a54700;
+  --st-completed:#08724b;--st-rewatch:#b0185e;--st-hold:#4a5a78;--st-dropped:#c22626;--st-skip:#a54700;--st-await:#8e24aa;
   --shadow:0 6px 20px rgba(40,30,70,.10);
   color-scheme:light;
 }
@@ -405,6 +405,26 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pu)}
 .sz-user{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sz-sel{min-height:38px;margin-top:6px;font-size:14px;width:auto}
 .sz-note{color:var(--tm);margin-top:8px}
+
+/* Календарь «Ждём» */
+.cal{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:12px 14px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cal-title{font-family:var(--head);font-weight:700;font-size:17px}
+.cal-strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.cal-item{flex:0 0 250px;display:flex;gap:10px;background:var(--s2);border:1.5px solid var(--b1);border-radius:12px;padding:10px}
+.cal-item.out{border-color:var(--gr);background:color-mix(in srgb,var(--gr) 9%,var(--s2))}
+.cal-item.ep{border-color:color-mix(in srgb,var(--bl) 55%,transparent)}
+.cal-poster{width:52px;height:74px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--s3)}
+.cal-info{min-width:0;flex:1}
+.cal-when{font-family:var(--head);font-weight:700;font-size:16px;color:var(--st-await);line-height:1.25}
+.cal-item.out .cal-when{color:var(--gr)}.cal-item.ep .cal-when{color:var(--bl)}
+.cal-name{font-weight:600;font-size:15px;line-height:1.3;margin-top:2px;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cal-name:hover{color:var(--pu)}
+.cal-sub{font-size:13px;color:var(--tm);margin-top:2px}
+.cal-who{display:flex;gap:4px;margin-top:6px}
+.cal-who .u-av{width:24px;height:24px;font-size:12px}
+.cal-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:620px){.cal-item{flex-basis:78vw}}
 </style>
 </head>
 <body>
@@ -424,6 +444,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pu)}
       <button class="pill icon" id="theme-pill" onclick="toggleTheme()" title="Светлая или тёмная тема">☀</button>
     </div>
   </div>
+  <div id="cal"></div>
   <div class="stats" id="stats"></div>
   <div class="tabs-bar">
     <div class="tabs" id="tabs"></div>
@@ -462,6 +483,7 @@ const ST={
   none:{l:'Не видел',...stc('none')},
   planned:{l:'В планах',...stc('planned')},
   try_ep1:{l:'Глянуть 1 серию',...stc('try')},
+  awaiting:{l:'Жду выхода',...stc('await')},
   watching:{l:'Смотрит',...stc('watching')},
   rewatching:{l:'Пересматривает',...stc('rewatching')},
   completed:{l:'Просмотрено',...stc('completed')},
@@ -470,10 +492,10 @@ const ST={
   dropped:{l:'Брошено',...stc('dropped')},
   skip:{l:'Не интересно',...stc('skip')}
 };
-const ST_ORDER=['none','planned','try_ep1','watching','rewatching','completed','rewatch_planned','on_hold','dropped','skip'];
+const ST_ORDER=['none','awaiting','planned','try_ep1','watching','rewatching','completed','rewatch_planned','on_hold','dropped','skip'];
 const SEEN=new Set(['completed','rewatching','rewatch_planned']);
 const ACTIVE=new Set(['watching','rewatching']);
-const UNSEEN=new Set(['none','planned','try_ep1']);
+const UNSEEN=new Set(['none','awaiting','planned','try_ep1']);
 const NOPE=new Set(['dropped','skip']);
 // «Смотрел» — хоть немного: всё, кроме «не видел», «в планах», «глянуть 1 серию» и «не интересно»
 const WATCHED=s=>!UNSEEN.has(s)&&s!=='skip';
@@ -590,7 +612,7 @@ function dayLabel(ts){
 
 // ─── Хранилище ───────────────────────────────────────────────
 const LS={data:'ab6_data',me:'ab6_me',cfg:'ab6_fbcfg',room:'ab6_room',outbox:'ab6_outbox',backup:'ab6_backups'};
-const SHARED_FIELDS=['title','note','genres','themes','year','type','episodes','malScore','malId','poster','franchise','shikiFr','sourceUrl','priority','foundBy'];
+const SHARED_FIELDS=['airStatus','airY','airM','airD','nextEpAt','epAired','title','note','genres','themes','year','type','episodes','malScore','malId','poster','franchise','shikiFr','sourceUrl','priority','foundBy'];
 const USER_FIELDS=['status','rating','ep','comment'];
 function emptyUser(){return{status:'none',rating:null,ep:null,comment:'',at:null}}
 function defProfile(uid){return{name:USERS[uid].name,favGenres:[],disGenres:[],favThemes:[],disThemes:[],notes:''}}
@@ -602,6 +624,8 @@ function normAnime(a,id){
   a=a||{};const u=a.u||{};
   const out={id,title:String(a.title||'Без названия'),genres:arr(a.genres),themes:arr(a.themes),
     year:numOrNull(a.year),type:a.type||null,episodes:numOrNull(a.episodes),malScore:numOrNull(a.malScore),malId:numOrNull(a.malId),
+    airStatus:['anons','ongoing','released'].includes(a.airStatus)?a.airStatus:null,airY:numOrNull(a.airY),airM:numOrNull(a.airM),airD:numOrNull(a.airD),
+    nextEpAt:typeof a.nextEpAt==='string'&&a.nextEpAt?a.nextEpAt:null,epAired:numOrNull(a.epAired),
     poster:a.poster||null,franchise:a.franchise||null,shikiFr:typeof a.shikiFr==='string'&&a.shikiFr?a.shikiFr:null,note:a.note||'',sourceUrl:a.sourceUrl||null,priority:+a.priority||0,
     foundBy:FOUND[a.foundBy]?a.foundBy:'',addedBy:USERS[a.addedBy]?a.addedBy:null,addedAt:numOrNull(a.addedAt),
     deleted:!!a.deleted,deletedBy:a.deletedBy||null,deletedAt:numOrNull(a.deletedAt),u:{}};
@@ -975,7 +999,7 @@ function isEditing(){
   return!!(ae&&['INPUT','TEXTAREA','SELECT'].includes(ae.tagName)&&!ae.classList.contains('search-input')&&$('content').contains(ae));
 }
 function scheduleRender(){
-  if(isEditing()){pendingRender=true;renderStats();renderTabs();updateSyncPill();return}
+  if(isEditing()){pendingRender=true;renderStats();renderTabs();updateSyncPill();renderCalendar();return}
   const ae=document.activeElement,isSearch=ae&&ae.classList.contains('search-input'),pos=isSearch?ae.selectionStart:null;
   render();
   if(isSearch){const el=document.querySelector('.search-input');if(el){el.focus();if(pos!=null)el.setSelectionRange(pos,pos)}}
@@ -985,7 +1009,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!isEd
 function render(){
   pendingRender=false;
   applyView();
-  renderStats();renderTabs();updateSyncPill();
+  renderStats();renderTabs();updateSyncPill();renderCalendar();
   $('me-pill').innerHTML=me?`<span class="u-av ${USERS[me].cls} me">${USERS[me].av}</span>ты: <b>${USERS[me].name}</b>`:'кто ты?';
   $('add-btn').innerHTML=ui.tab==='list'&&Object.keys(store.anime).length?`<button class="btn btn-primary" onclick="openAdd()">+ Добавить</button>`:'';
   const el=$('content');
@@ -1009,7 +1033,7 @@ function renderStats(){
 }
 
 // ─── Список ──────────────────────────────────────────────────
-const FILTERS=[['all','Все'],['new','🔔 Новое'],['waiting','❓ Ждут моего статуса'],['together','🍿 Вместе'],['active','▶ Смотрим'],['both_seen','👥 Смотрели оба'],['k_only','Смотрел только Кирилл'],['i_only','Смотрел только Илья'],['nobody','Никто не смотрел']];
+const FILTERS=[['all','Все'],['new','🔔 Новое'],['waiting','❓ Ждут моего статуса'],['together','🍿 Вместе'],['awaiting','⏰ Ждём'],['active','▶ Смотрим'],['both_seen','👥 Смотрели оба'],['k_only','Смотрел только Кирилл'],['i_only','Смотрел только Илья'],['nobody','Никто не смотрел']];
 const SORTS=[['pair','Средняя пары'],['kirill','Оценка К'],['ilya','Оценка И'],['recent','Недавние'],['mal','MAL'],['priority','🍿 Очередь'],['year','Год'],['title','Название']];
 function passFilter(a,f){
   switch(f){
@@ -1021,6 +1045,7 @@ function passFilter(a,f){
     case'k_only':return WATCHED(a.u.kirill.status)&&!WATCHED(a.u.ilya.status);
     case'i_only':return WATCHED(a.u.ilya.status)&&!WATCHED(a.u.kirill.status);
     case'nobody':return UIDS.every(k=>!WATCHED(a.u[k].status));
+    case'awaiting':return UIDS.some(k=>a.u[k].status==='awaiting');
     case'both':return rated(a,'kirill')&&rated(a,'ilya');
     default:return true;
   }
@@ -1166,6 +1191,7 @@ function setMyStatus(id,s){
   if(s==='completed'&&a.episodes)up[p+'ep']=a.episodes;
   commit(up,{kind:'status',anime:id,title:a.title,text:`${ST[prev].l} → ${ST[s].l}`});
   if(SEEN.has(s)&&a.u[me].rating==null)toast('Не забудь поставить оценку — ✎');
+  if(s==='awaiting'){if(a.airStatus==='released')toast('Он уже вышел — можно сразу «В планы»');else if(!a.airStatus&&a.malId)refreshAiring([a]).then(()=>scheduleRender())}
 }
 function bumpEp(id,d){
   const a=store.anime[id];if(!a||!me)return;
@@ -1306,7 +1332,7 @@ function seasonsBlock(a){
       const meta=[r.year||(r.status==='anons'?'анонс':null),r.type,r.episodes?r.episodes+' эп.':null].filter(Boolean).join(' · ');
       const head=`<div class="sz-head"><a class="sz-title" href="${SHIKI}/animes/${r.malId}" target="_blank" rel="noopener" title="${esc(r.title)}">${esc(short(r.title))}</a><span class="sz-meta">${esc(meta)}${r.malScore?` · <span class="mal-score">★ ${r.malScore}</span>`:''}</span></div>`;
       if(m)return`<div class="sz-row ${m.id===a.id?'cur':''}">${head}<div class="sz-users">${UIDS.map(u=>seasonUserRow(m,u)).join('')}</div>${ui.quick&&ui.quick.id===m.id&&m.id!==a.id&&me?quickPanel(m):''}</div>`;
-      return`<div class="sz-row out">${head}<select class="sel sz-sel" onchange="addSeason('${esc(k)}',${r.malId},this.value);this.value=''"><option value="">＋ Добавить в базу как…</option>${['planned','try_ep1','watching','completed','skip'].map(s=>`<option value="${s}">${ST[s].l}</option>`).join('')}</select></div>`;
+      return`<div class="sz-row out">${head}<select class="sel sz-sel" onchange="addSeason('${esc(k)}',${r.malId},this.value);this.value=''"><option value="">＋ Добавить в базу как…</option>${(r.status==='anons'?['awaiting','skip']:['planned','try_ep1','watching','completed','skip']).map(s=>`<option value="${s}">${ST[s].l}</option>`).join('')}</select></div>`;
     });
     // Сезоны из базы, которых нет в ответе Шикимори (например, спешлы)
     byMal.forEach(m=>rows.push(`<div class="sz-row ${m.id===a.id?'cur':''}"><div class="sz-head"><span class="sz-title">${esc(m.title)}</span><span class="sz-meta">${esc([m.year,m.type].filter(Boolean).join(' · '))}</span></div><div class="sz-users">${UIDS.map(u=>seasonUserRow(m,u)).join('')}</div>${ui.quick&&ui.quick.id===m.id&&m.id!==a.id&&me?quickPanel(m):''}</div>`));
@@ -1322,9 +1348,102 @@ function addSeason(key,malId,status){
   if(ex){toast(ex.deleted?'Этот сезон в корзине — верни его в «Инструментах»':'Уже в базе');return}
   const id=newId('a'),now=Date.now();
   const a=normAnime({title:r.title,malId,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,poster:r.posterLarge||r.poster,
-    genres:r.genres,themes:r.themes,shikiFr:key,addedBy:me,addedAt:now,u:{[me]:{status,at:now}}},id);
+    genres:r.genres,themes:r.themes,shikiFr:key,...(r.air||{}),addedBy:me,addedAt:now,u:{[me]:{status,at:now}}},id);
   commit({['anime/'+id]:a},{kind:'add',anime:id,title:a.title,text:`добавил сезон · ${ST[status].l.toLowerCase()}`});
   toast(`Сезон в базе: ${ST[status].l}`);
+}
+// ─── Выход аниме: календарь «Ждём» и будильник ───────────────
+// Поля airStatus / airY / airM / airD / nextEpAt / epAired приходят с Шикимори и обновляются раз за сессию
+function airUpdates(a,r){
+  const up={},x=r.air;if(!x)return up;
+  ['airStatus','airY','airM','airD','nextEpAt','epAired'].forEach(k=>{const v=x[k]??null;if(v!==(a[k]??null))up[`anime/${a.id}/${k}`]=v});
+  return up;
+}
+let airChecked=false;
+async function refreshAiring(list){
+  const need=list.filter(a=>a.malId&&!a.deleted);if(!need.length)return;
+  const up={};
+  for(let i=0;i<need.length;i+=50){
+    const part=need.slice(i,i+50);
+    try{const res=await shikiGql(`ids: "${part.map(a=>+a.malId).join(',')}", limit: 50`);
+      part.forEach(a=>{const r=res.find(x=>x.malId===+a.malId);if(r)Object.assign(up,airUpdates(a,r))})}
+    catch(e){console.warn('airing refresh failed',e);return}
+  }
+  if(Object.keys(up).length)commit(up,null,{silent:true});
+}
+// Что следим: тайтлы, которые кто-то ждёт, и онгоинги, которые кто-то смотрит
+const isAwaited=a=>UIDS.some(k=>a.u[k].status==='awaiting');
+const isFollowedOngoing=a=>a.airStatus==='ongoing'&&UIDS.some(k=>ACTIVE.has(a.u[k].status));
+function autoRefreshAiring(){
+  if(airChecked||!me)return;airChecked=true;
+  const list=live().filter(a=>isAwaited(a)||a.airStatus==='ongoing'||a.airStatus==='anons');
+  if(list.length)setTimeout(()=>refreshAiring(list).then(()=>scheduleRender()),1500);
+}
+const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MONTHS_N=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const WD=['вс','пн','вт','ср','чт','пт','сб'];
+function dayDiff(d){const a=new Date();a.setHours(0,0,0,0);const b=new Date(d);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)}
+function inDays(n){return n===0?'сегодня':n===1?'завтра':n===2?'послезавтра':n<0?'уже':(n%10===1&&n%100!==11?`через ${n} день`:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?`через ${n} дня`:`через ${n} дней`)}
+// Событие для календаря: {kind:'out'|'ep'|'premiere', at:Date|null, sort, when, sub}
+function calEvent(a){
+  const now=Date.now();
+  if(isFollowedOngoing(a)&&a.nextEpAt&&!isAwaited(a)){
+    const d=new Date(a.nextEpAt),n=dayDiff(d);
+    return{kind:'ep',at:d,sort:+d,when:inDays(n),sub:`серия ${(a.epAired||0)+1} · ${WD[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}, ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}`};
+  }
+  if(!isAwaited(a))return null;
+  const full=a.airY&&a.airM&&a.airD?new Date(a.airY,a.airM-1,a.airD):null;
+  if(a.airStatus==='ongoing'||a.airStatus==='released'||(full&&+full<=now))
+    return{kind:'out',at:full,sort:-1,when:'Вышло!',sub:a.airStatus==='ongoing'?`идёт показ${a.epAired?` · вышло серий: ${a.epAired}`:''}`:'можно смотреть'};
+  if(full){const n=dayDiff(full);return{kind:'premiere',at:full,sort:+full,when:inDays(n),sub:`премьера · ${WD[full.getDay()]}, ${full.getDate()} ${MONTHS[full.getMonth()]} ${full.getFullYear()}`}}
+  if(a.airY&&a.airM)return{kind:'premiere',at:null,sort:+new Date(a.airY,a.airM-1,28),when:`${MONTHS_N[a.airM-1]} ${a.airY}`,sub:'премьера, точной даты пока нет'};
+  if(a.airY)return{kind:'premiere',at:null,sort:+new Date(a.airY,11,31),when:`${a.airY} год`,sub:'премьера, точной даты пока нет'};
+  return{kind:'premiere',at:null,sort:9e15,when:'дата неизвестна',sub:a.malId?'ждём новостей':'нет ID Шикимори — нажми «Найти данные» в «Синхре»'};
+}
+function renderCalendar(){
+  const el=$('cal');if(!el)return;
+  autoRefreshAiring();
+  const items=live().map(a=>({a,e:calEvent(a)})).filter(x=>x.e).sort((x,y)=>x.e.sort-y.e.sort).slice(0,20);
+  if(!items.length){el.innerHTML='';return}
+  el.innerHTML=`<div class="cal">
+    <div class="cal-head"><span class="cal-title">⏰ Ждём</span><button class="btn btn-sm btn-ghost" onclick="showFilter('awaiting')">все ожидаемые →</button></div>
+    <div class="cal-strip">${items.map(({a,e})=>{
+      const who=UIDS.filter(k=>a.u[k].status==='awaiting'||(e.kind==='ep'&&ACTIVE.has(a.u[k].status)));
+      const acts=e.kind==='out'&&me&&a.u[me].status==='awaiting'
+        ?`<div class="cal-acts"><button class="btn btn-sm btn-primary" onclick="setMyStatus('${a.id}','watching')">▶ Смотрю</button><button class="btn btn-sm" onclick="setMyStatus('${a.id}','planned')">В планы</button></div>`
+        :e.at?`<div class="cal-acts"><button class="btn btn-sm" onclick="downloadIcs('${a.id}')" title="Событие с напоминанием для календаря телефона">⏰ Напомнить</button></div>`:'';
+      return`<div class="cal-item ${e.kind}">
+        ${a.poster?`<img class="cal-poster" src="${esc(a.poster)}" loading="lazy" alt="">`:'<div class="cal-poster"></div>'}
+        <div class="cal-info">
+          <div class="cal-when">${e.kind==='ep'?'▶ ':''}${esc(e.when)}</div>
+          <div class="cal-name" onclick="openInList('${a.id}')" title="${esc(a.title)}">${esc(a.title)}</div>
+          <div class="cal-sub">${esc(e.sub)}</div>
+          <div class="cal-who">${who.map(k=>avatar(k)).join('')}</div>
+          ${acts}
+        </div>
+      </div>`}).join('')}</div>
+  </div>`;
+}
+// Будильник: .ics-файл с напоминанием — открывается календарём телефона или компьютера
+function downloadIcs(id){
+  const a=store.anime[id],e=a&&calEvent(a);if(!e||!e.at){toast('Точной даты пока нет');return}
+  const p=n=>String(n).padStart(2,'0');
+  const utc=d=>`${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}00Z`;
+  const day=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`;
+  const txt=t=>String(t).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const isEp=e.kind==='ep',url=a.malId?`${SHIKI}/animes/${a.malId}`:'';
+  const next=new Date(e.at);next.setDate(next.getDate()+1);
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AnimeBase//RU','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+    `UID:${a.id}-${isEp?'ep'+((a.epAired||0)+1):'premiere'}@animebase`,`DTSTAMP:${utc(new Date())}`,
+    ...(isEp?[`DTSTART:${utc(e.at)}`,'DURATION:PT30M']:[`DTSTART;VALUE=DATE:${day(e.at)}`,`DTEND;VALUE=DATE:${day(next)}`]),
+    `SUMMARY:${txt((isEp?'Новая серия: ':'Выходит: ')+a.title)}`,`DESCRIPTION:${txt(e.sub+(url?'\n'+url:''))}`,...(url?[`URL:${url}`]:[]),
+    'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${txt(a.title)}`,isEp?'TRIGGER:-PT15M':'TRIGGER:PT10H','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'];
+  const blob=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);
+  link.download=(a.title.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').slice(0,60).trim()||'anime')+'.ics';
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  toast('Открой файл — событие с напоминанием добавится в календарь');
 }
 function markRead(){if(!me)return;commit({[`meta/readAt/${me}`]:Date.now()});toast('Всё прочитано ✓')}
 function delAnime(id){
@@ -1456,7 +1575,7 @@ const SHIKI='https://shikimori.io';
 const TAGN=s=>String(s||'').toLowerCase().replace(/[ёэ]/g,'е').trim();
 const TAG_MAP=(()=>{const m={};[...GENRES_S,...THEMES_S].forEach(t=>m[TAGN(t)]=t);return m})();
 const SHIKI_KIND={tv:'TV',movie:'Movie',ova:'OVA',ona:'ONA',special:'Special',tv_special:'TV Special',music:'Music',pv:'PV',cm:'CM'};
-const GQL_FIELDS='id russian name kind status score episodes episodesAired franchise airedOn { year date } poster { mainUrl previewUrl } genres { russian kind }';
+const GQL_FIELDS='id russian name kind status score episodes episodesAired nextEpisodeAt franchise airedOn { year month day date } poster { mainUrl previewUrl } genres { russian kind }';
 let shikiLast=0;
 async function shikiGql(args){
   const wait=Math.max(0,700-(Date.now()-shikiLast));
@@ -1475,7 +1594,8 @@ function mapShiki(a){
   return{malId:+a.id,title:a.russian||a.name,titleEn:a.name,year:a.airedOn?.year||null,type:SHIKI_KIND[a.kind]||a.kind||null,
     episodes:a.episodes||a.episodesAired||null,malScore:a.score||null,poster:a.poster?.previewUrl||null,posterLarge:a.poster?.mainUrl||null,
     genres:g.filter(x=>x.kind==='genre').map(tag).filter(Boolean),themes:g.filter(x=>x.kind!=='genre').map(tag).filter(Boolean),
-    shikiFr:a.franchise||'-',date:a.airedOn?.date||null,status:a.status||null};
+    shikiFr:a.franchise||'-',date:a.airedOn?.date||null,status:a.status||null,
+    air:{airStatus:a.status||null,airY:a.airedOn?.year||null,airM:a.airedOn?.month||null,airD:a.airedOn?.day||null,nextEpAt:a.nextEpisodeAt||null,epAired:a.episodesAired??null}};
 }
 const metaCache={};
 async function metaSearch(q){
@@ -1570,7 +1690,7 @@ function hideAutocomplete(){const w=$('ac-dropdown');if(w)w.innerHTML=''}
 function pickSuggestion(i){
   const r=window.__acResults?.[i];if(!r)return;
   const f=ui.form;
-  Object.assign(f,{title:r.title,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,malId:r.malId,poster:r.posterLarge||r.poster,shikiFr:r.shikiFr||null});
+  Object.assign(f,{title:r.title,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,malId:r.malId,poster:r.posterLarge||r.poster,shikiFr:r.shikiFr||null,...(r.air||{})});
   f.genres=[...new Set([...f.genres,...r.genres])];
   f.themes=[...new Set([...f.themes,...r.themes])];
   hideAutocomplete();render();toast('Данные подтянуты ✓');
@@ -1586,6 +1706,7 @@ function metaUpdates(a,r,force){
   if(!a.genres.length&&r.genres.length)up[p+'genres']=r.genres;
   if(!a.themes.length&&r.themes.length)up[p+'themes']=r.themes;
   if(r.shikiFr&&a.shikiFr!==r.shikiFr)up[p+'shikiFr']=r.shikiFr;
+  Object.assign(up,airUpdates(a,r));
   return up;
 }
 async function openPosterPicker(id){
@@ -1763,7 +1884,7 @@ function renderMine(){
   const active=L.filter(a=>ACTIVE.has(x(a).status));
   const tips=L.filter(a=>rated(a,o)&&a.u[o].rating>=8&&x(a).status==='none').sort((a,b)=>b.u[o].rating-a.u[o].rating);
   const quick=a=>`<div class="w-acts"><button class="btn btn-sm" onclick="setMyStatus('${a.id}','planned')">В планы</button><button class="btn btn-sm" onclick="setMyStatus('${a.id}','try_ep1')">Глянуть 1 серию</button><button class="btn btn-sm" onclick="setMyStatus('${a.id}','skip')">Не интересно</button></div>`;
-  const groups=[['try_ep1','🎬 Глянуть 1 серию','Посмотреть первую серию и решить.'],['planned','📋 В планах',''],['rewatch_planned','🔁 Хочу пересмотреть',''],['on_hold','⏸ Отложено','']];
+  const groups=[['awaiting','⏰ Жду выхода','Ещё не вышло — даты в календаре наверху.'],['try_ep1','🎬 Глянуть 1 серию','Посмотреть первую серию и решить.'],['planned','📋 В планах',''],['rewatch_planned','🔁 Хочу пересмотреть',''],['on_hold','⏸ Отложено','']];
   return`<div class="watch-grid">
     ${waiting.length?wSection(`❓ Ждут твоего статуса`,`${fn} добавил — отметь, что думаешь.`,waiting.map(a=>miniRow(a,quick(a))),''):''}
     ${wSection('▶ Смотрю сейчас','',active.map(a=>miniRow(a)),'Сейчас ничего не смотришь.')}
@@ -1940,7 +2061,7 @@ function addRec(malId,status,together){
   if(Object.values(store.anime).some(a=>+a.malId===malId)){toast('Уже есть в базе');return}
   const id=newId('a'),now=Date.now();
   const a=normAnime({title:r.title,malId:r.malId,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,poster:r.posterLarge||r.poster,
-    genres:r.genres,themes:r.themes,shikiFr:r.franchiseKey||'-',priority:together?1:0,addedBy:me,addedAt:now,u:{[me]:{status,at:now}}},id);
+    genres:r.genres,themes:r.themes,shikiFr:r.franchiseKey||'-',...(r.air||{}),priority:together?1:0,addedBy:me,addedAt:now,u:{[me]:{status,at:now}}},id);
   commit({['anime/'+id]:a},{kind:'add',anime:id,title:a.title,text:`добавил из подбора · ${ST[status].l.toLowerCase()}${together?' · в очередь «Вместе» 🍿':''}`});
   toast(together?'В базе и в очереди «Вместе» 🍿':`В базе: ${ST[status].l}`);
 }
