@@ -355,6 +355,12 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--pu)}
 .tg-btn{min-height:32px;padding:3px 12px;border-radius:999px;border:1.5px dashed var(--b2);background:transparent;color:var(--tm);font:600 14px var(--font);cursor:pointer;transition:all .15s}
 .tg-btn:hover{border-color:var(--pu);color:var(--tx)}
 .tg-btn.on{border-style:solid;border-color:var(--pu);background:var(--pu2);color:var(--put)}
+.dub-btn{min-height:32px;padding:3px 12px;border-radius:999px;border:1.5px dashed var(--b2);background:transparent;color:var(--tm);font:600 14px var(--font);cursor:pointer;transition:all .15s;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dub-btn:hover{border-color:var(--bl);color:var(--tx)}
+.dub-btn.on{border-style:solid;border-color:color-mix(in srgb,var(--bl) 55%,transparent);background:color-mix(in srgb,var(--bl) 12%,transparent);color:var(--tx)}
+.dub-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dub-chips .chip{min-height:40px}
+.w-dub{font-size:14px;color:var(--tm);margin-top:2px}
 .score-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 10px 2px 8px;border-radius:10px;border:1.5px dashed var(--b2);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .score-btn:hover{border-color:var(--pu)}
 .score-btn .pen{font-size:14px;color:var(--td)}
@@ -612,7 +618,7 @@ function dayLabel(ts){
 
 // ─── Хранилище ───────────────────────────────────────────────
 const LS={data:'ab6_data',me:'ab6_me',cfg:'ab6_fbcfg',room:'ab6_room',outbox:'ab6_outbox',backup:'ab6_backups'};
-const SHARED_FIELDS=['airStatus','airY','airM','airD','nextEpAt','epAired','title','note','genres','themes','year','type','episodes','malScore','malId','poster','franchise','shikiFr','sourceUrl','priority','foundBy'];
+const SHARED_FIELDS=['airStatus','airY','airM','airD','nextEpAt','epAired','title','note','genres','themes','year','type','episodes','malScore','malId','poster','franchise','shikiFr','sourceUrl','dub','priority','foundBy'];
 const USER_FIELDS=['status','rating','ep','comment'];
 function emptyUser(){return{status:'none',rating:null,ep:null,comment:'',at:null}}
 function defProfile(uid){return{name:USERS[uid].name,favGenres:[],disGenres:[],favThemes:[],disThemes:[],notes:''}}
@@ -626,7 +632,7 @@ function normAnime(a,id){
     year:numOrNull(a.year),type:a.type||null,episodes:numOrNull(a.episodes),malScore:numOrNull(a.malScore),malId:numOrNull(a.malId),
     airStatus:['anons','ongoing','released'].includes(a.airStatus)?a.airStatus:null,airY:numOrNull(a.airY),airM:numOrNull(a.airM),airD:numOrNull(a.airD),
     nextEpAt:typeof a.nextEpAt==='string'&&a.nextEpAt?a.nextEpAt:null,epAired:numOrNull(a.epAired),
-    poster:a.poster||null,franchise:a.franchise||null,shikiFr:typeof a.shikiFr==='string'&&a.shikiFr?a.shikiFr:null,note:a.note||'',sourceUrl:a.sourceUrl||null,priority:+a.priority||0,
+    poster:a.poster||null,franchise:a.franchise||null,shikiFr:typeof a.shikiFr==='string'&&a.shikiFr?a.shikiFr:null,note:a.note||'',sourceUrl:a.sourceUrl||null,dub:typeof a.dub==='string'&&a.dub.trim()?a.dub.trim().slice(0,60):null,priority:+a.priority||0,
     foundBy:FOUND[a.foundBy]?a.foundBy:'',addedBy:USERS[a.addedBy]?a.addedBy:null,addedAt:numOrNull(a.addedAt),
     deleted:!!a.deleted,deletedBy:a.deletedBy||null,deletedAt:numOrNull(a.deletedAt),u:{}};
   UIDS.forEach(k=>{const x=u[k]||{};out.u[k]={status:ST[x.status]?x.status:'none',rating:roundR(x.rating),ep:numOrNull(x.ep),comment:x.comment||'',at:numOrNull(x.at)}});
@@ -1016,7 +1022,7 @@ function renderOnboarding(){
 }
 
 // ─── UI-состояние и рендер ───────────────────────────────────
-const ui={tab:'list',filter:'all',search:'',sort:'pair',page:1,group:false,showForm:false,editId:null,form:null,quick:null,seasonsOpen:new Set()};
+const ui={tab:'list',filter:'all',search:'',sort:'pair',page:1,group:false,showForm:false,editId:null,form:null,quick:null,dubOpen:null,seasonsOpen:new Set()};
 const PAGE_SIZE=15;
 let pendingRender=false,busy=false;
 const TABS=[['list','Все тайтлы'],['together','🍿 Вместе'],['mine','📋 Мой список'],['recs','✨ Подбор'],['feed','Лента'],['analytics','Статистика'],['profiles','Профили'],['tools','Инструменты'],['sync','Синхра']];
@@ -1194,11 +1200,13 @@ function renderCard(a){
           ${yearType?`<span class="anime-year">${esc(yearType)}</span>`:''}
           ${a.malId?`<a class="mal-score" href="https://myanimelist.net/anime/${a.malId}" target="_blank" rel="noopener" style="text-decoration:none" title="Открыть на MyAnimeList">${a.malScore?'MAL ★ '+a.malScore:'MAL ↗'}</a>`:a.malScore?`<span class="mal-score">MAL ★ ${a.malScore}</span>`:''}
           ${sourceUrl?`<a class="link-pill" href="${esc(sourceUrl)}" target="_blank" rel="noopener">смотреть ↗</a>`:''}
+          <button class="dub-btn ${a.dub?'on':''}" onclick="toggleDub('${a.id}')" title="В какой озвучке смотрим">🎙 ${a.dub?esc(a.dub):'Озвучка?'}</button>
           ${together}
           ${nw?`<span class="new-pill">🔔 новое</span>`:''}
         </div>
         <div class="card-users">${UIDS.map(k=>userRow(a,k)).join('')}</div>
         ${ui.quick&&ui.quick.id===a.id&&me?quickPanel(a):''}
+        ${ui.dubOpen===a.id?dubPanel(a):''}
         ${seasonsBlock(a)}
         ${genres}${noteLine}${comments}
       </div>
@@ -1232,7 +1240,7 @@ function bumpEp(id,d){
 function openQuick(id){
   if(!me){renderOnboarding();return}
   const a=store.anime[id];if(!a)return;
-  ui.quick={id,rating:a.u[me].rating,comment:a.u[me].comment||''};ui.showForm=false;render();
+  ui.quick={id,rating:a.u[me].rating,comment:a.u[me].comment||''};ui.dubOpen=null;ui.showForm=false;render();
   requestAnimationFrame(()=>{const el=$('qe-'+id);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})});
 }
 function quickPanel(a){
@@ -1266,6 +1274,34 @@ function saveQuick(){
   const text=describeUser(o,{...o,rating:q.rating,comment},me);
   commit(up,text?{kind:'edit',anime:q.id,title:a.title,text}:null);
   toast('Сохранено ✓');
+}
+// ─── Озвучка (общее поле dub: в какой озвучке смотрим тайтл) ───
+const DUB_PRESETS=['AniLibria','StudioBand','AniDub','Dream Cast','AniBaza','Кубик в Кубе','Дубляж','Субтитры'];
+function dubOptions(){
+  const cnt={};live().forEach(a=>{if(a.dub)cnt[a.dub]=(cnt[a.dub]||0)+1});
+  const used=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]||x.localeCompare(y,'ru'));
+  return[...used,...DUB_PRESETS.filter(d=>!cnt[d])];
+}
+function anime365Url(a){return'https://smotret-anime.org/catalog/search?q='+encodeURIComponent(a.title)}
+function toggleDub(id){ui.quick=null;ui.dubOpen=ui.dubOpen===id?null:id;render()}
+function setDub(id,v){
+  const a=store.anime[id];if(!a)return;
+  v=(v||'').trim().slice(0,60)||null;ui.dubOpen=null;
+  if(v===a.dub){render();return}
+  commit({[`anime/${id}/dub`]:v},{kind:'edit',anime:id,title:a.title,text:v?`озвучка: ${v}`:'убрал озвучку'});
+  toast(v?`🎙 ${v}`:'Озвучка сброшена');
+}
+function dubPanel(a){
+  return`<div class="qe" id="dub-${a.id}">
+    <div class="qe-row"><span class="f-label" style="margin:0">🎙 В какой озвучке смотрим</span>
+      <a class="link-pill" style="margin-left:auto" href="${anime365Url(a)}" target="_blank" rel="noopener" title="Список всех озвучек этого тайтла на Anime365">какие есть? ↗</a></div>
+    <div class="dub-chips">${dubOptions().map(d=>`<button class="chip ${d===a.dub?'active':''}" data-dub="${esc(d)}" onclick="setDub('${a.id}',this.dataset.dub)">${esc(d)}</button>`).join('')}</div>
+    <div class="qe-row">
+      <input class="f-input" id="dub-in" style="flex:1;min-width:160px" placeholder="Своя озвучка…" maxlength="60" value="${a.dub&&!dubOptions().includes(a.dub)?esc(a.dub):''}" onkeydown="if(event.key==='Enter')setDub('${a.id}',this.value)">
+      <button class="btn btn-primary btn-sm" onclick="setDub('${a.id}',$('dub-in').value)">Сохранить</button>
+    </div>
+    <div class="form-actions" style="margin-top:10px">${a.dub?`<button class="btn btn-sm btn-danger" onclick="setDub('${a.id}','')">Сбросить</button>`:''}<button class="btn btn-sm" onclick="toggleDub('${a.id}')">Закрыть</button></div>
+  </div>`;
 }
 // ─── Общая очередь «Вместе» (поле priority: 0 — нет, 1–5 — насколько хочется) ───
 function toggleTogether(id){
@@ -1546,6 +1582,10 @@ function renderForm(){
       </div>
       <div class="form-full"><label class="f-label">Общая заметка <span style="color:var(--td);font-size:12px">(правят оба; личное — в своём комментарии выше)</span></label><input class="f-input" value="${esc(f.note||'')}" placeholder="Общие заметки..." oninput="fset('note',this.value)"></div>
       <div class="form-full"><label class="f-label">Ссылка, где смотреть</label><input class="f-input" value="${esc(f.sourceUrl||'')}" placeholder="https://..." oninput="fset('sourceUrl',this.value.trim()||null)"></div>
+      <div class="form-full"><label class="f-label">Озвучка <span style="color:var(--td);font-size:12px">(общая: в какой смотрим)</span></label>
+        <input class="f-input" list="dub-list" maxlength="60" value="${esc(f.dub||'')}" placeholder="AniLibria, StudioBand, Субтитры…" oninput="fset('dub',this.value.trim()||null)">
+        <datalist id="dub-list">${dubOptions().map(d=>`<option value="${esc(d)}">`).join('')}</datalist>
+      </div>
     </div>
     <div class="form-actions"><button class="btn" onclick="closeForm()">Отмена</button><button class="btn btn-primary" onclick="saveForm()">Сохранить</button></div>
   </div>`;
@@ -1877,6 +1917,7 @@ function openInList(id){
 function miniRow(a,extra=''){
   return`<div class="w-row">${wPoster(a)}<div class="w-info">
     <div class="w-name"><span class="feed-title" onclick="openInList('${a.id}')" title="Открыть карточку">${esc(a.title)}</span>${a.year?` <span class="anime-year">${a.year}</span>`:''}${a.malScore?` <span class="mal-score">★ ${a.malScore}</span>`:''}</div>
+    ${a.dub?`<div class="w-dub">🎙 ${esc(a.dub)}</div>`:''}
     <div class="w-users">${UIDS.map(k=>`<div class="w-user">${avatar(k)}${k===me?statusSelect(a.id,a.u[k].status):badge(a.u[k].status)}${a.u[k].rating!=null?scoreHtml(a.u[k]):''}${epCtl(a,k)}</div>`).join('')}</div>
     ${extra}
   </div></div>`;
@@ -2358,7 +2399,7 @@ function renderTools(){
 }
 
 // ─── Синхра, экспорт ─────────────────────────────────────────
-const CLAUDE_NOTE='АнимеБаза v6 — общая база аниме двух друзей, Кирилла и Ильи. Они на равных: оба находят тайтлы и советуют их друг другу. У каждого тайтла общие поля: название, жанры и темы по системе Шикимори, данные MyAnimeList (year, type, episodes, malScore, malId, poster), franchise, note (общая заметка — правят оба; в старых записях там вперемешку слова обоих), sourceUrl (где смотреть), priority 0–5 (0 — не в общей очереди «Вместе», 1–5 — в очереди, чем больше, тем сильнее хочется), Личные поля каждого — в u.kirill и u.ilya: status (none — не видел, planned — в планах, try_ep1 — хочет глянуть первую серию и решить, watching, rewatching, completed, rewatch_planned — хочет пересмотреть, on_hold, dropped — бросил, skip — не интересно), rating 1–10, можно с десятыми, например 7.5 (при статусе none/planned это ожидание, а не оценка), ep — серия, на которой остановился, comment — личный комментарий. В profiles — любимые и нелюбимые жанры и темы каждого и пожелания своими словами. Используй для рекомендаций обоим: совпадающие высокие оценки — эталон общего вкуса, комментарии — что именно зашло или раздражало; предлагай тайтлы, которых нет в базе.';
+const CLAUDE_NOTE='АнимеБаза v6 — общая база аниме двух друзей, Кирилла и Ильи. Они на равных: оба находят тайтлы и советуют их друг другу. У каждого тайтла общие поля: название, жанры и темы по системе Шикимори, данные MyAnimeList (year, type, episodes, malScore, malId, poster), franchise, note (общая заметка — правят оба; в старых записях там вперемешку слова обоих), sourceUrl (где смотреть), dub (озвучка, в которой смотрят; общая), priority 0–5 (0 — не в общей очереди «Вместе», 1–5 — в очереди, чем больше, тем сильнее хочется), Личные поля каждого — в u.kirill и u.ilya: status (none — не видел, planned — в планах, try_ep1 — хочет глянуть первую серию и решить, watching, rewatching, completed, rewatch_planned — хочет пересмотреть, on_hold, dropped — бросил, skip — не интересно), rating 1–10, можно с десятыми, например 7.5 (при статусе none/planned это ожидание, а не оценка), ep — серия, на которой остановился, comment — личный комментарий. В profiles — любимые и нелюбимые жанры и темы каждого и пожелания своими словами. Используй для рекомендаций обоим: совпадающие высокие оценки — эталон общего вкуса, комментарии — что именно зашло или раздражало; предлагай тайтлы, которых нет в базе.';
 function exportFile(){
   const L=live();
   const avg=uid=>{const r=L.filter(a=>rated(a,uid));return r.length?+(r.reduce((s,a)=>s+a.u[uid].rating,0)/r.length).toFixed(1):null};
