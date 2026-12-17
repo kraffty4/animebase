@@ -3,4 +3,11 @@
 /*
 !/.gitignore
 !/index.html
+!/base.css
+!/styles.css
+!/demo-data.js
+!/sw.js
+!/manifest.webmanifest
+!/assets/
 !/README.md
+!/CLAUDE.md

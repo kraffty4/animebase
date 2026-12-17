@@ -3,466 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>АнимеБаза</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩</text></svg>">
+<meta name="theme-color" content="#111312">
+<meta name="description" content="Общий каталог аниме Кирилла и Ильи: описания, личные статусы, оценки и очередь совместного просмотра.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>АнимеБаза — общий каталог</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('ab6_theme');if(t)document.documentElement.dataset.theme=t;var z=+localStorage.getItem('ab6_zoom');if(z>1)document.documentElement.style.zoom=z}catch(e){}</script>
-<style>
-/* ─── Тема ────────────────────────────────────────────────────
-   Цвета подобраны с запасом по контрасту (текст ≥ 7:1, второстепенный ≥ 4.5:1).
-   Размер всего интерфейса меняется кнопкой «Aa» (zoom на <html>), тема — кнопкой ☀/☾. */
-:root{
-  --bg:#0d0e1a;--s1:#171a2e;--s2:#20243d;--s3:#2c3150;
-  --b1:#363b60;--b2:#4d5385;
-  --tx:#f5f5fc;--tm:#c3c6de;--td:#9a9ec0;
-  --pu:#ff7aa8;--on-pu:#22060f;--pu2:#45213d;--put:#ffc4da;
-  --go:#ffc05c;--gr:#4fe3ab;--bl:#73b8ff;--re:#ff7272;
-  --grd:#0f3326;--bld:#10304a;--red:#3a1418;
-  --k-col:#bfa9ff;--k-bg:#33295c;--i-col:#72e2ff;--i-bg:#11384c;
-  --th-col:#8ce8c4;--th-bg:#103328;--th-b:#21604a;
-  --st-none:#a9adc8;--st-planned:#ffc05c;--st-try:#4fe0f0;--st-watching:#73b8ff;--st-rewatching:#bfa9ff;
-  --st-completed:#4fe3ab;--st-rewatch:#ff8fbc;--st-hold:#aab8d4;--st-dropped:#ff7272;--st-skip:#ffa45c;--st-await:#e9a6ff;
-  --shadow:0 10px 30px rgba(0,0,0,.35);
-  --r:16px;--rs:10px;
-  --font:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --head:'Unbounded','Onest',system-ui,sans-serif;
-  color-scheme:dark;
-}
-[data-theme=light]{
-  --bg:#f3f0ea;--s1:#ffffff;--s2:#f5f2fa;--s3:#e7e2f0;
-  --b1:#d5cfe2;--b2:#aaa2c2;
-  --tx:#15121e;--tm:#3d384f;--td:#5d5872;
-  --pu:#c8175c;--on-pu:#ffffff;--pu2:#fbe1ec;--put:#8c0d40;
-  --go:#9a5800;--gr:#08724b;--bl:#1d5cbf;--re:#c22626;
-  --grd:#dcf3e8;--bld:#dceeff;--red:#fde3e3;
-  --k-col:#5a3ccf;--k-bg:#e9e2ff;--i-col:#05698c;--i-bg:#d6f0fa;
-  --th-col:#0b5e45;--th-bg:#ddf3ea;--th-b:#9ed3bf;
-  --st-none:#5d5872;--st-planned:#8f5200;--st-try:#00727f;--st-watching:#1d5cbf;--st-rewatching:#5a3ccf;
-  --st-completed:#08724b;--st-rewatch:#b0185e;--st-hold:#4a5a78;--st-dropped:#c22626;--st-skip:#a54700;--st-await:#8e24aa;
-  --shadow:0 6px 20px rgba(40,30,70,.10);
-  color-scheme:light;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--tx);font-family:var(--font);font-size:16px;line-height:1.55;min-height:100vh;background-image:radial-gradient(900px 500px at 10% -10%,rgba(255,122,168,.13),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(114,226,255,.10),transparent 60%);background-attachment:fixed}
-[data-theme=light] body{background-image:radial-gradient(900px 500px at 10% -10%,rgba(200,23,92,.07),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(5,105,140,.07),transparent 60%)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--pu);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 70px}
-
-/* Шапка */
-.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-icon{font-size:30px;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--pu),#8f6bff);box-shadow:0 6px 20px rgba(255,122,168,.3)}
-.logo-text{font-family:var(--head);font-size:22px;font-weight:700;color:var(--tx);letter-spacing:-.01em;line-height:1.2}
-.logo-sub{font-size:14px;color:var(--tm)}
-.hdr-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--b1);background:var(--s1);color:var(--tm);cursor:pointer;font-family:inherit;white-space:nowrap;transition:border-color .15s,color .15s}
-.pill:hover{border-color:var(--b2);color:var(--tx)}
-.pill b{color:var(--tx);font-weight:600}
-.pill.icon{width:40px;padding:0;justify-content:center;font-size:17px;font-weight:700;color:var(--tx)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--td);flex-shrink:0}
-.dot.on{background:var(--gr);box-shadow:0 0 8px var(--gr)}.dot.off{background:var(--re)}.dot.wait{background:var(--go)}
-
-/* Сводка */
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:20px}
-.stat{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:12px 14px}
-.stat{display:flex;flex-direction:column;justify-content:space-between}
-.stat-label{font-size:14px;color:var(--tm);margin-bottom:2px;line-height:1.3;overflow-wrap:anywhere}
-.stat-val{font-family:var(--head);font-size:26px;font-weight:700;color:var(--tx);line-height:1.25}
-
-/* Вкладки и кнопки */
-.tabs-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
-.tabs{display:flex;gap:4px;background:var(--s1);padding:5px;border-radius:14px;border:1.5px solid var(--b1)}
-.tab-btn{min-height:42px;padding:8px 16px;border:none;background:transparent;color:var(--tm);border-radius:10px;cursor:pointer;font-size:16px;font-weight:500;font-family:inherit;transition:background .15s,color .15s;white-space:nowrap}
-.tab-btn.active{background:var(--pu);color:var(--on-pu);font-weight:700}
-.tab-btn:hover:not(.active){color:var(--tx);background:var(--s2)}
-.tab-count{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--go);color:#1a1000;font-size:13px;font-weight:700;line-height:22px;text-align:center}
-.btn{min-height:42px;padding:8px 16px;border:1.5px solid var(--b2);background:var(--s1);color:var(--tx);border-radius:var(--rs);cursor:pointer;font-size:15px;font-weight:500;font-family:inherit;transition:background .15s,border-color .15s;white-space:nowrap}
-.btn:hover{background:var(--s2);border-color:var(--tm)}
-.btn:disabled{opacity:.45;cursor:default}
-.btn-primary{background:var(--pu);border-color:var(--pu);color:var(--on-pu);font-weight:700}
-.btn-primary:hover{background:var(--pu);border-color:var(--tx);filter:brightness(1.07)}
-.btn-sm{min-height:36px;padding:5px 12px;font-size:14px}
-.btn-ghost{border-color:transparent;background:transparent}.btn-ghost:hover{background:var(--s2);border-color:var(--b1)}
-.btn-danger{color:var(--re)}.btn-danger:hover{background:var(--red);border-color:var(--re)}
-
-/* Фильтры */
-.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.search-input{min-height:44px;padding:9px 14px;background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:16px;font-family:inherit;width:240px;outline:none;transition:border-color .15s}
-.search-input:focus{border-color:var(--pu)}
-.search-input::placeholder{color:var(--td)}
-.sel{min-height:44px;padding:8px 12px;background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:15px;font-family:inherit;cursor:pointer;outline:none}
-.chip{min-height:38px;padding:6px 14px;border:1.5px solid var(--b1);background:var(--s1);color:var(--tm);border-radius:999px;cursor:pointer;font-size:15px;font-weight:500;font-family:inherit;transition:all .15s}
-.chip.active{background:var(--pu2);color:var(--put);border-color:var(--pu)}
-.chip:hover:not(.active){color:var(--tx);border-color:var(--b2)}
-
-/* Карточка тайтла */
-.anime-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:16px;margin-bottom:12px;transition:border-color .15s;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;box-shadow:var(--shadow)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.anime-card:hover{border-color:var(--b2)}
-.anime-card.is-new{border-color:var(--go);box-shadow:0 0 0 1px var(--go),var(--shadow)}
-.poster-picker{width:100%;margin-top:10px;border-radius:var(--rs);overflow:hidden;border:1.5px solid var(--pu2)}
-.card-poster{width:84px;height:120px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--s3);border:1.5px solid var(--b1);display:block}
-.card-poster-ph{width:84px;height:120px;border-radius:12px;flex-shrink:0;background:var(--s3);border:1.5px solid var(--b1);display:flex;align-items:center;justify-content:center;color:var(--td);font-size:30px}
-.card-body{flex:1;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
-.card-info{flex:1;min-width:0}
-.card-head{margin-bottom:4px}
-.card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.anime-title{font-family:var(--font);font-weight:700;font-size:19px;line-height:1.3;color:var(--tx);text-decoration:none}
-.anime-title:hover{color:var(--pu);text-decoration:underline;text-underline-offset:3px}
-.anime-year{font-size:15px;color:var(--tm)}
-.intro-badge{font-size:14px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--s3);color:var(--tm);border:1.5px solid var(--b1)}
-.intro-badge.k{background:var(--k-bg);color:var(--k-col);border-color:color-mix(in srgb,var(--k-col) 40%,transparent)}
-.intro-badge.i{background:var(--i-bg);color:var(--i-col);border-color:color-mix(in srgb,var(--i-col) 40%,transparent)}
-.intro-badge.both{background:var(--grd);color:var(--gr);border-color:color-mix(in srgb,var(--gr) 40%,transparent)}
-.new-pill{font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--go) 16%,transparent);color:var(--go);border:1.5px solid color-mix(in srgb,var(--go) 50%,transparent)}
-.card-users{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
-.user-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--s2);border-radius:12px;padding:6px 10px;border-left:4px solid var(--b2)}
-.user-row.k{border-left-color:var(--k-col)}.user-row.i{border-left-color:var(--i-col)}
-.u-av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--head);font-size:14px;font-weight:700;flex-shrink:0}
-.u-av.k{background:var(--k-bg);color:var(--k-col)}.u-av.i{background:var(--i-bg);color:var(--i-col)}
-.u-av.me{box-shadow:0 0 0 2px currentColor}
-.u-stars{font-size:14px;letter-spacing:1px}
-.u-score{display:inline-flex;align-items:baseline;gap:2px;font-family:var(--head);font-size:18px;font-weight:700;min-width:56px;color:var(--tx)}
-.u-score small{font-family:var(--font);font-size:13px;font-weight:500;color:var(--td)}
-.u-score.hi{color:var(--gr)}.u-score.mid{color:var(--go)}.u-score.lo{color:var(--re)}
-.u-exp{font-size:14px;color:var(--tm);font-style:italic;min-width:56px}
-.u-status{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;line-height:1.4}
-.st-sel{min-height:34px;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent);outline:none;cursor:pointer;font-family:inherit;appearance:none;-webkit-appearance:none;padding:4px 30px 4px 12px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important}
-.st-sel option{background:var(--s2);color:var(--tx)}
-.u-dash{font-size:16px;color:var(--td);min-width:56px}
-.mal-score{font-size:14px;font-weight:600;color:var(--go)}
-.genres-row{margin-bottom:6px;display:flex;flex-wrap:wrap;gap:5px}
-.gtag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--s3);color:var(--tm);border:1.5px solid var(--b1);font-size:13px;font-weight:500}
-.gtag.theme{background:var(--th-bg);color:var(--th-col);border-color:var(--th-b)}
-.gtag.clickable{cursor:pointer;transition:all .15s;font-size:14px;padding:4px 12px;margin:2px}
-.gtag.sel-on{background:var(--pu2);color:var(--put);border-color:var(--pu)}
-.gtag.neg-on{background:var(--red);color:var(--re);border-color:var(--re)}
-.gtag.th-on{background:var(--th-bg);color:var(--th-col);border-color:var(--th-col)}
-.gtag.th-neg{background:color-mix(in srgb,var(--go) 12%,transparent);color:var(--go);border-color:var(--go)}
-.reaction{font-size:15px;color:var(--tm);margin-top:6px;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
-.reaction .u-av{width:24px;height:24px;font-size:12px;margin-top:0}
-.card-actions{display:flex;gap:4px;flex-shrink:0}
-.card-actions .btn{width:42px;padding:0;font-size:18px}
-
-/* Форма */
-.form-panel{background:var(--s1);border:2px solid var(--pu);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
-.form-title{font-family:var(--head);font-size:17px;font-weight:700;color:var(--pu);margin-bottom:16px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px}
-.form-full{grid-column:1/-1}
-.f-label{font-size:14px;font-weight:600;color:var(--tm);margin-bottom:5px;display:block}
-.f-input{width:100%;min-height:44px;padding:9px 12px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:16px;font-family:inherit;outline:none;transition:border-color .15s}
-.f-input:focus{border-color:var(--pu)}
-.f-input::placeholder{color:var(--td)}
-input[type=range]{width:100%;accent-color:var(--pu);margin-top:8px;height:28px}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--pu)}
-.rv{font-family:var(--head);font-size:20px;font-weight:700;color:var(--pu);margin-left:6px}
-.rv-num{width:76px;min-height:42px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);padding:4px 6px;text-align:center;outline:none}
-.rv-num:focus{border-color:var(--pu)}
-.user-block{background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);padding:12px 14px}
-.user-block summary{cursor:pointer;list-style:none;min-height:28px}
-.user-block summary::-webkit-details-marker{display:none}
-.ub-title{font-size:16px;font-weight:700;margin-bottom:10px}
-.ub-title.k{color:var(--k-col)}.ub-title.i{color:var(--i-col)}
-.ub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ihr-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:15px;color:var(--tm);cursor:pointer}
-.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
-.sec-label{font-size:14px;font-weight:700;color:var(--tm);margin:14px 0 6px}
-.sec-label.neg{color:var(--re)}.sec-label.theme{color:var(--th-col)}.sec-label.theme-neg{color:var(--go)}
-.autocomplete-wrap{position:relative}
-.ac-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--s2);border:1.5px solid var(--b2);border-radius:var(--rs);margin-top:4px;max-height:340px;overflow-y:auto;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-.ac-dropdown:empty{display:none}
-.ac-item{display:flex;gap:12px;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--b1);transition:background .1s}
-.ac-item:last-child{border-bottom:none}
-.ac-item:hover{background:var(--s3)}
-.ac-poster{width:44px;height:64px;object-fit:cover;border-radius:6px;flex-shrink:0;background:var(--s3)}
-.ac-info{flex:1;min-width:0;overflow:hidden}
-.ac-title{font-size:15px;color:var(--tx);font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ac-meta{font-size:13px;color:var(--tm);display:flex;gap:8px;flex-wrap:wrap}
-.ac-loading{padding:12px;text-align:center;color:var(--tm);font-size:14px}
-.ac-score{color:var(--go);font-weight:600}
-.fetch-indicator{font-size:13px;color:var(--gr);margin-top:4px;font-style:italic}
-
-/* Профили, синхра, инструменты */
-.profiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.profile-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
-.profile-hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid var(--b1)}
-.avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:20px;font-weight:700;flex-shrink:0}
-.avatar.k{background:var(--k-bg);color:var(--k-col)}.avatar.i{background:var(--i-bg);color:var(--i-col)}
-.profile-name{font-family:var(--head);font-weight:600;font-size:18px;color:var(--tx)}
-.profile-meta{font-size:14px;color:var(--tm)}
-.profile-notes{width:100%;padding:9px 12px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);font-size:15px;font-family:inherit;outline:none;resize:vertical;min-height:70px;margin-top:4px}
-.profile-notes:focus{border-color:var(--pu)}
-.profile-notes[readonly]{opacity:.85}
-.ro .gtag.clickable{cursor:default}
-.sync-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.sync-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
-.sync-icon{font-size:30px;margin-bottom:8px}
-.sync-title{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:6px}
-.sync-desc{font-size:15px;color:var(--tm);margin-bottom:14px;line-height:1.6}
-.claude-note{background:var(--pu2);border:1.5px solid var(--pu);border-radius:var(--r);padding:14px;margin-top:12px;font-size:15px;color:var(--put);line-height:1.65}
-.empty{text-align:center;padding:2.5rem 0;color:var(--tm);font-size:16px}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 22px;border-radius:999px;font-size:16px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .2s;z-index:999;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.toast.show{opacity:1}
-
-/* Аналитика */
-.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-.analytics-full{grid-column:1/-1}
-.a-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
-.a-title{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:14px;color:var(--tx);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.a-title-sub{font-size:14px;color:var(--tm);font-weight:400;font-family:var(--font)}
-.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
-.bar-label{width:140px;color:var(--tm);flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-track{flex:1;height:18px;background:var(--s3);border-radius:9px;overflow:hidden;position:relative}
-.bar-fill{height:100%;border-radius:9px;transition:width .4s}
-.bar-fill.k{background:linear-gradient(90deg,color-mix(in srgb,var(--k-col) 60%,var(--s3)),var(--k-col))}
-.bar-fill.i{background:linear-gradient(90deg,color-mix(in srgb,var(--i-col) 60%,var(--s3)),var(--i-col))}
-.bar-val{width:48px;text-align:right;color:var(--tx);font-weight:600;font-size:14px;flex-shrink:0}
-.compat-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--s2);border-radius:var(--rs);margin-bottom:6px;font-size:15px}
-.compat-title{flex:1;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.compat-scores{display:flex;gap:6px;align-items:center;font-weight:700;font-size:15px;flex-shrink:0}
-.score-k{color:var(--k-col)}.score-i{color:var(--i-col)}.score-diff{color:var(--tm);font-size:13px;margin-left:4px}
-.score-match{background:var(--grd);color:var(--gr);padding:2px 8px;border-radius:6px;font-size:12px;margin-left:6px}
-.compat-big{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
-.compat-num{font-family:var(--head);font-size:48px;font-weight:700;color:var(--pu);line-height:1}
-.compat-max{font-family:var(--head);font-size:17px;color:var(--tm)}
-.compat-desc{font-size:15px;color:var(--tm);line-height:1.55;margin-top:8px}
-.dropout-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:var(--rs);margin-bottom:5px;font-size:15px}
-.dropout-title{flex:1;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.dropout-why{color:var(--re);font-size:13px;flex-shrink:0}
-::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:5px}
-.link-pill{font-size:14px;font-weight:600;color:var(--bl);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--bl) 45%,transparent);border-radius:999px;padding:2px 12px;background:color-mix(in srgb,var(--bl) 10%,transparent)}
-.link-pill:hover{background:color-mix(in srgb,var(--bl) 20%,transparent)}
-.prio-badge{font-size:14px;font-weight:600;color:var(--go);border:1.5px solid color-mix(in srgb,var(--go) 50%,transparent);background:color-mix(in srgb,var(--go) 12%,transparent);border-radius:999px;padding:2px 10px}
-.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tool-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
-.tool-title{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:8px;color:var(--tx)}
-.tool-sub{font-size:15px;color:var(--tm);margin-bottom:14px;line-height:1.6}
-.issue-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--s2);border-radius:var(--rs);margin-bottom:6px;font-size:15px}
-.issue-row b{color:var(--tx)}
-.ai-box{width:100%;min-height:190px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);color:var(--tx);padding:12px;font-size:15px;line-height:1.55;font-family:inherit;resize:vertical}
-.mini-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-
-/* Серии */
-.ep-ctl{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--tm)}
-.ep-btn{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--b2);background:var(--s1);color:var(--tx);cursor:pointer;font-size:18px;font-weight:700;line-height:1;padding:0;transition:all .12s}
-.ep-btn:hover{background:var(--s3);border-color:var(--pu)}
-.ep-num{font-family:var(--head);font-weight:700;color:var(--tx);min-width:18px;text-align:center}
-.ep-track{height:6px;background:var(--s3);border-radius:3px;overflow:hidden;flex:1;width:80px;max-width:80px;margin-left:4px;display:inline-block}
-.ep-fill{height:100%;border-radius:3px;transition:width .25s;display:block}
-
-/* Франшизы */
-.fr-group{border:1.5px solid var(--b2);border-radius:var(--r);margin-bottom:12px;overflow:hidden;background:color-mix(in srgb,var(--pu) 3%,transparent)}
-.fr-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--s2);border-bottom:1.5px solid var(--b1);cursor:pointer;user-select:none}
-.fr-name{font-family:var(--head);font-size:16px;font-weight:700;color:var(--pu)}
-.fr-meta{font-size:14px;color:var(--tm)}
-.fr-body{padding:10px 10px 1px}
-
-/* Что смотреть */
-.watch-grid{display:flex;flex-direction:column;gap:14px}
-.w-card{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:18px}
-.w-title{font-family:var(--head);font-size:17px;font-weight:700;margin-bottom:4px}
-.w-sub{font-size:15px;color:var(--tm);margin-bottom:14px}
-.w-row{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border:1.5px solid var(--b1);border-radius:12px;margin-bottom:8px;background:var(--s2);flex-wrap:wrap}
-.w-poster{width:50px;height:72px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--s3)}
-.w-info{flex:1;min-width:160px}
-.w-name{font-size:16px;font-weight:600;color:var(--tx)}
-.w-why{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.why-tag{font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;border:1px solid transparent}
-.why-tag.k{background:var(--k-bg);color:var(--k-col)}
-.why-tag.i{background:var(--i-bg);color:var(--i-col)}
-.why-tag.n{background:var(--red);color:var(--re)}
-.score-pill{font-family:var(--head);font-size:18px;font-weight:700;color:var(--gr);min-width:40px;text-align:right}
-.roulette-box{text-align:center;padding:10px 0 4px}
-.roulette-display{font-family:var(--head);font-size:20px;font-weight:700;min-height:34px;color:var(--tx);margin:12px 0;transition:opacity .1s}
-.roulette-result{border:2px solid var(--pu);border-radius:var(--r);padding:16px;margin-top:12px;background:color-mix(in srgb,var(--pu) 7%,transparent);animation:pop .3s ease}
-@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
-
-/* Лента */
-.feed-day{font-size:14px;font-weight:700;color:var(--tm);margin:18px 0 8px}
-.feed-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--s1);border:1.5px solid var(--b1);border-radius:12px;margin-bottom:6px;font-size:15px;line-height:1.5}
-.feed-row.unread{border-color:var(--go);background:color-mix(in srgb,var(--go) 7%,var(--s1))}
-.feed-row .u-av{margin-top:0}
-.feed-time{margin-left:auto;font-size:13px;color:var(--td);white-space:nowrap;padding-left:8px}
-.feed-title{color:var(--tx);font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--b2);text-underline-offset:3px}
-.feed-text{color:var(--tm)}
-
-/* Первый вход */
-.onb{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:900;padding:20px}
-.onb-card{background:var(--s1);border:1.5px solid var(--b2);border-radius:22px;padding:28px;max-width:440px;width:100%;text-align:center;box-shadow:var(--shadow)}
-.onb-title{font-family:var(--head);font-size:22px;font-weight:700;margin-bottom:8px}
-.onb-sub{font-size:16px;color:var(--tm);margin-bottom:20px;line-height:1.6}
-.onb-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.onb-btn{padding:20px 10px;border-radius:16px;border:1.5px solid var(--b2);background:var(--s2);color:var(--tx);cursor:pointer;font-family:inherit;font-size:18px;font-weight:600;transition:all .15s}
-.onb-btn:hover{border-color:var(--pu);background:var(--pu2)}
-.onb-btn .avatar{margin:0 auto 10px}
-
-.code{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--s2);border:1.5px solid var(--b1);border-radius:var(--rs);padding:10px 12px;word-break:break-all;color:var(--put);white-space:pre-wrap;user-select:all}
-.steps{font-size:15px;color:var(--tm);line-height:1.75;padding-left:20px;margin-bottom:12px}
-.steps li{margin-bottom:4px}.steps b{color:var(--tx)}
-.steps a{color:var(--bl)}
-.warn{background:color-mix(in srgb,var(--go) 9%,transparent);border:1.5px solid color-mix(in srgb,var(--go) 45%,transparent);color:var(--go);border-radius:var(--rs);padding:11px 13px;font-size:15px;margin-bottom:12px;line-height:1.6}
-.ok-box{background:color-mix(in srgb,var(--gr) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--gr) 45%,transparent);color:var(--gr);border-radius:var(--rs);padding:11px 13px;font-size:15px;margin-bottom:12px;line-height:1.6}
-
-@media(max-width:860px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
-@media(max-width:620px){
-  .wrap{padding:14px 12px 60px}
-  .hdr{margin-bottom:14px}
-  .logo-icon{width:44px;height:44px;font-size:24px;border-radius:13px}
-  .logo-text{font-size:19px}
-  .stats{gap:8px}
-  .stat{padding:10px 12px}
-  .stat-label{font-size:13px}
-  .stat-val{font-size:22px}
-  .profiles-grid,.sync-grid,.form-grid,.ub-grid,.analytics-grid,.tools-grid{grid-template-columns:1fr}
-  .form-full{grid-column:1}
-  .anime-card{padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:0 12px;align-items:start}
-  .card-body,.card-info{display:contents}
-  .anime-card>div:first-child{grid-column:1;grid-row:1/3}
-  .card-head{grid-column:2;grid-row:1}
-  .card-meta{grid-column:2;grid-row:2;margin-bottom:0}
-  .card-actions{grid-column:3;grid-row:1/3;flex-direction:column}
-  .card-info>*:not(.card-head):not(.card-meta),.poster-picker{grid-column:1/-1}
-  .card-users{margin-top:12px}
-  .card-poster,.card-poster-ph{width:64px;height:92px}
-  .anime-title{font-size:18px}
-  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{flex-shrink:0}
-  .tabs-bar{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
-  .tabs{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  #add-btn .btn{width:100%;min-height:48px;font-size:16px}
-  .search-input{width:100%;flex:1 1 100%}
-  .sel{flex:1 1 100%}
-  .bar-label{width:110px}
-  .w-row{padding:10px;gap:10px}
-  .w-poster{width:44px;height:64px}
-  .w-info{min-width:0}
-}
-@media(max-width:420px){
-  .user-row{gap:8px}
-  .card-poster,.card-poster-ph{width:60px;height:86px}
-}
-
-/* Сводка-кнопки, «Вместе», быстрая правка */
-.stat{font-family:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;transition:border-color .15s,background .15s}
-.stat:hover{border-color:var(--b2)}
-.stat.on{border-color:var(--pu);background:var(--pu2)}
-.tg-btn{min-height:32px;padding:3px 12px;border-radius:999px;border:1.5px dashed var(--b2);background:transparent;color:var(--tm);font:600 14px var(--font);cursor:pointer;transition:all .15s}
-.tg-btn:hover{border-color:var(--pu);color:var(--tx)}
-.tg-btn.on{border-style:solid;border-color:var(--pu);background:var(--pu2);color:var(--put)}
-.dub-btn{min-height:32px;padding:3px 12px;border-radius:999px;border:1.5px dashed var(--b2);background:transparent;color:var(--tm);font:600 14px var(--font);cursor:pointer;transition:all .15s;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dub-btn:hover{border-color:var(--bl);color:var(--tx)}
-.dub-btn.on{border-style:solid;border-color:color-mix(in srgb,var(--bl) 55%,transparent);background:color-mix(in srgb,var(--bl) 12%,transparent);color:var(--tx)}
-.dub-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.dub-chips .chip{min-height:40px}
-.w-dub{font-size:14px;color:var(--tm);margin-top:2px}
-.score-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 10px 2px 8px;border-radius:10px;border:1.5px dashed var(--b2);background:transparent;color:inherit;font:inherit;cursor:pointer}
-.score-btn:hover{border-color:var(--pu)}
-.score-btn .pen{font-size:14px;color:var(--td)}
-.score-btn .rate-cta{font-size:14px;font-weight:600;color:var(--pu)}
-.reaction.mine{cursor:pointer;border-radius:8px}
-.reaction.mine:hover{background:var(--s2)}
-.reaction.mine .pen{color:var(--td);font-size:13px;margin-left:4px}
-.qe{background:var(--s2);border:2px solid var(--pu);border-radius:14px;padding:14px;margin:0 0 10px}
-.qe-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.qe-text{min-height:96px;resize:vertical;line-height:1.5}
-.w-users{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.w-user{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.w-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.w-quote{font-size:14px;color:var(--tm);margin-top:6px;font-style:italic}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.cnt{font-family:var(--head);font-size:15px;color:var(--tm);font-weight:600}
-
-/* Подбор */
-.rec-modes{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
-.taste{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
-.taste .gtag b{font-weight:700;margin-left:4px}
-.rec-go{width:100%;min-height:52px;font-size:17px;margin-top:10px}
-.rec-progress{margin-top:10px;color:var(--tm)}
-.rec{display:flex;gap:14px;padding:14px;border:1.5px solid var(--b1);border-radius:14px;margin-bottom:10px;background:var(--s2);align-items:flex-start}
-.rec-poster{width:84px;height:120px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--s3)}
-.rec-info{flex:1;min-width:0}
-.rec-title{font-weight:700;font-size:18px;line-height:1.3;color:var(--tx);text-decoration:none}
-.rec-title:hover{color:var(--pu);text-decoration:underline}
-.rec-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px;color:var(--tm);font-size:15px}
-.rec .gtag.hit{background:var(--pu2);color:var(--put);border-color:var(--pu)}
-.rec-desc{font-size:15px;color:var(--tm);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
-.rec-desc.open{display:block}
-.rec-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-@media(max-width:620px){.rec{padding:12px;gap:10px}.rec-poster{width:64px;height:92px}.rec-title{font-size:17px}}
-
-/* Сезоны */
-.seasons{margin:2px 0 10px}
-.sz-toggle{min-height:38px}
-.sz-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
-.sz-row{background:var(--s2);border-radius:12px;padding:8px 12px;border:1.5px solid var(--b1)}
-.sz-row.cur{border-color:var(--pu)}
-.sz-row.out{border-style:dashed;background:transparent}
-.sz-head{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
-.sz-title{font-weight:600;font-size:15px;color:var(--tx);text-decoration:none}
-.sz-title:hover{color:var(--pu);text-decoration:underline}
-.sz-meta{font-size:14px;color:var(--tm)}
-.sz-users{display:flex;flex-direction:column;gap:5px;margin-top:6px}
-.sz-user{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sz-sel{min-height:38px;margin-top:6px;font-size:14px;width:auto}
-.sz-note{color:var(--tm);margin-top:8px}
-
-/* Календарь «Ждём» */
-.cal{background:var(--s1);border:1.5px solid var(--b1);border-radius:var(--r);padding:12px 14px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.cal-title{font-family:var(--head);font-weight:700;font-size:17px}
-.cal-strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-.cal-item{flex:0 0 250px;display:flex;gap:10px;background:var(--s2);border:1.5px solid var(--b1);border-radius:12px;padding:10px}
-.cal-item.out{border-color:var(--gr);background:color-mix(in srgb,var(--gr) 9%,var(--s2))}
-.cal-item.ep{border-color:color-mix(in srgb,var(--bl) 55%,transparent)}
-.cal-poster{width:52px;height:74px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--s3)}
-.cal-info{min-width:0;flex:1}
-.cal-when{font-family:var(--head);font-weight:700;font-size:16px;color:var(--st-await);line-height:1.25}
-.cal-item.out .cal-when{color:var(--gr)}.cal-item.ep .cal-when{color:var(--bl)}
-.cal-name{font-weight:600;font-size:15px;line-height:1.3;margin-top:2px;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cal-name:hover{color:var(--pu)}
-.cal-sub{font-size:13px;color:var(--tm);margin-top:2px}
-.cal-who{display:flex;gap:4px;margin-top:6px}
-.cal-who .u-av{width:24px;height:24px;font-size:12px}
-.cal-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-@media(max-width:620px){.cal-item{flex-basis:78vw}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('ab6_theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';var z=+localStorage.getItem('ab6_zoom');if(z>1)document.documentElement.style.zoom=z}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="hdr">
-    <div class="logo">
-      <span class="logo-icon">⛩</span>
-      <div>
-        <div class="logo-text">АнимеБаза <span style="font-size:11px;color:var(--tm);font-weight:400">v6</span></div>
-        <div class="logo-sub">Кирилл &amp; Илья · общая база</div>
+<div class="app-shell">
+  <aside class="side-nav" id="side-nav">
+    <button class="logo side-logo" onclick="setTab('list')" aria-label="АнимеБаза — открыть каталог">
+      <span class="logo-mark" aria-hidden="true">АБ</span>
+      <span class="side-label"><span class="logo-text">Аниме<span>База</span></span><span class="logo-sub">Ваша общая коллекция</span></span>
+    </button>
+    <nav class="tabs" id="tabs" aria-label="Разделы базы"></nav>
+    <div class="side-foot"><button class="pill" id="sync-pill" onclick="setTab('sync')"></button></div>
+  </aside>
+  <div class="wrap main-wrap">
+    <header class="hdr">
+      <button class="mobile-logo" onclick="setTab('list')" aria-label="Открыть каталог"><span class="logo-mark">АБ</span><span>Аниме<span>База</span></span></button>
+      <div class="hdr-context" id="hdr-context">Общая коллекция</div>
+      <div class="hdr-right">
+        <button class="pill" id="me-pill" onclick="switchMe()"></button>
+        <button class="pill icon" id="zoom-pill" onclick="cycleZoom()" title="Размер текста на этом устройстве" aria-label="Изменить размер текста">Aa</button>
+        <button class="pill theme-toggle" id="theme-pill" onclick="toggleTheme()" title="Сменить тему" aria-label="Сменить тему"></button>
+        <div id="add-btn"></div>
       </div>
-    </div>
-    <div class="hdr-right">
-      <button class="pill" id="sync-pill" onclick="setTab('sync')"></button>
-      <button class="pill" id="me-pill" onclick="switchMe()"></button>
-      <button class="pill icon" id="zoom-pill" onclick="cycleZoom()" title="Размер текста на этом устройстве">Aa</button>
-      <button class="pill icon" id="theme-pill" onclick="toggleTheme()" title="Светлая или тёмная тема">☀</button>
-    </div>
+    </header>
+    <section class="stats" id="stats" aria-label="Быстрые фильтры"></section>
+    <div id="demo-bar"></div>
+    <div id="cal"></div>
+    <main id="content"></main>
+    <footer class="app-footer"><span>АнимеБаза v6 · ваша общая коллекция</span><a href="https://github.com/kraffty4/animebase" target="_blank" rel="noopener">Исходный код на GitHub</a></footer>
   </div>
-  <div id="cal"></div>
-  <div class="stats" id="stats"></div>
-  <div class="tabs-bar">
-    <div class="tabs" id="tabs"></div>
-    <div id="add-btn"></div>
-  </div>
-  <div id="content"></div>
+
 </div>
+<nav class="mobile-tabs" id="mobile-tabs" aria-label="Мобильная навигация"></nav>
+<div id="mobile-more"></div>
 <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importFile(event)">
 <input type="file" id="imp-shiki" accept=".json,application/json" style="display:none" onchange="importShikiFile(event)">
 <div id="onb"></div>
 <div class="toast" id="toast"></div>
 
+<script src="demo-data.js"></script>
 <script>
 'use strict';
 // ─── Настройки ───────────────────────────────────────────────
@@ -586,6 +175,32 @@ const FB_RULES=`{
 // ─── Утилиты ─────────────────────────────────────────────────
 const $=id=>document.getElementById(id);
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+const ICON_PATHS={
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>',
+  external:'<path d="M15 3h6v6M10 14 21 3M18 13v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h7"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.6-2.6L20 8M4 16l2.3 2.6A7 7 0 0 0 17.9 16"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  grid:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+  bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  activity:'<path d="M3 12h4l3-9 4 18 3-9h4"/>',
+  chart:'<path d="M3 3v18h18M7 16v-5M12 16V7M17 16V4"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  sparkles:'<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0Z"/><path d="M20 3v4M22 5h-4"/>',
+  mic:'<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  layers:'<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>'
+};
+function ico(name){return`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name]||''}</svg>`}
+function cleanDescription(v){return String(v||'').replace(/\[(?:character|anime|manga|person)=\d+\]/g,'').replace(/\[url=[^\]]+\]/g,'').replace(/\[\/?(?:character|anime|manga|person|url|spoiler|b|i)\]/g,'').replace(/\s+/g,' ').trim()}
 let toastTimer=null;
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
 function rnd(n,alphabet='abcdefghijkmnpqrstuvwxyz23456789'){const r=new Uint8Array(n);crypto.getRandomValues(r);return Array.from(r,b=>alphabet[b%alphabet.length]).join('')}
@@ -618,7 +233,7 @@ function dayLabel(ts){
 
 // ─── Хранилище ───────────────────────────────────────────────
 const LS={data:'ab6_data',me:'ab6_me',cfg:'ab6_fbcfg',room:'ab6_room',outbox:'ab6_outbox',backup:'ab6_backups'};
-const SHARED_FIELDS=['airStatus','airY','airM','airD','nextEpAt','epAired','title','note','genres','themes','year','type','episodes','malScore','malId','poster','franchise','shikiFr','sourceUrl','dub','priority','foundBy'];
+const SHARED_FIELDS=['airStatus','airY','airM','airD','nextEpAt','epAired','title','description','note','genres','themes','year','type','episodes','malScore','malId','poster','franchise','shikiFr','sourceUrl','dub','priority','foundBy'];
 const USER_FIELDS=['status','rating','ep','comment'];
 function emptyUser(){return{status:'none',rating:null,ep:null,comment:'',at:null}}
 function defProfile(uid){return{name:USERS[uid].name,favGenres:[],disGenres:[],favThemes:[],disThemes:[],notes:''}}
@@ -628,7 +243,7 @@ function roundR(v){v=numOrNull(v);return v==null?null:Math.min(10,Math.max(1,Mat
 const fmtR=v=>v==null?'—':String(Math.round(v*10)/10);
 function normAnime(a,id){
   a=a||{};const u=a.u||{};
-  const out={id,title:String(a.title||'Без названия'),genres:arr(a.genres),themes:arr(a.themes),
+  const out={id,title:String(a.title||'Без названия'),description:String(a.description||''),genres:arr(a.genres),themes:arr(a.themes),
     year:numOrNull(a.year),type:a.type||null,episodes:numOrNull(a.episodes),malScore:numOrNull(a.malScore),malId:numOrNull(a.malId),
     airStatus:['anons','ongoing','released'].includes(a.airStatus)?a.airStatus:null,airY:numOrNull(a.airY),airM:numOrNull(a.airM),airD:numOrNull(a.airD),
     nextEpAt:typeof a.nextEpAt==='string'&&a.nextEpAt?a.nextEpAt:null,epAired:numOrNull(a.epAired),
@@ -658,9 +273,23 @@ function sanitize(updates){const out={};Object.entries(updates).forEach(([k,v])=
 
 let store=normStore(lsGet(LS.data));
 let me=localStorage.getItem(LS.me);if(!USERS[me])me=null;
+let demoMode=!!store.meta.demo;
+if(!lsGet(LS.data)&&!location.hash.startsWith('#join=')&&typeof DEMO_DATA!=='undefined'){
+  const at=Date.now(),anime={},activity={};
+  DEMO_DATA.forEach((a,i)=>{
+    const addedAt=at-i*86400000;
+    anime[a.id]=normAnime({...a,addedAt},a.id);
+    if(i<4)activity['demo_event_'+i]={who:a.addedBy,at:addedAt,kind:'add',anime:a.id,title:a.title,text:'добавил в демо-каталог'};
+  });
+  store=normStore({anime,activity,meta:{demo:true,readAt:{}}});
+  me='kirill';localStorage.setItem(LS.me,me);demoMode=true;
+  lsSet(LS.data,{anime:store.anime,profiles:store.profiles,activity:store.activity,meta:store.meta});
+}
 let outbox=lsGet(LS.outbox)||[];
 let saveTimer=null;
-function saveLocal(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>lsSet(LS.data,{anime:store.anime,profiles:store.profiles,activity:store.activity,meta:store.meta}),150)}
+function flushLocal(){clearTimeout(saveTimer);lsSet(LS.data,{anime:store.anime,profiles:store.profiles,activity:store.activity,meta:store.meta})}
+function saveLocal(){clearTimeout(saveTimer);saveTimer=setTimeout(flushLocal,150)}
+window.addEventListener('pagehide',flushLocal);
 
 const live=()=>Object.values(store.anime).filter(a=>!a.deleted);
 const rated=(a,uid)=>a.u[uid].rating!=null&&!UNSEEN.has(a.u[uid].status);
@@ -795,7 +424,7 @@ function importShikiFile(ev){
     if(!confirm(`Список Шикимори → ${USERS[who].name}\n\nОбновится: ${upd}\nДобавится новых: ${add}\nБез изменений: ${same}\n\nСтатусы, оценки и серии ${USERS[who].name==='Кирилл'?'Кирилла':'Ильи'} возьмутся из Шикимори. Продолжить?`))return;
     makeBackup('перед импортом Шикимори');
     commit(up,{kind:'import',text:`импортировал список Шикимори (${USERS[who].name}): +${add} новых, ${upd} обновлено`});
-    toast(`Готово: +${add}, обновлено ${upd}. Постеры можно подтянуть во вкладке «Синхра»`);
+    toast(`Готово: +${add}, обновлено ${upd}. Постеры можно подтянуть в разделе «Синхронизация»`);
   };
   reader.readAsText(file);ev.target.value='';
 }
@@ -820,7 +449,7 @@ function exportShikiFile(){
   const who=($('shiki-who')&&$('shiki-who').value)||me;
   const{out,noId}=shikiExportList(who);
   if(!out.length){toast(noId.length?`Нечего выгружать: у ${noId.length} тайтлов нет MAL ID`:'Нечего выгружать: в списке нет статусов');return}
-  if(noId.length&&!confirm(`Выгружу ${out.length} тайтлов.\n\nБез MAL ID пропущу ${noId.length}: ${noId.slice(0,8).join(', ')}${noId.length>8?'…':''}\nИх можно привязать кнопкой «Найти данные…» во вкладке «Синхра».\n\nПродолжить?`))return;
+  if(noId.length&&!confirm(`Выгружу ${out.length} тайтлов.\n\nБез MAL ID пропущу ${noId.length}: ${noId.slice(0,8).join(', ')}${noId.length>8?'…':''}\nИх можно привязать кнопкой «Найти данные…» в разделе «Синхронизация».\n\nПродолжить?`))return;
   const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),el=document.createElement('a');
   el.href=url;el.download=`shikimori-${who}-${new Date().toISOString().slice(0,10)}.json`;el.click();
@@ -999,12 +628,12 @@ function updateSyncPill(){
   else if(!fb.connected){dot='off';txt='офлайн'+(outbox.length?` · ждут отправки: ${outbox.length}`:'')}
   else{dot='on';const f=friendPresence();txt=outbox.length?`отправляю ${outbox.length}…`:(f&&me?`<b>${USERS[other(me)].name}</b> ${f}`:'синхра ок')}
   if(pendingRender)txt+=' · ↻';
-  el.innerHTML=`<span class="dot ${dot}"></span>${txt}`;
+  el.innerHTML=`<span class="dot ${dot}"></span><span class="side-sync-label">${txt}</span>`;
   el.title=fb.err?('Ошибка: '+fb.err):'Синхронизация';
 }
 
 // ─── Кто я ───────────────────────────────────────────────────
-function pickMe(uid){me=uid;localStorage.setItem(LS.me,uid);$('onb').innerHTML='';if(fb.roomRef&&fb.connected)setupPresence();render();toast(`Привет, ${USERS[uid].name}!`)}
+function pickMe(uid){me=uid;localStorage.setItem(LS.me,uid);$('onb').innerHTML='';document.querySelectorAll('.app-shell,.mobile-tabs').forEach(el=>el.inert=false);if(fb.roomRef&&fb.connected)setupPresence();render();$('me-pill').focus();toast(`Привет, ${USERS[uid].name}!`)}
 function switchMe(){
   if(!me){renderOnboarding();return}
   const o=other(me);
@@ -1013,19 +642,23 @@ function switchMe(){
 }
 function renderOnboarding(){
   const invited=getRoom()&&getCfg()&&!Object.keys(store.anime).length;
-  $('onb').innerHTML=`<div class="onb"><div class="onb-card">
-    <div style="font-size:34px;margin-bottom:6px">⛩</div>
-    <div class="onb-title">${invited?'Тебя позвали в общую базу':'АнимеБаза'}</div>
+  document.querySelectorAll('.app-shell,.mobile-tabs').forEach(el=>el.inert=true);
+  $('onb').innerHTML=`<div class="onb"><div class="onb-card" role="dialog" aria-modal="true" aria-labelledby="onb-title">
+    <div class="onb-title" id="onb-title">${invited?'Тебя позвали в общую базу':'АнимеБаза'}</div>
     <div class="onb-sub">Общая база аниме Кирилла и Ильи — на равных: каждый ведёт свои статусы, оценки и комментарии, всё видно обоим.<br><b style="color:var(--tx)">Кто ты?</b></div>
     <div class="onb-btns">${UIDS.map(k=>`<button class="onb-btn" onclick="pickMe('${k}')"><div class="avatar ${USERS[k].cls}">${USERS[k].av}</div>${USERS[k].name}</button>`).join('')}</div>
   </div></div>`;
+  const layer=$('onb').querySelector('.onb'),buttons=[...layer.querySelectorAll('button')];
+  layer.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+  requestAnimationFrame(()=>buttons[0]?.focus());
 }
 
 // ─── UI-состояние и рендер ───────────────────────────────────
-const ui={tab:'list',filter:'all',search:'',sort:'pair',page:1,group:false,showForm:false,editId:null,form:null,quick:null,dubOpen:null,seasonsOpen:new Set()};
+const ui={tab:'list',filter:'all',mineFilter:'all',search:'',sort:'pair',togetherSearch:'',togetherSort:'priority',page:1,group:false,showForm:false,editId:null,form:null,quick:null,detailId:null,mobileMore:false,profileGroups:{},dubOpen:null,seasonsOpen:new Set()};
 const PAGE_SIZE=15;
 let pendingRender=false,busy=false;
-const TABS=[['list','Все тайтлы'],['together','🍿 Вместе'],['mine','📋 Мой список'],['recs','✨ Подбор'],['feed','Лента'],['analytics','Статистика'],['profiles','Профили'],['tools','Инструменты'],['sync','Синхра']];
+const TABS=[['list','Каталог'],['together','Вместе'],['mine','Мой список'],['recs','Подбор'],['feed','Лента'],['analytics','Статистика'],['profiles','Профили'],['tools','Инструменты'],['sync','Синхронизация']];
+const TAB_ICONS={list:'grid',together:'users',mine:'bookmark',recs:'sparkles',feed:'activity',analytics:'chart',profiles:'users',tools:'sliders',sync:'database'};
 
 function isEditing(){
   if(busy||ui.showForm||ui.quick)return true;
@@ -1042,33 +675,58 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!isEd
 
 function render(){
   pendingRender=false;
+  demoMode=!!store.meta.demo;
+  if(ui.detailId&&(!store.anime[ui.detailId]||store.anime[ui.detailId].deleted))ui.detailId=null;
   applyView();
   renderStats();renderTabs();updateSyncPill();renderCalendar();
-  $('me-pill').innerHTML=me?`<span class="u-av ${USERS[me].cls} me">${USERS[me].av}</span>ты: <b>${USERS[me].name}</b>`:'кто ты?';
-  $('add-btn').innerHTML=ui.tab==='list'&&Object.keys(store.anime).length?`<button class="btn btn-primary" onclick="openAdd()">+ Добавить</button>`:'';
+  $('me-pill').innerHTML=me?`${UIDS.map(k=>`<span class="u-av ${USERS[k].cls} ${k===me?'me':''}">${USERS[k].av}</span>`).join('')}<span class="me-name"><b>${USERS[me].name}</b></span>`:'кто ты?';
+  $('add-btn').innerHTML=ui.tab==='list'&&!ui.detailId&&Object.keys(store.anime).length?`<button class="btn btn-primary add-title" onclick="openAdd()" aria-label="Добавить тайтл" title="Добавить тайтл">${ico('plus')}<span>Добавить тайтл</span></button>`:'';
+  $('hdr-context').textContent=ui.detailId?store.anime[ui.detailId].title:(TABS.find(([k])=>k===ui.tab)?.[1]||'Общая коллекция');
+  $('demo-bar').innerHTML=demoMode?`<div class="demo-note"><span><strong>Демо-каталог.</strong> Восемь тайтлов для проверки интерфейса; изменения сохраняются только в этом браузере.</span><button class="btn btn-sm" onclick="clearDemo()">Очистить и начать свою базу</button></div>`:'';
   const el=$('content');
   const R={list:renderList,together:renderTogether,mine:renderMine,recs:renderRecs,feed:renderFeed,analytics:renderAnalytics,profiles:renderProfiles,tools:renderTools,sync:renderSync}[ui.tab]||renderList;
-  el.innerHTML=R();
+  el.innerHTML=ui.detailId?renderDetail(store.anime[ui.detailId]):R();
+  renderMobileMore();
 }
 function renderTabs(){
-  const n=unreadEvents().length;
-  $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab-btn ${ui.tab===k?'active':''}" onclick="setTab('${k}')">${l}${k==='feed'&&n?`<span class="tab-count">${n}</span>`:''}</button>`).join('');
+  const n=unreadEvents().length,L=live(),qn=L.filter(a=>a.priority>0).length;
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab-btn ${ui.tab===k?'active':''}" onclick="setTab('${k}')" title="${l}">${ico(TAB_ICONS[k])}<span class="tab-label">${l}</span>${k==='feed'&&n?`<span class="tab-count">${n}</span>`:k==='list'?`<span class="tab-count neutral">${L.length}</span>`:k==='together'&&qn?`<span class="tab-count warm">${qn}</span>`:''}</button>`).join('');
+  const primary=[['list','Каталог','grid'],['together','Вместе','users'],['mine','Мой список','bookmark']];
+  $('mobile-tabs').innerHTML=primary.map(([k,l,ic])=>`<button class="mobile-tab ${ui.tab===k?'active':''} ${k==='together'?'warm':''}" onclick="setTab('${k}')">${ico(ic)}<span>${l}</span></button>`).join('')+`<button class="mobile-tab ${!primary.some(([k])=>k===ui.tab)?'active':''}" onclick="toggleMobileMore()" aria-expanded="${ui.mobileMore}">${ico('menu')}<span>Ещё</span></button>`;
 }
-function setTab(t){ui.tab=t;ui.showForm=false;ui.quick=null;render();window.scrollTo({top:0});revealTab()}
-function revealTab(){const bar=$('tabs'),act=bar&&bar.querySelector('.tab-btn.active');if(!act)return;const l=act.offsetLeft-bar.offsetLeft,r=l+act.offsetWidth;if(l<bar.scrollLeft||r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=l-16}
-function showFilter(f){ui.tab='list';ui.filter=f;ui.page=1;ui.search='';ui.showForm=false;ui.quick=null;render();window.scrollTo({top:0})}
+function setTab(t){ui.tab=t;ui.detailId=null;ui.showForm=false;ui.quick=null;ui.mobileMore=false;render();window.scrollTo({top:0});revealTab()}
+function revealTab(){}
+function toggleMobileMore(){
+  const opening=!ui.mobileMore;ui.mobileMore=opening;renderTabs();renderMobileMore();
+  requestAnimationFrame(()=>{const target=opening?document.querySelector('.mobile-sheet .sheet-head button'):document.querySelector('#mobile-tabs .mobile-tab:last-child');target?.focus()});
+}
+function renderMobileMore(){
+  const box=$('mobile-more');if(!box)return;
+  document.querySelectorAll('.app-shell,.mobile-tabs').forEach(el=>el.inert=ui.mobileMore||!!document.querySelector('.onb'));
+  if(!ui.mobileMore){box.innerHTML='';return}
+  box.innerHTML=`<div class="mobile-sheet-backdrop" onclick="toggleMobileMore()"></div><section class="mobile-sheet" role="dialog" aria-modal="true" aria-label="Другие разделы"><div class="sheet-handle"></div><div class="sheet-head"><strong>Другие разделы</strong><button class="btn btn-sm btn-ghost" onclick="toggleMobileMore()" aria-label="Закрыть">✕</button></div><div class="sheet-grid">${TABS.filter(([k])=>!['list','together','mine'].includes(k)).map(([k,l])=>`<button class="sheet-link ${ui.tab===k?'active':''}" onclick="setTab('${k}')">${ico(TAB_ICONS[k])}<span>${l}</span></button>`).join('')}</div></section>`;
+}
+document.addEventListener('keydown',e=>{
+  if(!ui.mobileMore)return;
+  if(e.key==='Escape'){e.preventDefault();toggleMobileMore();return}
+  if(e.key!=='Tab')return;
+  const buttons=[...document.querySelectorAll('.mobile-sheet button')];if(!buttons.length)return;
+  const first=buttons[0],last=buttons[buttons.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+function showFilter(f){ui.tab='list';ui.detailId=null;ui.filter=f;ui.page=1;ui.search='';ui.showForm=false;ui.quick=null;render();window.scrollTo({top:0})}
 function renderStats(){
   const L=live();
   const avg=uid=>{const r=L.filter(a=>rated(a,uid));return r.length?(r.reduce((s,a)=>s+a.u[uid].rating,0)/r.length).toFixed(1):'—'};
   const cnt=f=>L.filter(a=>passFilter(a,f)).length;
-  const tiles=[['Всего','all'],['Смотрели оба','both_seen'],['Только Кирилл','k_only'],['Только Илья','i_only'],['🍿 Вместе','together'],
-    me?['❓ Ждут тебя','waiting']:['▶ Смотрим сейчас','active']];
+  const tiles=[['Всего','all'],['Смотрели оба','both_seen'],['Только Кирилл','k_only'],['Только Илья','i_only'],['В очереди «Вместе»','together'],
+    me?['Ждут тебя','waiting']:['Смотрим сейчас','active']];
   $('stats').innerHTML=tiles.map(([l,f])=>`<button class="stat ${ui.tab==='list'&&ui.filter===f?'on':''}" onclick="showFilter('${f}')" title="Показать: ${l}"><div class="stat-label">${l}</div><div class="stat-val">${f==='all'?L.length:cnt(f)}</div></button>`).join('');
 }
 
 // ─── Список ──────────────────────────────────────────────────
-const FILTERS=[['all','Все'],['new','🔔 Новое'],['waiting','❓ Ждут моего статуса'],['together','🍿 Вместе'],['awaiting','⏰ Ждём'],['active','▶ Смотрим'],['both_seen','👥 Смотрели оба'],['k_only','Смотрел только Кирилл'],['i_only','Смотрел только Илья'],['nobody','Никто не смотрел']];
-const SORTS=[['pair','Средняя пары'],['kirill','Оценка К'],['ilya','Оценка И'],['recent','Недавние'],['mal','MAL'],['priority','🍿 Очередь'],['year','Год'],['title','Название']];
+const FILTERS=[['all','Все тайтлы'],['new','Новое'],['waiting','Ждут моего статуса'],['together','В очереди «Вместе»'],['awaiting','Ждём выхода'],['active','Смотрим сейчас'],['both_seen','Смотрели оба'],['k_only','Только Кирилл'],['i_only','Только Илья'],['nobody','Никто не смотрел']];
+const SORTS=[['pair','Сначала высокие оценки пары'],['kirill','По оценке Кирилла'],['ilya','По оценке Ильи'],['recent','Сначала недавние'],['mal','По оценке MAL'],['priority','По очереди «Вместе»'],['year','По году'],['title','По названию']];
 function passFilter(a,f){
   switch(f){
     case'new':return isNew(a);
@@ -1100,48 +758,50 @@ let searchTimer=null;
 function updateSearch(val){clearTimeout(searchTimer);searchTimer=setTimeout(()=>{ui.search=val;ui.page=1;scheduleRender()},120)}
 function renderEmptyStart(){
   const l=legacyLocal();
-  return`<div class="w-card" style="text-align:center;padding:30px 18px">
-    <div style="font-size:32px">📭</div>
-    <div class="tool-title" style="margin:6px 0">База пока пустая</div>
-    <div class="tool-sub">Подключись к общей базе друга по ссылке-приглашению, или перенеси старую базу (v2–v5) — из этого браузера или из JSON-файла.</div>
-    <div class="mini-actions" style="justify-content:center">
-      ${l?`<button class="btn btn-primary" onclick="importLegacyLocal()">Перенести базу v5 из браузера (${l.list.length})</button>`:''}
-      <button class="btn ${l?'':'btn-primary'}" onclick="$('imp').click()">Загрузить JSON</button>
-      <button class="btn" onclick="setTab('sync')">Подключиться к общей базе</button>
+  return`<div class="page-head"><div><h1 class="page-title">Ваша общая база</h1><div class="page-subtitle">Добавляйте тайтлы, ведите личные статусы и выбирайте, что посмотреть вместе.</div></div></div>
+  <div class="w-card" style="padding:28px">
+    <div class="tool-title">Начните с первого тайтла или подключите существующую базу</div>
+    <div class="tool-sub">Можно перенести JSON версий v2–v6, загрузить список Шикимори или подключиться к комнате друга по ссылке-приглашению.</div>
+    <div class="mini-actions">
+      <button class="btn btn-primary" onclick="openAdd()">${ico('plus')} Добавить первый тайтл</button>
+      ${l?`<button class="btn" onclick="importLegacyLocal()">Перенести базу v5 (${l.list.length})</button>`:''}
+      <button class="btn" onclick="$('imp').click()">Загрузить JSON</button>
+      <button class="btn" onclick="setTab('sync')">Подключить общую базу</button>
     </div>
   </div>`;
 }
 function renderList(){
   if(!Object.keys(store.anime).length&&!ui.showForm)return renderEmptyStart();
   const q=ui.search.trim().toLowerCase();
-  const sorted=foldSeasons(live().filter(a=>(!q||a.title.toLowerCase().includes(q)||(a.franchise||'').toLowerCase().includes(q))&&passFilter(a,ui.filter)).sort(sortFn));
+  const sorted=foldSeasons(live().filter(a=>{
+    const hay=[a.title,a.franchise,a.description,a.note,...a.genres,...a.themes].filter(Boolean).join(' ').toLowerCase();
+    return(!q||hay.includes(q))&&passFilter(a,ui.filter);
+  }).sort(sortFn));
   if(!frAuto&&me&&live().some(a=>a.malId&&!a.shikiFr)){frAuto=true;setTimeout(()=>ensureFranchises(live()),2500)}
   const nNew=live().filter(isNew).length;
-  const bar=`<div class="filter-bar">
-    <input class="search-input" placeholder="Поиск..." value="${esc(ui.search)}" oninput="updateSearch(this.value)">
-    <select class="sel" onchange="ui.sort=this.value;ui.page=1;render()">${SORTS.map(([k,l])=>`<option value="${k}" ${ui.sort===k?'selected':''}>${l}</option>`).join('')}</select>
-    <div class="chips">${FILTERS.map(([k,l])=>`<button class="chip ${ui.filter===k?'active':''}" onclick="ui.filter='${k}';ui.page=1;render()">${l}${k==='new'&&nNew?` ${nNew}`:''}</button>`).join('')}
-</div>
+  const quick=[['all','Все'],['together','Вместе'],['active','Смотрим'],['both_seen','Смотрели оба'],['waiting','Ждут тебя']];
+  const bar=`<div class="page-head"><div><div class="page-kicker">Общая коллекция · ${live().length} тайтлов</div><h1 class="page-title">Что посмотрим?</h1><div class="page-subtitle"><span class="desktop-copy">Наведи на обложку для быстрого просмотра. Нажми — откроется наша страница тайтла.</span><span class="mobile-copy">Открой обложку — внутри описание, ваши статусы, оценки и комментарии.</span></div></div><span class="result-count">${sorted.length} в списке</span></div>
+  <div class="catalog-chips">${quick.map(([k,l])=>`<button class="chip ${k==='together'?'warm':''} ${ui.filter===k?'active':''}" onclick="showFilter('${k}')">${l}${k==='together'?` · ${live().filter(a=>a.priority>0).length}`:''}</button>`).join('')}</div>
+  <div class="filter-bar">
+    <div class="search-wrap">${ico('search')}<input class="search-input" aria-label="Поиск по каталогу" placeholder="Название, жанр или описание" value="${esc(ui.search)}" oninput="updateSearch(this.value)"></div>
+    <select class="sel" aria-label="Фильтр каталога" onchange="ui.filter=this.value;ui.page=1;render()">${FILTERS.map(([k,l])=>`<option value="${k}" ${ui.filter===k?'selected':''}>${l}${k==='new'&&nNew?` (${nNew})`:''}</option>`).join('')}</select>
+    <select class="sel" aria-label="Сортировка каталога" onchange="ui.sort=this.value;ui.page=1;render()">${SORTS.map(([k,l])=>`<option value="${k}" ${ui.sort===k?'selected':''}>${l}</option>`).join('')}</select>
   </div>`;
   const addForm=ui.showForm&&!ui.editId?renderForm():'';
   let cards='';
-  if(!sorted.length)cards=`<div class="empty">${ui.filter==='new'?'Ничего нового — ты в курсе всего 👌':'Ничего не найдено'}</div>`;
+  if(!sorted.length)cards=`<div class="empty">${ui.filter==='new'?'Ничего нового — ты в курсе всего.':'Ничего не найдено.'}${ui.search||ui.filter!=='all'?'<div class="mini-actions" style="justify-content:center"><button class="btn btn-sm" onclick="ui.search=\'\';ui.filter=\'all\';ui.page=1;render()">Сбросить поиск и фильтр</button></div>':''}</div>`;
   else{
     const totalPages=Math.ceil(sorted.length/PAGE_SIZE);
     if(ui.page>totalPages)ui.page=totalPages;
-    cards=sorted.slice((ui.page-1)*PAGE_SIZE,ui.page*PAGE_SIZE).map(a=>renderCard(a)+(ui.showForm&&ui.editId&&(ui.editId===a.id||seasonsOf(a).some(x=>x.id===ui.editId))?renderForm():'')).join('');
+    const grid=sorted.slice((ui.page-1)*PAGE_SIZE,ui.page*PAGE_SIZE).map(a=>renderCard(a)+(ui.showForm&&ui.editId===a.id?renderForm():'')).join('');
+    cards=`<div class="anime-grid">${grid}</div>`;
     if(totalPages>1){
       const go=p=>`ui.page=${p};render();window.scrollTo({top:0,behavior:'smooth'})`;
-      cards+=`<div style="display:flex;align-items:center;justify-content:center;gap:5px;padding:18px 0 4px;flex-wrap:wrap">
-        <button class="btn btn-sm" ${ui.page===1?'disabled':''} onclick="${go(ui.page-1)}">← Назад</button>
-        ${Array.from({length:totalPages},(_,i)=>i+1).map(p=>`<button class="btn btn-sm ${ui.page===p?'btn-primary':''}" onclick="${go(p)}">${p}</button>`).join('')}
-        <button class="btn btn-sm" ${ui.page===totalPages?'disabled':''} onclick="${go(ui.page+1)}">Вперёд →</button>
-      </div>
-      <div style="text-align:center;font-size:14px;color:var(--tm);padding-bottom:8px">${sorted.length} карточек · страница ${ui.page} из ${totalPages}</div>`;
+      cards+=`<div class="pagination"><button class="btn btn-sm" ${ui.page===1?'disabled':''} onclick="${go(ui.page-1)}">Назад</button>${Array.from({length:totalPages},(_,i)=>i+1).map(p=>`<button class="btn btn-sm ${ui.page===p?'btn-primary':''}" onclick="${go(p)}" aria-label="Страница ${p}">${p}</button>`).join('')}<button class="btn btn-sm" ${ui.page===totalPages?'disabled':''} onclick="${go(ui.page+1)}">Вперёд</button></div><div class="pagination-meta">${sorted.length} тайтлов · страница ${ui.page} из ${totalPages}</div>`;
     }
   }
-  const newBar=ui.filter==='new'&&nNew?`<div class="mini-actions" style="margin:-4px 0 12px"><button class="btn btn-sm" onclick="markRead()">✓ Отметить всё прочитанным</button></div>`:'';
-  return bar+newBar+addForm+cards;
+  const newBar=ui.filter==='new'&&nNew?`<div class="mini-actions" style="margin:-4px 0 12px"><button class="btn btn-sm" onclick="markRead()">${ico('check')} Отметить всё прочитанным</button></div>`:'';
+  return`<div class="catalog-page">${bar+newBar+addForm+cards}</div>`;
 }
 function badge(st){const c=ST[st]||ST.none;return`<span class="u-status" style="background:${c.b};color:${c.c}">${c.l}</span>`}
 function stars(n){return Array.from({length:10},(_,i)=>`<span style="color:${i<Math.round(n)?'var(--go)':'var(--s3)'}">★</span>`).join('')}
@@ -1170,53 +830,80 @@ function epCtl(a,uid){
 }
 function userRow(a,uid){
   const x=a.u[uid],mine=uid===me;
-  const score=mine?`<button class="score-btn" onclick="openQuick('${a.id}')" title="Оценка и комментарий">${x.rating==null?'<span class="rate-cta">★ оценить</span>':scoreHtml(x)}<span class="pen">✎</span></button>`:scoreHtml(x);
+  const score=mine?`<button class="score-btn" onclick="openQuick('${a.id}')" title="Изменить оценку и комментарий">${x.rating==null?'<span class="rate-cta">Оценить</span>':scoreHtml(x)}${ico('edit')}</button>`:scoreHtml(x);
   const st=mine?statusSelect(a.id,x.status):badge(x.status);
-  const when=x.at&&!mine&&isNew(a)?`<span style="font-size:13px;color:var(--go)">${ago(x.at)}</span>`:'';
-  return`<div class="user-row ${USERS[uid].cls}">${avatar(uid)}${score}${st}${epCtl(a,uid)}${when}</div>`;
+  const when=x.at&&!mine&&isNew(a)?`<span style="font-size:12px;color:var(--go);margin-left:8px">${ago(x.at)}</span>`:'';
+  const ep=epCtl(a,uid);
+  return`<div class="user-row ${USERS[uid].cls}"><div class="user-ident">${avatar(uid)}<span class="user-name">${USERS[uid].name}${mine?' (ты)':''}</span></div><div class="user-score">${score}</div><div class="user-status">${st}${when}</div>${ep?`<div class="user-ep">${ep}</div>`:''}</div>`;
 }
-function renderCard(a){
-  const genres=(a.genres.length||a.themes.length)?`<div class="genres-row">${a.genres.map(g=>`<span class="gtag">${esc(g)}</span>`).join('')}${a.themes.map(t=>`<span class="gtag theme">${esc(t)}</span>`).join('')}</div>`:'';
-  const noteLine=a.note?`<div class="reaction" title="Общая заметка">📝 ${esc(a.note)}</div>`:'';
-  const editing=ui.quick&&ui.quick.id===a.id;
-  const comments=UIDS.filter(k=>a.u[k].comment&&!(editing&&k===me)).map(k=>k===me
-    ?`<div class="reaction mine" onclick="openQuick('${a.id}')" title="Изменить свой комментарий">${avatar(k)}<span>${esc(a.u[k].comment)}<span class="pen">✎</span></span></div>`
-    :`<div class="reaction">${avatar(k)}<span>${esc(a.u[k].comment)}</span></div>`).join('');
-  const together=`<button class="tg-btn ${a.priority?'on':''}" onclick="toggleTogether('${a.id}')" title="${a.priority?'Убрать из общей очереди':'Добавить в общую очередь на совместный просмотр'}">${a.priority?'✓ 🍿 Вместе':'＋ Вместе'}</button>`;
-  const shikiUrl=a.malId?`${SHIKI}/animes/${a.malId}`:`${SHIKI}/animes?search=`+encodeURIComponent(a.title);
-  const yearType=[a.year,a.type,a.episodes?`${a.episodes} эп.`:null].filter(Boolean).join(' · ');
-  const sourceUrl=a.sourceUrl;
-  const poster=a.poster?`<img class="card-poster" src="${esc(a.poster)}" loading="lazy" alt="">`:`<div class="card-poster-ph">⛩</div>`;
-  const nw=isNew(a);
-  return`<div class="anime-card ${nw?'is-new':''}" id="card-${a.id}">
-    <div style="flex-shrink:0;cursor:pointer;position:relative" onclick="openPosterPicker('${a.id}')" title="Сменить постер">
+function renderCard(a,extra='',key='card',showUsers=true){
+  const desc=cleanDescription(a.description),nw=isNew(a);
+  const meta=[a.year,a.episodes?`${a.episodes} эп.`:null].filter(Boolean).join(' · ');
+  const poster=a.poster?`<img class="card-poster" src="${esc(a.poster)}" loading="lazy" alt="Постер: ${esc(a.title)}">`:`<span class="card-poster-ph">Нет постера</span>`;
+  const brief=UIDS.map(k=>{const x=a.u[k];return`<span class="poster-user ${USERS[k].cls}"><b>${USERS[k].av}</b>${x.rating!=null?`<span class="poster-user-rating"><span aria-hidden="true">★</span>${fmtR(x.rating)}</span>`:`<span class="poster-user-status">${ST[x.status].l}</span>`}</span>`}).join('');
+  return`<article class="anime-card poster-card ${showUsers?'':'library-card'} ${nw?'is-new':''}" id="${key}-${a.id}">
+    <button class="poster-button" onclick="openAnime('${a.id}')" aria-label="Открыть страницу: ${esc(a.title)}">
       ${poster}
-      <div style="position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border-radius:3px;padding:1px 4px;font-size:12px;opacity:.8">↻</div>
-    </div>
-    <div class="card-body">
-      <div class="card-info">
-        <div class="card-head"><a class="anime-title" href="${shikiUrl}" target="_blank" rel="noopener" title="Открыть на Шикимори">${esc(a.title)}</a></div>
-        <div class="card-meta">
-          ${yearType?`<span class="anime-year">${esc(yearType)}</span>`:''}
-          ${a.malId?`<a class="mal-score" href="https://myanimelist.net/anime/${a.malId}" target="_blank" rel="noopener" style="text-decoration:none" title="Открыть на MyAnimeList">${a.malScore?'MAL ★ '+a.malScore:'MAL ↗'}</a>`:a.malScore?`<span class="mal-score">MAL ★ ${a.malScore}</span>`:''}
-          ${sourceUrl?`<a class="link-pill" href="${esc(sourceUrl)}" target="_blank" rel="noopener">смотреть ↗</a>`:''}
-          <button class="dub-btn ${a.dub?'on':''}" onclick="toggleDub('${a.id}')" title="В какой озвучке смотрим">🎙 ${a.dub?esc(a.dub):'Озвучка?'}</button>
-          ${together}
-          ${nw?`<span class="new-pill">🔔 новое</span>`:''}
-        </div>
-        <div class="card-users">${UIDS.map(k=>userRow(a,k)).join('')}</div>
-        ${ui.quick&&ui.quick.id===a.id&&me?quickPanel(a):''}
-        ${ui.dubOpen===a.id?dubPanel(a):''}
-        ${seasonsBlock(a)}
-        ${genres}${noteLine}${comments}
-      </div>
-      <div class="card-actions">
-        <button class="btn btn-sm btn-ghost" onclick="openEdit('${a.id}')" title="Изменить всё: жанры, ссылку, заметку, данные за друга">✎</button>
-        <button class="btn btn-sm btn-ghost btn-danger" onclick="delAnime('${a.id}')" title="В корзину">✕</button>
-      </div>
-    </div>
-    <div id="picker-${a.id}" class="poster-picker" style="display:none"></div>
+      <span class="poster-badges"><span>${a.priority?'<span class="joint-badge">Вместе</span>':''}${nw?'<span class="new-pill">Новое</span>':''}</span>${a.malScore?`<span class="poster-mal">★ ${a.malScore}</span>`:''}</span>
+      <span class="hover-info"><span class="hover-title">${esc(a.title)}</span><span class="hover-meta">${esc(meta)} · ${esc(a.genres.slice(0,2).join(' · '))}</span><span class="hover-desc">${esc(desc||'Описание пока не добавлено. Открой страницу, чтобы посмотреть статусы и комментарии.')}</span><span class="hover-users">${UIDS.map(k=>`<span class="upill ${USERS[k].cls}">${USERS[k].name} · ${a.u[k].rating!=null?fmtR(a.u[k].rating):ST[a.u[k].status].l}</span>`).join('')}</span><span class="hover-open">Открыть страницу →</span></span>
+    </button>
+    <button class="anime-title" onclick="openAnime('${a.id}')">${esc(a.title)}</button>
+    <div class="poster-caption"><span>${esc(meta)}${a.genres.length?` · ${esc(a.genres[0])}`:''}</span></div>
+    ${showUsers?`<div class="poster-users">${brief}</div>`:''}${extra}
+  </article>`;
+}
+function openAnime(id){
+  if(!store.anime[id]||store.anime[id].deleted){toast('Тайтл не найден');return}
+  ui.tab='list';ui.detailId=id;ui.showForm=false;ui.quick=null;ui.dubOpen=null;ui.mobileMore=false;render();window.scrollTo({top:0,behavior:'smooth'});
+  if(frKey(store.anime[id])&&!ui.seasonsOpen.has(id))toggleSeasons(id);
+}
+function closeAnime(){ui.detailId=null;ui.showForm=false;ui.quick=null;render();window.scrollTo({top:0})}
+function detailPerson(a,uid){
+  const x=a.u[uid],mine=uid===me,total=a.episodes||0,ep=SEEN.has(x.status)&&total?total:(x.ep||0),pct=total?Math.min(100,ep/total*100):0;
+  const progress=total&&(ep>0||ACTIVE.has(x.status)||SEEN.has(x.status))?`<div class="detail-progress"><div><span>Прогресс</span><b>${ep} из ${total} серий</b></div><span class="ep-track"><span class="ep-fill" style="width:${pct}%"></span></span></div>`:'';
+  return`<article class="detail-person ${USERS[uid].cls}"><div class="detail-person-head">${avatar(uid)}<div><div class="detail-person-name">${USERS[uid].name}${mine?' · ты':''}</div><div class="detail-person-status">${ST[x.status].l}${x.at?` · ${ago(x.at)}`:''}</div></div><div class="detail-rating">${scoreHtml(x)}</div></div><div class="detail-person-control">${mine?statusSelect(a.id,x.status):badge(x.status)}${mine?`<button class="btn btn-sm" onclick="openQuick('${a.id}')">${ico('edit')} Оценка и комментарий</button>`:''}</div>${progress}${mine&&ACTIVE.has(x.status)?`<div class="detail-ep">${epCtl(a,uid)}</div>`:''}</article>`;
+}
+function renderDetail(a){
+  const desc=cleanDescription(a.description),shikiUrl=a.malId?`${SHIKI}/animes/${a.malId}`:`${SHIKI}/animes?search=`+encodeURIComponent(a.title);
+  const sourceUrl=a.sourceUrl&&/^https?:\/\//i.test(a.sourceUrl)?a.sourceUrl:null;
+  const air=a.airStatus==='anons'?'анонс':a.airStatus==='ongoing'?`онгоинг${a.epAired?` · вышло ${a.epAired}`:''}`:null;
+  const meta=[a.year,a.type,a.episodes?`${a.episodes} серий`:null,air].filter(Boolean);
+  const ev=calEvent(a),airLine=ev?`<div class="detail-air ${ev.kind}">${ico('clock')}<span><b>${esc(ev.when)}</b> · ${esc(ev.sub)}</span>${ev.at?`<button class="btn btn-sm btn-ghost" onclick="downloadIcs('${a.id}')" title="Событие с напоминанием для календаря телефона">Напомнить</button>`:''}</div>`:'';
+  const seasons=seasonsBlock(a);
+  const poster=a.poster?`<img class="detail-poster" src="${esc(a.poster)}" alt="Постер: ${esc(a.title)}">`:`<span class="detail-poster-ph">Нет постера</span>`;
+  const commentItems=UIDS.filter(k=>a.u[k].comment);
+  const comments=commentItems.map(k=>{
+    const x=a.u[k],own=k===me;
+    return`<article class="detail-comment ${own?'mine':''}">${avatar(k)}<div class="comment-body"><div class="comment-head"><strong class="comment-author">${USERS[k].name}${own?'<span>Вы</span>':''}</strong><span class="comment-time">${x.at?ago(x.at):'личный комментарий'}</span>${x.rating!=null?`<span class="comment-score">★ ${fmtR(x.rating)}</span>`:''}</div><p>${esc(x.comment)}</p>${own?`<button class="comment-edit" onclick="openQuick('${a.id}')">Изменить комментарий</button>`:''}</div></article>`;
+  }).join('');
+  const heroLinks=`<nav class="detail-links detail-hero-links" aria-label="Ссылки на тайтл">${sourceUrl?`<a class="detail-watch-link" href="${esc(sourceUrl)}" target="_blank" rel="noopener">Смотреть ${ico('external')}</a>`:''}<a href="${shikiUrl}" target="_blank" rel="noopener">Шикимори ${ico('external')}</a>${a.malId?`<a href="https://myanimelist.net/anime/${a.malId}" target="_blank" rel="noopener">MyAnimeList ${ico('external')}</a>`:''}</nav>`;
+  return`<div class="detail-page"><button class="back-button" onclick="closeAnime()">${ico('back')} Назад к каталогу</button><div class="detail-crumb">Каталог / ${esc(a.title)}</div>
+    <section class="detail-hero">${a.poster?`<div class="detail-bg" style="background-image:url('${esc(a.poster)}')"></div>`:''}<div class="detail-shade"></div><div class="detail-hero-inner">
+      <button class="detail-poster-button" onclick="openPosterPicker('${a.id}')" title="Сменить постер" aria-label="Сменить постер: ${esc(a.title)}">${poster}<span class="poster-edit">${ico('refresh')}</span></button>
+      <div class="detail-main"><div class="detail-eyebrow">${a.priority?`В очереди «Вместе» · приоритет ${a.priority}`:'Общий каталог'}</div><h1>${esc(a.title)}</h1><div class="detail-meta">${meta.map(esc).join(' · ')}</div>
+      <div class="detail-genres">${[...a.genres,...a.themes].slice(0,6).map(g=>`<span class="gtag">${esc(g)}</span>`).join('')}</div>
+      <p class="detail-description">${esc(desc||'Описание пока не добавлено. Его можно вписать вручную или подтянуть с Шикимори через редактирование.')}</p>
+      <div class="detail-actions"><button class="btn btn-warm" onclick="toggleTogether('${a.id}')">${a.priority?ico('check'):ico('plus')}${a.priority?'В очереди «Вместе»':'Смотреть вместе'}</button>${me?`<button class="btn" onclick="openQuick('${a.id}')">${ico('edit')} Моя оценка</button>`:''}<button class="btn btn-ghost" onclick="openEdit('${a.id}')" title="Редактировать">${ico('edit')}<span class="action-label">Редактировать</span></button><button class="btn btn-ghost btn-danger" onclick="delAnime('${a.id}')" title="В корзину" aria-label="Убрать в корзину">${ico('trash')}</button></div>${airLine}<div class="detail-dub"><button class="dub-btn ${a.dub?'on':''}" onclick="toggleDub('${a.id}')" aria-expanded="${ui.dubOpen===a.id}" title="В какой озвучке смотрим">${ico('mic')}<span>${a.dub?esc(a.dub):'Озвучка?'}</span></button></div>${heroLinks}</div>
+      ${a.malScore?`<div class="detail-score"><b>${a.malScore}</b><span>рейтинг<br>MyAnimeList</span></div>`:''}
+    </div></section>
+    ${ui.dubOpen===a.id?`<section class="detail-panel detail-dub-panel">${dubPanel(a)}</section>`:''}
+    <section class="detail-people">${UIDS.map(k=>detailPerson(a,k)).join('')}</section>
+    ${seasons?`<section class="detail-panel detail-seasons"><div class="detail-panel-title">Сезоны и фильмы <span>статусы у каждого свои</span></div>${seasons}</section>`:''}
+    <section class="detail-panel detail-note-panel"><div class="detail-panel-title">Общая заметка <span>видите оба</span></div><div class="detail-note-layout"><div class="detail-note">${esc(a.note||'Пока без общей заметки. Её можно добавить через редактирование.')}</div><div class="detail-facts"><span>Добавил<b>${FOUND[a.foundBy]||FOUND['']}</b></span><span>В очереди<b>${a.priority?`приоритет ${a.priority}`:'нет'}</b></span><span>Источник<b>${a.malId?'Shikimori / MAL':'вручную'}</b></span><span>Обновлено<b>${ago(lastTouch(a))}</b></span></div></div></section>
+    <section class="detail-panel detail-comments"><div class="detail-panel-title">Наши комментарии <span>${commentItems.length?`${commentItems.length} · личные впечатления`:'пока пусто'}</span></div>${comments?`<div class="detail-comments-list">${comments}</div>`:`<div class="detail-empty-comments">Здесь появятся ваши впечатления.${me?`<button class="btn" onclick="openQuick('${a.id}')">Добавить мой комментарий</button>`:''}</div>`}${ui.quick&&ui.quick.id===a.id&&me?`<div class="detail-quick">${quickPanel(a)}</div>`:''}</section>
+    ${ui.showForm&&ui.editId&&(ui.editId===a.id||seasonsOf(a).some(x=>x.id===ui.editId))?renderForm():''}<div id="picker-${a.id}" class="poster-picker" style="display:none"></div>
   </div>`;
+}
+function toggleDescription(id,btn){
+  const el=$('desc-'+id);if(!el)return;
+  const expanded=el.classList.toggle('expanded');
+  btn.textContent=expanded?'Свернуть':'Читать полностью';btn.setAttribute('aria-expanded',String(expanded));
+}
+function clearDemo(){
+  if(!confirm('Удалить демонстрационные тайтлы и начать с пустой базы?'))return;
+  store=normStore({});demoMode=false;
+  lsSet(LS.data,{anime:store.anime,profiles:store.profiles,activity:store.activity,meta:store.meta});
+  ui.tab='list';ui.filter='all';ui.search='';ui.page=1;ui.showForm=false;ui.quick=null;render();toast('Демо удалено. Теперь можно добавить свою базу.');
 }
 function setMyStatus(id,s){
   const a=store.anime[id];if(!a||!me)return;
@@ -1234,13 +921,14 @@ function bumpEp(id,d){
   let ep=Math.max(0,(a.u[me].ep||0)+d);
   if(a.episodes&&ep>a.episodes)ep=a.episodes;
   commit({[`anime/${id}/u/${me}/ep`]:ep,[`anime/${id}/u/${me}/at`]:Date.now()});
-  if(a.episodes&&ep===a.episodes&&d>0)toast('Похоже, досмотрено 🎉 Не забудь сменить статус');
+  if(a.episodes&&ep===a.episodes&&d>0)toast('Похоже, досмотрено. Не забудь сменить статус');
 }
 // ─── Быстрая правка своей оценки и комментария прямо в карточке ───
 function openQuick(id){
   if(!me){renderOnboarding();return}
   const a=store.anime[id];if(!a)return;
-  ui.quick={id,rating:a.u[me].rating,comment:a.u[me].comment||''};ui.dubOpen=null;ui.showForm=false;render();
+  const cur=ui.detailId&&store.anime[ui.detailId],inSeasons=cur&&seasonsOf(cur).some(x=>x.id===id);
+  ui.tab='list';if(!inSeasons)ui.detailId=id;ui.quick={id,rating:a.u[me].rating,comment:a.u[me].comment||''};ui.dubOpen=null;ui.showForm=false;render();
   requestAnimationFrame(()=>{const el=$('qe-'+id);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})});
 }
 function quickPanel(a){
@@ -1317,11 +1005,11 @@ function applyView(){
   const z=curZoom(),t=localStorage.getItem('ab6_theme')==='light'?'light':'dark';
   document.documentElement.style.zoom=z>1?z:'';
   document.documentElement.dataset.theme=t;
-  const zp=$('zoom-pill');if(zp){zp.textContent=z>1?`Aa ${Math.round(z*100)}%`:'Aa';zp.classList.toggle('icon',z===1)}
-  const tp=$('theme-pill');if(tp){tp.textContent=t==='light'?'🌙':'☀️';tp.title=t==='light'?'Включить тёмную тему':'Включить светлую тему'}
+  const zp=$('zoom-pill');if(zp){zp.textContent=z>1?`Aa ${Math.round(z*100)}%`:'Aa';zp.classList.toggle('icon',z===1);zp.setAttribute('aria-label',`Размер текста: ${Math.round(z*100)}%. Изменить`)}
+  const tp=$('theme-pill');if(tp){tp.innerHTML=`${ico(t==='light'?'moon':'sun')}<span>${t==='light'?'Тёмная':'Светлая'}</span>`;tp.title=t==='light'?'Включить тёмную тему':'Включить светлую тему';tp.setAttribute('aria-label',tp.title)}
 }
 function cycleZoom(){const z=curZoom(),n=ZOOMS[(ZOOMS.indexOf(z)+1)%ZOOMS.length];localStorage.setItem('ab6_zoom',n);applyView();toast(n>1?`Текст крупнее: ${Math.round(n*100)}%`:'Обычный размер текста')}
-function toggleTheme(){localStorage.setItem('ab6_theme',localStorage.getItem('ab6_theme')==='light'?'dark':'light');applyView()}
+function toggleTheme(){const next=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('ab6_theme',next);applyView()}
 // ─── Сезоны: тайтлы одной франшизы Шикимори (поле shikiFr; «-» — проверено, франшизы нет) ───
 const frKey=a=>a.shikiFr&&a.shikiFr!=='-'?a.shikiFr:null;
 const seasonOrder=(x,y)=>(x.year||9999)-(y.year||9999)||(x.type==='TV'?0:1)-(y.type==='TV'?0:1)||(x.addedAt||0)-(y.addedAt||0);
@@ -1377,7 +1065,7 @@ function seasonsBlock(a){
   if(!k&&(a.shikiFr==='-'||!a.malId))return'';
   const open=ui.seasonsOpen.has(a.id),fr=k?frCache[k]:null,list=Array.isArray(fr)?fr:null;
   const label=list?`в базе ${members.length} из ${list.length}`:members.length>1?`в базе ${members.length}`:'';
-  const btn=`<button class="tg-btn sz-toggle ${open?'on':''}" onclick="toggleSeasons('${a.id}')">📺 Сезоны${label?' · '+label:''} ${open?'▴':'▾'}</button>`;
+  const btn=`<button class="tg-btn sz-toggle ${open?'on':''}" onclick="toggleSeasons('${a.id}')">${ico('layers')}<span>Сезоны${label?' · '+label:''}</span> ${open?'▴':'▾'}</button>`;
   if(!open)return`<div class="seasons">${btn}</div>`;
   let body;
   if(!k)body=a.shikiFr==='-'?'<div class="sz-note">На Шикимори у этого тайтла нет других сезонов.</div>':'<div class="sz-note">Узнаю франшизу на Шикимори…</div>';
@@ -1462,25 +1150,26 @@ function calEvent(a){
   if(full){const n=dayDiff(full);return{kind:'premiere',at:full,sort:+full,when:inDays(n),sub:`премьера · ${WD[full.getDay()]}, ${full.getDate()} ${MONTHS[full.getMonth()]} ${full.getFullYear()}`}}
   if(a.airY&&a.airM)return{kind:'premiere',at:null,sort:+new Date(a.airY,a.airM-1,28),when:`${MONTHS_N[a.airM-1]} ${a.airY}`,sub:'премьера, точной даты пока нет'};
   if(a.airY)return{kind:'premiere',at:null,sort:+new Date(a.airY,11,31),when:`${a.airY} год`,sub:'премьера, точной даты пока нет'};
-  return{kind:'premiere',at:null,sort:9e15,when:'дата неизвестна',sub:a.malId?'ждём новостей':'нет ID Шикимори — нажми «Найти данные» в «Синхре»'};
+  return{kind:'premiere',at:null,sort:9e15,when:'дата неизвестна',sub:a.malId?'ждём новостей':'нет ID Шикимори — нажми «Найти данные» в разделе «Синхронизация»'};
 }
 function renderCalendar(){
   const el=$('cal');if(!el)return;
   autoRefreshAiring();
+  if(ui.detailId||!['list','together','mine'].includes(ui.tab)){el.innerHTML='';return}
   const items=live().map(a=>({a,e:calEvent(a)})).filter(x=>x.e).sort((x,y)=>x.e.sort-y.e.sort).slice(0,20);
   if(!items.length){el.innerHTML='';return}
   el.innerHTML=`<div class="cal">
-    <div class="cal-head"><span class="cal-title">⏰ Ждём</span><button class="btn btn-sm btn-ghost" onclick="showFilter('awaiting')">все ожидаемые →</button></div>
+    <div class="cal-head"><span class="cal-title">${ico('clock')} Ждём</span><button class="btn btn-sm btn-ghost" onclick="showFilter('awaiting')">Все ожидаемые</button></div>
     <div class="cal-strip">${items.map(({a,e})=>{
       const who=UIDS.filter(k=>a.u[k].status==='awaiting'||(e.kind==='ep'&&ACTIVE.has(a.u[k].status)));
       const acts=e.kind==='out'&&me&&a.u[me].status==='awaiting'
-        ?`<div class="cal-acts"><button class="btn btn-sm btn-primary" onclick="setMyStatus('${a.id}','watching')">▶ Смотрю</button><button class="btn btn-sm" onclick="setMyStatus('${a.id}','planned')">В планы</button></div>`
-        :e.at?`<div class="cal-acts"><button class="btn btn-sm" onclick="downloadIcs('${a.id}')" title="Событие с напоминанием для календаря телефона">⏰ Напомнить</button></div>`:'';
+        ?`<div class="cal-acts"><button class="btn btn-sm btn-warm" onclick="setMyStatus('${a.id}','watching')">Смотрю</button><button class="btn btn-sm" onclick="setMyStatus('${a.id}','planned')">В планы</button></div>`
+        :e.at?`<div class="cal-acts"><button class="btn btn-sm" onclick="downloadIcs('${a.id}')" title="Событие с напоминанием для календаря телефона">Напомнить</button></div>`:'';
       return`<div class="cal-item ${e.kind}">
         ${a.poster?`<img class="cal-poster" src="${esc(a.poster)}" loading="lazy" alt="">`:'<div class="cal-poster"></div>'}
         <div class="cal-info">
           <div class="cal-when">${e.kind==='ep'?'▶ ':''}${esc(e.when)}</div>
-          <div class="cal-name" onclick="openInList('${a.id}')" title="${esc(a.title)}">${esc(a.title)}</div>
+          <button type="button" class="cal-name" onclick="openInList('${a.id}')" title="${esc(a.title)}">${esc(a.title)}</button>
           <div class="cal-sub">${esc(e.sub)}</div>
           <div class="cal-who">${who.map(k=>avatar(k)).join('')}</div>
           ${acts}
@@ -1528,7 +1217,7 @@ function purgeAnime(id){
 // ─── Форма ───────────────────────────────────────────────────
 function emptyAnime(){return normAnime({u:{}},null)}
 function fset(path,val){const ks=path.split('.');let o=ui.form;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val}
-function openAdd(){ui.editId=null;ui.form=emptyAnime();ui.showForm=true;ui.tab='list';render();setTimeout(()=>{const el=document.querySelector('[data-title-input]');if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'})}},50)}
+function openAdd(){ui.editId=null;ui.detailId=null;ui.form=emptyAnime();ui.showForm=true;ui.tab='list';render();setTimeout(()=>{const el=document.querySelector('[data-title-input]');if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'})}},50)}
 function openEdit(id){const a=store.anime[id];if(!a)return;ui.quick=null;ui.editId=id;ui.form=clone(a);ui.formBase=clone(a);ui.showForm=true;render();requestAnimationFrame(()=>{const el=document.querySelector('.form-panel');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})})}
 function setFormRating(uid,v){
   const n=$('rn-'+uid),g=$('rr-'+uid);
@@ -1566,15 +1255,18 @@ function renderForm(){
         <div class="ac-dropdown" id="ac-dropdown"></div>
         ${fetchedMeta}
       </div>
-      <div class="form-full"><label class="f-label">🍿 Общая очередь «Вместе»: <span class="rv" id="rpv">${prioLabel(f.priority)}</span></label><input type="range" min="0" max="5" step="1" value="${f.priority||0}" oninput="fset('priority',+this.value);$('rpv').textContent=prioLabel(+this.value)" aria-label="Очередь вместе"></div>
+      <div class="form-full"><label class="f-label" for="anime-description">Описание <span style="color:var(--td);font-weight:400">(подтягивается с метаданными, можно изменить)</span></label>
+        <textarea class="f-input" id="anime-description" rows="4" placeholder="Коротко о сюжете без спойлеров" oninput="fset('description',this.value)">${esc(f.description||'')}</textarea>
+      </div>
+      <div class="form-full"><label class="f-label">Общая очередь «Вместе»: <span class="rv" id="rpv">${prioLabel(f.priority)}</span></label><input type="range" min="0" max="5" step="1" value="${f.priority||0}" oninput="fset('priority',+this.value);$('rpv').textContent=prioLabel(+this.value)" aria-label="Очередь вместе"></div>
       ${order.map(userBlock).join('')}
       <div class="form-full">
         <label class="f-label">Жанры</label>
-        <div>${GENRES_S.map((g,i)=>`<span class="gtag clickable ${f.genres.includes(g)?'sel-on':''}" onclick="toggleFormTag('genres',${i},this)">${g}</span>`).join('')}</div>
+        <div>${GENRES_S.map((g,i)=>`<button type="button" class="gtag clickable ${f.genres.includes(g)?'sel-on':''}" onclick="toggleFormTag('genres',${i},this)" aria-pressed="${f.genres.includes(g)}">${g}</button>`).join('')}</div>
       </div>
       <div class="form-full">
         <label class="f-label">Темы</label>
-        <div>${THEMES_S.map((t,i)=>`<span class="gtag clickable ${f.themes.includes(t)?'th-on':''}" onclick="toggleFormTag('themes',${i},this)">${t}</span>`).join('')}</div>
+        <div>${THEMES_S.map((t,i)=>`<button type="button" class="gtag clickable ${f.themes.includes(t)?'th-on':''}" onclick="toggleFormTag('themes',${i},this)" aria-pressed="${f.themes.includes(t)}">${t}</button>`).join('')}</div>
       </div>
       <div class="form-full"><label class="f-label">Франшиза <span style="color:var(--td);font-size:12px">(для группировки сезонов; пусто — по названию)</span></label>
         <input class="f-input" list="franchise-list" value="${esc(f.franchise||'')}" placeholder="Авто" oninput="fset('franchise',this.value.trim()||null)">
@@ -1590,12 +1282,13 @@ function renderForm(){
     <div class="form-actions"><button class="btn" onclick="closeForm()">Отмена</button><button class="btn btn-primary" onclick="saveForm()">Сохранить</button></div>
   </div>`;
 }
-function prioLabel(p){return p>0?`да${p>1?' · 🔥'+p:''}`:'нет'}
+function prioLabel(p){return p>0?`да${p>1?' · приоритет '+p:''}`:'нет'}
 function toggleFormTag(field,i,el){
   const v=(field==='genres'?GENRES_S:THEMES_S)[i];
   const list=ui.form[field];
   ui.form[field]=list.includes(v)?list.filter(x=>x!==v):[...list,v];
   el.classList.toggle(field==='genres'?'sel-on':'th-on',ui.form[field].includes(v));
+  el.setAttribute('aria-pressed',String(ui.form[field].includes(v)));
 }
 function describeUser(o,n,uid){
   const parts=[];
@@ -1643,7 +1336,7 @@ const SHIKI='https://shikimori.io';
 const TAGN=s=>String(s||'').toLowerCase().replace(/[ёэ]/g,'е').trim();
 const TAG_MAP=(()=>{const m={};[...GENRES_S,...THEMES_S].forEach(t=>m[TAGN(t)]=t);return m})();
 const SHIKI_KIND={tv:'TV',movie:'Movie',ova:'OVA',ona:'ONA',special:'Special',tv_special:'TV Special',music:'Music',pv:'PV',cm:'CM'};
-const GQL_FIELDS='id russian name kind status score episodes episodesAired nextEpisodeAt franchise airedOn { year month day date } poster { mainUrl previewUrl } genres { russian kind }';
+const GQL_FIELDS='id russian name kind status score episodes episodesAired nextEpisodeAt franchise airedOn { year month day date } poster { mainUrl previewUrl } genres { russian kind } description';
 let shikiLast=0;
 async function shikiGql(args){
   const wait=Math.max(0,700-(Date.now()-shikiLast));
@@ -1662,7 +1355,7 @@ function mapShiki(a){
   return{malId:+a.id,title:a.russian||a.name,titleEn:a.name,year:a.airedOn?.year||null,type:SHIKI_KIND[a.kind]||a.kind||null,
     episodes:a.episodes||a.episodesAired||null,malScore:a.score||null,poster:a.poster?.previewUrl||null,posterLarge:a.poster?.mainUrl||null,
     genres:g.filter(x=>x.kind==='genre').map(tag).filter(Boolean),themes:g.filter(x=>x.kind!=='genre').map(tag).filter(Boolean),
-    shikiFr:a.franchise||'-',date:a.airedOn?.date||null,status:a.status||null,
+    description:cleanDescription(a.description),shikiFr:a.franchise||'-',date:a.airedOn?.date||null,status:a.status||null,
     air:{airStatus:a.status||null,airY:a.airedOn?.year||null,airM:a.airedOn?.month||null,airD:a.airedOn?.day||null,nextEpAt:a.nextEpisodeAt||null,epAired:a.episodesAired??null}};
 }
 const metaCache={};
@@ -1721,7 +1414,7 @@ function mapJikan(a){
     year:a.year||(a.aired?.from?new Date(a.aired.from).getFullYear():null),type:a.type,episodes:a.episodes,malScore:a.score,
     poster:a.images?.webp?.small_image_url||a.images?.jpg?.small_image_url,posterLarge:a.images?.webp?.image_url||a.images?.jpg?.image_url,
     genres:(a.genres||[]).map(g=>JIKAN_GENRE_MAP[g.name]).filter(Boolean),
-    themes:[...(a.themes||[]),...(a.demographics||[])].map(t=>JIKAN_GENRE_MAP[t.name]).filter(Boolean)};
+    themes:[...(a.themes||[]),...(a.demographics||[])].map(t=>JIKAN_GENRE_MAP[t.name]).filter(Boolean),description:cleanDescription(a.synopsis)};
 }
 async function jikanSearch(query){
   if(jikanCache[query])return jikanCache[query];
@@ -1748,17 +1441,17 @@ function renderAutocomplete(results){
   const wrap=$('ac-dropdown');if(!wrap)return;
   if(!results.length){wrap.innerHTML='<div class="ac-loading">Ничего не нашлось</div>';return}
   window.__acResults=results;
-  wrap.innerHTML=results.map((r,i)=>`<div class="ac-item" onclick="pickSuggestion(${i})">
-    ${r.poster?`<img class="ac-poster" src="${esc(r.poster)}" loading="lazy">`:'<div class="ac-poster"></div>'}
-    <div class="ac-info"><div class="ac-title">${esc(r.title)}</div>
-    <div class="ac-meta">${r.year?`<span>${r.year}</span>`:''}${r.type?`<span>${esc(r.type)}</span>`:''}${r.episodes?`<span>${r.episodes} эп.</span>`:''}${r.malScore?`<span class="ac-score">★ ${r.malScore}</span>`:''}</div></div>
-  </div>`).join('');
+  wrap.innerHTML=results.map((r,i)=>`<button type="button" class="ac-item" onclick="pickSuggestion(${i})">
+    ${r.poster?`<img class="ac-poster" src="${esc(r.poster)}" loading="lazy" alt="">`:'<div class="ac-poster"></div>'}
+    <span class="ac-info"><span class="ac-title">${esc(r.title)}</span>
+    <span class="ac-meta">${r.year?`<span>${r.year}</span>`:''}${r.type?`<span>${esc(r.type)}</span>`:''}${r.episodes?`<span>${r.episodes} эп.</span>`:''}${r.malScore?`<span class="ac-score">★ ${r.malScore}</span>`:''}</span></span>
+  </button>`).join('');
 }
 function hideAutocomplete(){const w=$('ac-dropdown');if(w)w.innerHTML=''}
 function pickSuggestion(i){
   const r=window.__acResults?.[i];if(!r)return;
   const f=ui.form;
-  Object.assign(f,{title:r.title,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,malId:r.malId,poster:r.posterLarge||r.poster,shikiFr:r.shikiFr||null,...(r.air||{})});
+  Object.assign(f,{title:r.title,year:r.year,type:r.type,episodes:r.episodes,malScore:r.malScore,malId:r.malId,poster:r.posterLarge||r.poster,description:r.description||f.description,shikiFr:r.shikiFr||null,...(r.air||{})});
   f.genres=[...new Set([...f.genres,...r.genres])];
   f.themes=[...new Set([...f.themes,...r.themes])];
   hideAutocomplete();render();toast('Данные подтянуты ✓');
@@ -1770,7 +1463,7 @@ function metaUpdates(a,r,force){
   const p=`anime/${a.id}/`,up={};
   up[p+'malId']=r.malId;
   const poster=r.posterLarge||r.poster;if(poster)up[p+'poster']=poster;
-  ['year','type','episodes','malScore'].forEach(k=>{const v=force?(r[k]??a[k]):(a[k]??r[k]);if(v!=null&&v!==a[k])up[p+k]=v});
+  ['year','type','episodes','malScore','description'].forEach(k=>{const v=force?(r[k]??a[k]):(a[k]??r[k]);if(v!=null&&v!==a[k])up[p+k]=v});
   if(!a.genres.length&&r.genres.length)up[p+'genres']=r.genres;
   if(!a.themes.length&&r.themes.length)up[p+'themes']=r.themes;
   if(r.shikiFr&&a.shikiFr!==r.shikiFr)up[p+'shikiFr']=r.shikiFr;
@@ -1793,11 +1486,11 @@ async function openPosterPicker(id){
   window.__pickerResults={...(window.__pickerResults||{}),[id]:results};
   picker.innerHTML=`<div style="padding:8px 10px;background:var(--s2);font-size:14px;color:var(--tm)">Выбери правильный тайтл для: <strong style="color:var(--tx)">${esc(a.title)}</strong></div>
     <div style="display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:var(--s2)">
-      ${results.slice(0,7).map((r,i)=>`<div style="flex-shrink:0;width:90px;cursor:pointer;text-align:center" onclick="applyPosterChoice('${id}',${i})">
-        ${r.poster?`<img src="${esc(r.poster)}" style="width:90px;height:130px;object-fit:cover;border-radius:4px;border:2px solid ${r.malId===a.malId?'var(--gr)':'transparent'}">`:'<div style="width:90px;height:130px;background:var(--s3);border-radius:4px"></div>'}
-        <div style="font-size:13px;color:var(--tx);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(r.title)}">${esc(r.title)}</div>
-        <div style="font-size:12px;color:var(--tm)">${[r.year,r.type,r.malScore?'★'+r.malScore:''].filter(Boolean).join(' · ')}</div>
-      </div>`).join('')}
+      ${results.slice(0,7).map((r,i)=>`<button type="button" class="poster-option ${r.malId===a.malId?'selected':''}" onclick="applyPosterChoice('${id}',${i})" aria-label="Выбрать постер: ${esc(r.title)}">
+        ${r.poster?`<img src="${esc(r.poster)}" alt="">`:'<span class="poster-option-ph"></span>'}
+        <span class="poster-option-title" title="${esc(r.title)}">${esc(r.title)}</span>
+        <span class="poster-option-meta">${[r.year,r.type,r.malScore?'★'+r.malScore:''].filter(Boolean).join(' · ')}</span>
+      </button>`).join('')}
     </div>
     <div style="padding:6px 10px;background:var(--s2);border-top:1px solid var(--b1);display:flex;gap:6px;justify-content:flex-end">
       ${a.poster?`<button class="btn btn-sm btn-danger" onclick="clearPoster('${id}')">Убрать постер</button>`:''}
@@ -1811,7 +1504,7 @@ function applyPosterChoice(id,i){
 function clearPoster(id){commit({[`anime/${id}/poster`]:null,[`anime/${id}/malId`]:null});toast('Постер убран')}
 let bulkCancelled=false,lastBulkReport='';
 async function bulkFetchMeta(){
-  const items=live().filter(a=>!a.poster||!a.malId);
+  const items=live().filter(a=>!a.poster||!a.malId||!a.description);
   if(!items.length){toast('Всё уже подтянуто');return}
   busy=true;bulkCancelled=false;
   const wrap=$('bulk-progress-wrap'),bar=$('bulk-bar'),status=$('bulk-status'),count=$('bulk-count'),current=$('bulk-current'),btn=$('bulk-btn'),report=$('bulk-report');
@@ -1859,14 +1552,14 @@ function renderGrouped(sorted){
     const name=items[0].franchise||items[0].title.split(':')[0].split('—')[0].trim();
     const ps=items.map(pairScore).filter(x=>x>=0);
     out+=`<div class="fr-group">
-      <div class="fr-head" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'':'none'">
-        <span class="fr-name">⛓ ${esc(name)}</span>
+      <button type="button" class="fr-head" aria-expanded="true" onclick="const body=this.nextElementSibling;body.style.display=body.style.display==='none'?'':'none';this.setAttribute('aria-expanded',String(body.style.display!=='none'))">
+        <span class="fr-name">${esc(name)}</span>
         <span class="fr-meta">${items.length} сезона/частей${ps.length?` · средняя пары ${(ps.reduce((s,x)=>s+x,0)/ps.length).toFixed(1)}`:''}</span>
-      </div>
-      <div class="fr-body">${cards}</div>
+      </button>
+      <div class="fr-body anime-grid">${cards}</div>
     </div>`;
   }
-  return out+`<div style="text-align:center;font-size:14px;color:var(--tm);padding:14px 0 4px">${sorted.length} тайтлов · ${groups.size} групп</div>`;
+  return `<div class="anime-grid">${out}</div>`+`<div style="text-align:center;font-size:14px;color:var(--tm);padding:14px 0 4px">${sorted.length} тайтлов · ${groups.size} групп</div>`;
 }
 
 // ─── Что смотреть ────────────────────────────────────────────
@@ -1906,92 +1599,140 @@ function watchTogether(id){
   const a=store.anime[id];if(!a)return;
   const up={},now=Date.now();
   UIDS.forEach(k=>{const s=a.u[k].status;const n=SEEN.has(s)?'rewatching':'watching';if(!ACTIVE.has(s)){up[`anime/${id}/u/${k}/status`]=n;up[`anime/${id}/u/${k}/at`]=now;if(a.u[k].ep==null||SEEN.has(s))up[`anime/${id}/u/${k}/ep`]=0}});
-  commit(up,{kind:'together',anime:id,title:a.title,text:'начали смотреть вместе ▶'});
-  toast('Смотрите вместе ▶');
+  commit(up,{kind:'together',anime:id,title:a.title,text:'начали смотреть вместе'});
+  toast('Смотрите вместе');
 }
 function setPriority(id,val){const a=store.anime[id];if(!a)return;commit({[`anime/${id}/priority`]:Math.max(0,Math.min(5,val))})}
 function openInList(id){
-  const a=store.anime[id];if(!a){toast('Тайтла уже нет');return}
-  ui.quick=null;ui.tab='list';ui.search=a.title;ui.filter='all';ui.group=false;render();window.scrollTo({top:0,behavior:'smooth'});
+  openAnime(id);
 }
-function miniRow(a,extra=''){
-  return`<div class="w-row">${wPoster(a)}<div class="w-info">
-    <div class="w-name"><span class="feed-title" onclick="openInList('${a.id}')" title="Открыть карточку">${esc(a.title)}</span>${a.year?` <span class="anime-year">${a.year}</span>`:''}${a.malScore?` <span class="mal-score">★ ${a.malScore}</span>`:''}</div>
-    ${a.dub?`<div class="w-dub">🎙 ${esc(a.dub)}</div>`:''}
-    <div class="w-users">${UIDS.map(k=>`<div class="w-user">${avatar(k)}${k===me?statusSelect(a.id,a.u[k].status):badge(a.u[k].status)}${a.u[k].rating!=null?scoreHtml(a.u[k]):''}${epCtl(a,k)}</div>`).join('')}</div>
-    ${extra}
-  </div></div>`;
+function librarySection(title,sub,cards,empty,controls=''){
+  return`<section class="library-section"><header class="library-section-head"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div>${cards.length?`<span>${cards.length}</span>`:''}</header>${controls}${cards.length?`<div class="anime-grid library-grid">${cards.join('')}</div>`:`<div class="library-empty">${empty}</div>`}</section>`;
 }
-function wSection(title,sub,items,empty){
-  return`<div class="w-card"><div class="sec-head"><div class="w-title">${title}</div>${items.length?`<span class="cnt">${items.length}</span>`:''}</div>${sub?`<div class="w-sub">${sub}</div>`:''}${items.length?items.join(''):`<div style="color:var(--tm)">${empty}</div>`}</div>`;
+function libraryEditor(a,actions='',note=''){
+  const o=me?other(me):'ilya',partner=a.u[o],x=me?a.u[me]:null,total=a.episodes||0,ep=x?Math.min(total||Infinity,x.ep||0):0;
+  return`<div class="library-editor">
+    <div class="library-partner">${avatar(o)}<span class="partner-status">${ST[partner.status].l}</span>${partner.ep!=null&&total?`<span class="partner-progress">${partner.ep} / ${total} серий</span>`:''}<b class="partner-rating" aria-label="Оценка ${USERS[o].name}">${partner.rating!=null?fmtR(partner.rating):'—'}</b></div>
+    ${me?`<div class="library-own-status">${statusSelect(a.id,x.status)}</div>
+    <div class="library-tracking">
+      <label class="inline-rating"><span>Моя оценка</span><span class="rating-input-wrap"><input type="text" inputmode="decimal" autocomplete="off" value="${x.rating==null?'':fmtR(x.rating)}" placeholder="—" aria-label="Моя оценка: ${esc(a.title)}" onchange="setInlineRating('${a.id}',this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"><i>/10</i></span></label>
+      <div class="inline-ep"><span>Серия</span><div><button type="button" ${ep<=0?'disabled':''} aria-label="Предыдущая серия: ${esc(a.title)}" onclick="bumpInlineEp('${a.id}',-1)">−</button><output aria-live="polite">${ep} / ${total||'—'}</output><button type="button" ${total&&ep>=total?'disabled':''} aria-label="Следующая серия: ${esc(a.title)}" onclick="bumpInlineEp('${a.id}',1)">+</button></div></div>
+    </div>`:''}
+    ${a.dub?`<div class="library-dub">${ico('mic')}<span>${esc(a.dub)}</span></div>`:''}
+    ${note?`<div class="library-note">${note}</div>`:''}${actions?`<div class="library-actions">${actions}</div>`:''}
+  </div>`;
+}
+function libraryCard(a,key,actions='',note=''){
+  return renderCard(a,libraryEditor(a,actions,note),key,false);
+}
+function setInlineRating(id,value){
+  const a=store.anime[id];if(!a||!me)return;
+  const old=a.u[me],raw=String(value).trim(),rating=raw?roundR(raw.replace(',','.')):null;
+  if(raw&&rating==null){toast('Оценка — число от 1 до 10');render();return}
+  if(rating===old.rating){render();return}
+  const p=`anime/${id}/u/${me}/`,up={[p+'rating']:rating,[p+'at']:Date.now()};
+  commit(up,{kind:'edit',anime:id,title:a.title,text:describeUser(old,{...old,rating},me)});toast('Оценка сохранена');
+}
+function bumpInlineEp(id,d){
+  const a=store.anime[id];if(!a||!me)return;
+  const old=a.u[me],total=a.episodes||0;let ep=Math.max(0,(old.ep||0)+d);if(total)ep=Math.min(total,ep);
+  let status=old.status;
+  if(ep>0&&(!total||ep<total)&&!SEEN.has(status))status='watching';
+  if(total&&ep<total&&SEEN.has(status))status='watching';
+  if(total&&ep===total&&d>0)status='completed';
+  const p=`anime/${id}/u/${me}/`,up={[p+'ep']:ep,[p+'at']:Date.now()};if(status!==old.status)up[p+'status']=status;
+  commit(up,{kind:'progress',anime:id,title:a.title,text:`серия ${ep}${total?' / '+total:''}`});
+  if(total&&ep===total&&d>0)toast('Серия отмечена. Тайтл досмотрен');
 }
 function togetherQueue(){
   return live().filter(a=>a.priority>0&&!UIDS.every(k=>SEEN.has(a.u[k].status))&&!UIDS.every(k=>ACTIVE.has(a.u[k].status)))
     .map(a=>({a,...matchScore(a)})).sort((x,y)=>(y.a.priority-x.a.priority)||(y.score-x.score));
 }
+let togetherSearchTimer=null;
+function updateTogetherSearch(value){
+  clearTimeout(togetherSearchTimer);
+  togetherSearchTimer=setTimeout(()=>{ui.togetherSearch=value;scheduleRender()},120);
+}
+function togetherEntries(now,queue){
+  const entries=[
+    ...now.map((a,index)=>({a,isNow:true,score:matchScore(a).score,index})),
+    ...queue.map(({a,score},index)=>({a,isNow:false,score,index:index+now.length}))
+  ];
+  const query=ui.togetherSearch.trim().toLowerCase(),own=me||'kirill',partner=other(own);
+  const visible=entries.filter(({a})=>{
+    if(!query)return true;
+    const hay=[a.title,a.franchise,a.description,a.note,...a.genres,...a.themes].filter(Boolean).join(' ').toLowerCase();
+    return hay.includes(query);
+  });
+  const rating=(a,uid)=>a.u[uid].rating==null?-1:a.u[uid].rating;
+  const tie=(x,y)=>(y.a.priority||0)-(x.a.priority||0)||y.score-x.score||x.a.title.localeCompare(y.a.title,'ru');
+  visible.sort((x,y)=>{
+    switch(ui.togetherSort){
+      case'pair':return y.score-x.score||tie(x,y);
+      case'mine':return rating(y.a,own)-rating(x.a,own)||tie(x,y);
+      case'partner':return rating(y.a,partner)-rating(x.a,partner)||tie(x,y);
+      case'mal':return(y.a.malScore||0)-(x.a.malScore||0)||tie(x,y);
+      case'title':return x.a.title.localeCompare(y.a.title,'ru');
+      default:return Number(y.isNow)-Number(x.isNow)||x.index-y.index;
+    }
+  });
+  return visible;
+}
 function renderTogether(){
-  const L=live();
-  const now=L.filter(a=>UIDS.every(k=>ACTIVE.has(a.u[k].status)));
-  const q=togetherQueue();
-  const ideas=jointCandidates().filter(c=>!(c.a.priority>0)).slice(0,8);
-  const qActs=a=>`<div class="w-acts"><button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">▶ Начали смотреть</button><button class="btn btn-sm" onclick="bumpPrio('${a.id}',1)" title="Выше в очереди">🔥 Выше</button>${a.priority>1?`<button class="btn btn-sm" onclick="bumpPrio('${a.id}',-1)" title="Ниже в очереди">Ниже</button>`:''}<button class="btn btn-sm btn-danger" onclick="toggleTogether('${a.id}')">Убрать</button></div>`;
-  return`<div class="watch-grid">
-    ${now.length?wSection('▶ Смотрим вместе сейчас','Счётчик серий — у каждого свой.',now.map(a=>miniRow(a)),''):''}
-    ${wSection('🍿 Очередь на двоих','Сюда добавляет любой из вас кнопкой «＋ Вместе» на карточке. Сверху — то, что хочется сильнее (🔥).',q.map(({a})=>miniRow(a,`${a.priority>1?`<div class="w-quote">🔥 ${a.priority}</div>`:''}${qActs(a)}`)),'Очередь пустая. Жми «＋ Вместе» на карточке или бери из подсказок ниже.')}
-    <div class="w-card">
-      <div class="w-title">🎲 Рулетка вечера</div>
-      <div class="w-sub">${q.length>=2?'Крутит очередь «Вместе», шансы выше у тех, что с 🔥.':'Крутит всё, что никто не бросил и хотя бы один не видел.'}</div>
-      <div class="roulette-box"><button class="btn btn-primary" onclick="spinRoulette()" id="spin-btn">Крутить 🎲</button><div class="roulette-display" id="roulette-display"></div><div id="roulette-result"></div></div>
-    </div>
-    ${wSection('💡 Можно взять в очередь','Хотя бы один из вас не видел, никто не бросил. Учитываются профили, оценки и «хочу» обоих.',ideas.map(({a,why})=>miniRow(a,`${whyTags(why)}<div class="w-acts"><button class="btn btn-sm btn-primary" onclick="toggleTogether('${a.id}')">＋ В очередь</button><button class="btn btn-sm" onclick="watchTogether('${a.id}')">▶ Начали смотреть</button></div>`)),'Подсказок нет — добавляйте новые тайтлы.')}
+  const L=live(),now=L.filter(a=>UIDS.every(k=>ACTIVE.has(a.u[k].status))).sort((a,b)=>(b.priority||0)-(a.priority||0)),q=togetherQueue();
+  const ideas=jointCandidates().filter(c=>!(c.a.priority>0)).slice(0,8),own=me||'kirill',partner=other(own);
+  const sorts=[['priority','Общий приоритет'],['pair','Рекомендации для обоих'],['mine','Моя оценка'],['partner',`Оценка: ${USERS[partner].name}`],['mal','Рейтинг MAL'],['title','По названию']];
+  const entry=(a,isNow=false)=>{
+    const actions=`${isNow?'':`<button class="action-link warm" onclick="watchTogether('${a.id}')">Начали смотреть</button>`}<button class="action-link" onclick="bumpPrio('${a.id}',1)">↑ Выше</button>${a.priority>1?`<button class="action-link" onclick="bumpPrio('${a.id}',-1)">↓ Ниже</button>`:''}<button class="action-link danger" onclick="toggleTogether('${a.id}')">Убрать</button>`;
+    return libraryCard(a,isNow?'together-now':'together-queue',actions,`${isNow?'Смотрим сейчас · ':''}Приоритет ${a.priority}`);
+  };
+  const total=now.length+q.length,visible=togetherEntries(now,q),items=visible.map(({a,isNow})=>entry(a,isNow));
+  const controls=`<div class="filter-bar together-controls" role="search" aria-label="Поиск и сортировка общей очереди"><div class="search-wrap">${ico('search')}<input type="search" id="together-search" class="search-input" aria-label="Поиск по общей очереди" placeholder="Название, жанр или описание" value="${esc(ui.togetherSearch)}" oninput="updateTogetherSearch(this.value)"></div><select class="sel" id="together-sort" aria-label="Сортировка общей очереди" onchange="ui.togetherSort=this.value;render()">${sorts.map(([k,l])=>`<option value="${k}" ${ui.togetherSort===k?'selected':''}>${l}</option>`).join('')}</select></div>`;
+  const sub=ui.togetherSort==='priority'?'Сначала текущий просмотр, дальше — по приоритету. Ищите по названию, жанрам и описанию.':`Показано ${visible.length} из ${total}. Порядок: ${sorts.find(([k])=>k===ui.togetherSort)?.[1].toLowerCase()}.`;
+  const empty=ui.togetherSearch?`По запросу «${esc(ui.togetherSearch)}» в очереди ничего не найдено.<div class="mini-actions"><button class="btn btn-sm" onclick="ui.togetherSearch='';render()">Сбросить поиск</button></div>`:'Очередь пустая. Добавь тайтл через кнопку «Смотреть вместе» в каталоге.';
+  return`<div class="library-page"><div class="page-head"><div><div class="page-kicker">Совместные планы</div><h1 class="page-title">Смотрим вместе</h1><div class="page-subtitle">Одна общая очередь: текущий просмотр и то, что хотите включить следующим. Оценки и серии меняются прямо под постерами.</div></div></div>
+    <section class="roulette-strip" aria-labelledby="roulette-title"><div class="roulette-intro"><h2 id="roulette-title">Не знаете, что включить?</h2><p>${q.length>=2?'Подберём один тайтл из всей очереди с учётом приоритета — поиск её не ограничивает.':'Подберём тайтл, который никто не бросил и хотя бы один ещё не видел.'}</p></div><button class="btn btn-warm roulette-spin" onclick="spinRoulette()" id="spin-btn">Подобрать тайтл</button><div class="roulette-display" id="roulette-display" aria-live="polite"></div><div id="roulette-result" class="roulette-result-wrap" aria-live="polite"></div></section>
+    ${librarySection('Наша очередь',sub,items,empty,controls)}
+    ${ideas.length?librarySection('Можно добавить','Подходят вашим профилям и ещё не находятся в общей очереди.',ideas.map(({a,why})=>libraryCard(a,'together-idea',`<button class="action-link warm" onclick="toggleTogether('${a.id}')">+ В очередь</button><button class="action-link" onclick="watchTogether('${a.id}')">Начали смотреть</button>`,whyTags(why))),''):''}
   </div>`;
 }
+function setMineFilter(f){ui.mineFilter=f;render()}
 function renderMine(){
-  if(!me)return`<div class="empty">Сначала выбери, кто ты — кнопка «кто ты?» вверху</div>`;
+  if(!me)return`<div class="empty">Сначала выбери, кто ты — кнопка профиля вверху.</div>`;
   const L=live(),o=other(me),fn=o==='ilya'?'Илья':'Кирилл',x=a=>a.u[me];
-  const waiting=L.filter(isWaiting).sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
-  const active=L.filter(a=>ACTIVE.has(x(a).status));
-  const tips=L.filter(a=>rated(a,o)&&a.u[o].rating>=8&&x(a).status==='none').sort((a,b)=>b.u[o].rating-a.u[o].rating);
-  const quick=a=>`<div class="w-acts"><button class="btn btn-sm" onclick="setMyStatus('${a.id}','planned')">В планы</button><button class="btn btn-sm" onclick="setMyStatus('${a.id}','try_ep1')">Глянуть 1 серию</button><button class="btn btn-sm" onclick="setMyStatus('${a.id}','skip')">Не интересно</button></div>`;
-  const groups=[['awaiting','⏰ Жду выхода','Ещё не вышло — даты в календаре наверху.'],['try_ep1','🎬 Глянуть 1 серию','Посмотреть первую серию и решить.'],['planned','📋 В планах',''],['rewatch_planned','🔁 Хочу пересмотреть',''],['on_hold','⏸ Отложено','']];
-  return`<div class="watch-grid">
-    ${waiting.length?wSection(`❓ Ждут твоего статуса`,`${fn} добавил — отметь, что думаешь.`,waiting.map(a=>miniRow(a,quick(a))),''):''}
-    ${wSection('▶ Смотрю сейчас','',active.map(a=>miniRow(a)),'Сейчас ничего не смотришь.')}
-    ${groups.map(([s,t,sub])=>{const items=L.filter(a=>x(a).status===s);return items.length?wSection(t,sub,items.map(a=>miniRow(a)),''):''}).join('')}
-    ${wSection(`💡 ${fn} советует`,`${fn} поставил 8+, а ты ещё не смотрел.`,tips.map(a=>miniRow(a,`${a.u[o].comment?`<div class="w-quote">«${esc(a.u[o].comment)}»</div>`:''}${quick(a)}`)),'Пока нечего — всё, что ему зашло, ты уже отметил.')}
+  const isTip=a=>rated(a,o)&&a.u[o].rating>=8&&x(a).status==='none';
+  const filters=[['all','Все',L.length],['active','Смотрю',L.filter(a=>ACTIVE.has(x(a).status)).length],['planned','Планы',L.filter(a=>['planned','try_ep1','rewatch_planned'].includes(x(a).status)).length],['awaiting','Жду выхода',L.filter(a=>x(a).status==='awaiting').length],['waiting','Ждут статуса',L.filter(isWaiting).length],['seen','Просмотрено',L.filter(a=>SEEN.has(x(a).status)).length],['tips',`${fn} советует`,L.filter(isTip).length]];
+  const rank=a=>isWaiting(a)?0:ACTIVE.has(x(a).status)?1:['planned','try_ep1','rewatch_planned'].includes(x(a).status)?2:x(a).status==='awaiting'?3:isTip(a)?4:5;
+  const sorted=L.slice().sort((a,b)=>rank(a)-rank(b)||pairScore(b)-pairScore(a)||a.title.localeCompare(b.title,'ru'));
+  const match=a=>ui.mineFilter==='active'?ACTIVE.has(x(a).status):ui.mineFilter==='planned'?['planned','try_ep1','rewatch_planned'].includes(x(a).status):ui.mineFilter==='waiting'?isWaiting(a):ui.mineFilter==='awaiting'?x(a).status==='awaiting':ui.mineFilter==='seen'?SEEN.has(x(a).status):ui.mineFilter==='tips'?isTip(a):true;
+  const items=sorted.filter(match);
+  const quick=a=>x(a).status==='none'?`<button class="action-link warm" onclick="setMyStatus('${a.id}','planned')">В планы</button><button class="action-link" onclick="setMyStatus('${a.id}','try_ep1')">Глянуть 1 серию</button><button class="action-link danger" onclick="setMyStatus('${a.id}','skip')">Не интересно</button>`:'';
+  const cards=items.map(a=>libraryCard(a,'mine',quick(a),isTip(a)&&a.u[o].comment?`${fn} советует: «${esc(a.u[o].comment)}»`:''));
+  return`<div class="library-page"><div class="page-head"><div><div class="page-kicker">Личная коллекция · ${USERS[me].name}</div><h1 class="page-title">Мой список</h1><div class="page-subtitle">Вся коллекция с твоими статусами. Выбери нужный фильтр — оценка и серия редактируются прямо на карточке.</div></div><span class="result-count">${items.length} в списке</span></div>
+    <div class="catalog-chips library-filters" role="group" aria-label="Фильтр моего списка">${filters.map(([k,l,n])=>`<button class="chip ${ui.mineFilter===k?'active':''}" onclick="setMineFilter('${k}')" aria-pressed="${ui.mineFilter===k}">${l} · ${n}</button>`).join('')}</div>
+    ${cards.length?`<div class="anime-grid library-grid mine-grid">${cards.join('')}</div>`:`<div class="library-empty">В этом фильтре пока ничего нет. Выбери «Все», чтобы вернуться ко всей коллекции.</div>`}
   </div>`;
 }
 let spinTimer=null;
 function spinRoulette(){
   const tq=togetherQueue();
   const cands=tq.length>=2?tq.map(c=>({...c,score:c.score+c.a.priority*3})):jointCandidates().filter(c=>c.score>-3);
-  if(!cands.length){toast('Некого крутить — добавь тайтлов');return}
+  if(!cands.length){toast('Некого выбирать — добавь тайтлов');return}
   const disp=$('roulette-display'),res=$('roulette-result'),btn=$('spin-btn');
-  clearTimeout(spinTimer);res.innerHTML='';btn.disabled=true;busy=true;
+  clearTimeout(spinTimer);res.innerHTML='';btn.disabled=true;busy=true;disp.textContent='Выбираем…';
   const minS=Math.min(...cands.map(c=>c.score));
   const weights=cands.map(c=>c.score-minS+2),total=weights.reduce((s,w)=>s+w,0);
   let r=Math.random()*total,winner=cands[0];
   for(let i=0;i<cands.length;i++){r-=weights[i];if(r<=0){winner=cands[i];break}}
-  let tick=0;
-  const spin=()=>{
-    tick++;
-    disp.textContent=(tick<16?cands[Math.floor(Math.random()*cands.length)]:winner).a.title;
-    if(tick<16){spinTimer=setTimeout(spin,40+tick*18);return}
+  spinTimer=setTimeout(()=>{
     const a=winner.a;disp.textContent='';
     res.innerHTML=`<div class="roulette-result">
-      <div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap">
-        ${a.poster?`<img src="${esc(a.poster)}" style="width:60px;height:86px;border-radius:6px;object-fit:cover">`:''}
-        <div style="text-align:left"><div style="font-family:var(--head);font-size:16px;font-weight:700">${esc(a.title)}</div>
-        <div style="font-size:14px;color:var(--tm)">${[a.year,a.type,a.episodes?a.episodes+' эп.':null,a.malScore?'MAL ★ '+a.malScore:null].filter(Boolean).join(' · ')}</div>${whyTags(winner.why)}</div>
-      </div>
-      <div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
-        <button class="btn btn-sm btn-primary" onclick="watchTogether('${a.id}')">Смотрим вместе ▶</button>
-        <button class="btn btn-sm" onclick="spinRoulette()">Ещё раз 🎲</button>
-        <button class="btn btn-sm" onclick="openInList('${a.id}')">Открыть в списке</button>
-      </div></div>`;
+      ${a.poster?`<img class="roulette-poster" src="${esc(a.poster)}" alt="Постер: ${esc(a.title)}">`:''}
+      <div class="roulette-result-main"><span class="roulette-result-label">Сегодня смотрим</span><button type="button" class="roulette-title" onclick="openInList('${a.id}')">${esc(a.title)}</button><div class="roulette-meta">${[a.year,a.type,a.episodes?a.episodes+' серий':null,a.malScore?'MAL ★ '+a.malScore:null].filter(Boolean).join(' · ')}</div></div>
+      <div class="roulette-actions"><button class="btn btn-warm" onclick="watchTogether('${a.id}')">Начали смотреть</button><button class="btn" onclick="spinRoulette()">Ещё раз</button><button class="btn btn-ghost" onclick="openInList('${a.id}')">Описание</button></div>
+    </div>`;
     btn.disabled=false;busy=false;
-  };
-  spin();
+  },450);
 }
 
 // ─── Подбор с Шикимори ───────────────────────────────────────
@@ -2139,9 +1880,9 @@ function recRow(r){
   const meta=[r.year,r.type,r.episodes?r.episodes+' эп.':null].filter(Boolean).join(' · ');
   const tags=[...r.genres,...r.themes];
   const acts=inBase
-    ?`<div class="rec-acts"><span class="ok-box" style="margin:0;padding:6px 12px">✓ В базе: ${esc(ST[inBase.u[me]?.status||'none'].l)}</span><button class="btn btn-sm" onclick="openInList('${inBase.id}')">Открыть карточку</button></div>`
+    ?`<div class="rec-acts"><span class="ok-box" style="margin:0;padding:6px 12px">✓ В базе: ${esc(ST[inBase.u[me]?.status||'none'].l)}</span><button class="btn btn-sm" onclick="openInList('${inBase.id}')">Открыть страницу</button></div>`
     :`<div class="rec-acts">
-      <button class="btn btn-sm btn-primary" onclick="addRec(${r.malId},'planned',true)">🍿 Вместе</button>
+      <button class="btn btn-sm btn-warm" onclick="addRec(${r.malId},'planned',true)">${ico('plus')} Вместе</button>
       <button class="btn btn-sm" onclick="addRec(${r.malId},'planned')">В планы</button>
       <button class="btn btn-sm" onclick="addRec(${r.malId},'try_ep1')">Глянуть 1 серию</button>
       <button class="btn btn-sm" onclick="addRec(${r.malId},'completed')">Уже смотрел</button>
@@ -2166,15 +1907,14 @@ function renderRecs(){
   const fresh=(REC.items||[]).filter(r=>!Object.values(store.anime).some(a=>+a.malId===r.malId));
   const added=(REC.items||[]).filter(r=>Object.values(store.anime).some(a=>+a.malId===r.malId));
   const list=[...added.filter(r=>Date.now()-(Object.values(store.anime).find(a=>+a.malId===r.malId)?.addedAt||0)<6*3600e3),...fresh];
-  return`<div class="watch-grid">
+  return`<div class="library-page recs-page"><div class="page-head"><div><div class="page-kicker">Шикимори · оценка от 7</div><h1 class="page-title">Подбор</h1><div class="page-subtitle">Тайтлы по вашим любимым жанрам и темам — из «Профилей» и из того, что вы уже оценили. Всё, что есть в базе, пропускаем. Отметь статус — тайтл попадёт в базу, и друг увидит его в «Ждут тебя».</div></div></div>
+  <div class="watch-grid">
     <div class="w-card">
-      <div class="w-title">✨ Подбор с Шикимори</div>
-      <div class="w-sub">Ищу тайтлы с оценкой от 7 по вашим любимым жанрам и темам — из «Профилей» и из того, что вы уже оценили. Всё, что есть в базе, пропускаю. Отмечай статус — тайтл попадёт в базу, и друг увидит его в «Ждут тебя».</div>
       <div class="rec-modes">${modes.map(([k,l])=>`<button class="chip ${REC.mode===k?'active':''}" onclick="setRecMode('${k}')">${l}</button>`).join('')}</div>
       <div class="f-label">Ищу по вкусу:</div>
-      <div class="taste">${taste.top.slice(0,8).map(([t])=>`<span class="gtag hit" style="background:var(--pu2);color:var(--put);border-color:var(--pu)">${esc(t)}</span>`).join('')||'<span style="color:var(--tm)">пока нечего — отметьте любимые жанры в «Профилях»</span>'}</div>
+      <div class="taste">${taste.top.slice(0,8).map(([t])=>`<span class="gtag hit">${esc(t)}</span>`).join('')||'<span style="color:var(--tm)">пока нечего — отметьте любимые жанры в «Профилях»</span>'}</div>
       ${taste.dis.length?`<div class="f-label" style="margin-top:8px">Не показываю:</div><div class="taste">${taste.dis.map(t=>`<span class="gtag neg-on">${esc(t)}</span>`).join('')}</div>`:''}
-      <button class="btn btn-primary rec-go" onclick="fetchRecs()" ${REC.loading?'disabled':''}>${REC.loading?'Ищу…':REC.items?'🔄 Подобрать заново':'✨ Получить рекомендации'}</button>
+      <button class="btn btn-warm rec-go" onclick="fetchRecs()" ${REC.loading?'disabled':''}>${REC.loading?'Ищу…':REC.items?`${ico('refresh')} Подобрать заново`:`${ico('sparkles')} Получить рекомендации`}</button>
       ${REC.loading?`<div class="rec-progress" id="rec-progress">${esc(REC.progress)}</div>`:''}
       ${REC.err?`<div class="warn" style="margin-top:10px">Не получилось: ${esc(REC.err)}. Попробуй ещё раз через минуту.</div>`:''}
       ${REC.at&&!REC.loading?`<div style="color:var(--td);font-size:14px;margin-top:8px">Подборка от ${new Date(REC.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</div>`:''}
@@ -2186,26 +1926,26 @@ function renderRecs(){
       ${list.length>REC.shown?`<button class="btn" style="width:100%" onclick="REC.shown+=20;render()">Показать ещё (${list.length-REC.shown})</button>`:''}
     </div>`:''}
     ${REC.sequels.length&&!REC.loading?`<div class="w-card">
-      <div class="w-title">🔁 Продолжения того, что у вас есть</div>
+      <div class="w-title">Продолжения того, что у вас есть</div>
       <div class="w-sub">Сезоны и фильмы из франшиз, которые уже лежат в базе.</div>
       ${REC.sequels.map(recRow).join('')}
     </div>`:''}
-  </div>`;
+  </div></div>`;
 }
 
 // ─── Лента ───────────────────────────────────────────────────
 function renderFeed(){
   const ev=Object.entries(store.activity).map(([id,e])=>({id,...e})).filter(e=>e.who&&e.at).sort((a,b)=>b.at-a.at).slice(0,200);
   const r=readAt(),n=unreadEvents().length;
-  if(!ev.length)return`<div class="empty">Тут будет лента: кто что добавил, посмотрел, оценил и прокомментировал.${fb.roomRef?'':'<br>Подключите общую базу во вкладке «Синхра» — и видно станет обоим.'}</div>`;
-  let out=`<div class="filter-bar" style="justify-content:space-between"><span style="font-size:15px;color:var(--tm)">${n?`<b style="color:var(--go)">${n}</b> новых от ${me?(other(me)==='ilya'?'Ильи':'Кирилла'):''}`:'Всё прочитано'}</span>${n?`<button class="btn btn-sm" onclick="markRead()">✓ Прочитано</button>`:''}</div>`;
+  if(!ev.length)return`<div class="empty">Тут будет лента: кто что добавил, посмотрел, оценил и прокомментировал.${fb.roomRef?'':'<br>Подключите общую базу в разделе «Синхронизация» — и видно станет обоим.'}</div>`;
+  let out=`<div class="feed-toolbar"><span class="feed-summary">${n?`<b>${n}</b> новых от ${me?(other(me)==='ilya'?'Ильи':'Кирилла'):''}`:'Всё прочитано'}</span>${n?`<button class="btn btn-sm" onclick="markRead()">✓ Прочитано</button>`:''}</div>`;
   let day='';
   ev.forEach(e=>{
     const d=dayLabel(e.at);
     if(d!==day){day=d;out+=`<div class="feed-day">${d}</div>`}
     const unread=me&&e.who!==me&&e.at>r;
     const a=e.anime&&store.anime[e.anime];
-    const title=e.title?(a&&!a.deleted?`<span class="feed-title" onclick="openInList('${e.anime}')">${esc(a.title)}</span>`:`<span style="color:var(--tx)">${esc(e.title)}</span>`):'';
+    const title=e.title?(a&&!a.deleted?`<button type="button" class="feed-title" onclick="openInList('${e.anime}')">${esc(a.title)}</button>`:`<span style="color:var(--tx)">${esc(e.title)}</span>`):'';
     out+=`<div class="feed-row ${unread?'unread':''}">${avatar(e.who)}<div><b style="font-weight:500">${USERS[e.who]?.name||e.who}</b> ${title?'· '+title:''} <span class="feed-text">— ${esc(e.text)}</span></div><span class="feed-time">${new Date(e.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</span></div>`;
   });
   return out;
@@ -2218,13 +1958,14 @@ function renderProfiles(){
     const L=live();
     const watched=L.filter(a=>WATCHED(a.u[uid].status)).length,planned=L.filter(a=>['planned','try_ep1'].includes(a.u[uid].status)).length;
     const seen=L.filter(a=>SEEN.has(a.u[uid].status)).length;
-    const chips=(list,type,cls,src)=>src.map((g,i)=>`<span class="gtag clickable ${list.includes(g)?cls:''}" ${mine?`onclick="togglePG('${type}',${i})"`:''}>${g}</span>`).join('');
+    const chips=(list,type,cls,src)=>src.map((g,i)=>mine?`<button type="button" class="gtag clickable ${list.includes(g)?cls:''}" onclick="togglePG('${type}',${i})" aria-pressed="${list.includes(g)}">${g}</button>`:`<span class="gtag ${list.includes(g)?cls:''}">${g}</span>`).join('');
+    const group=(label,list,type,cls,src,labelCls='',initiallyOpen=false)=>{const key=`${uid}-${type}`,opened=ui.profileGroups[key]??initiallyOpen;return`<details class="profile-group" ${opened?'open':''} ontoggle="ui.profileGroups['${key}']=this.open"><summary class="sec-label ${labelCls}"><span>${label}</span><span class="profile-group-count">${list.length}</span></summary><div class="profile-tags">${chips(list,type,cls,src)}</div></details>`};
     return`<div class="profile-card ${mine?'':'ro'}">
       <div class="profile-hdr"><div class="avatar ${u.cls}">${u.av}</div><div><div class="profile-name">${u.name}${mine?' <span style="font-size:14px;color:var(--tm)">(ты)</span>':''}</div><div class="profile-meta">смотрел ${watched} · досмотрел ${seen} · в планах ${planned}${mine?'':' · правит только он сам'}</div></div></div>
-      <div class="sec-label">Любимые жанры</div><div>${chips(p.favGenres,'favGenres','sel-on',GENRES_S)}</div>
-      <div class="sec-label neg">Не нравятся жанры</div><div>${chips(p.disGenres,'disGenres','neg-on',GENRES_S)}</div>
-      <div class="sec-label theme">Любимые темы</div><div>${chips(p.favThemes,'favThemes','th-on',THEMES_S)}</div>
-      <div class="sec-label theme-neg">Не нравятся темы</div><div>${chips(p.disThemes,'disThemes','th-neg',THEMES_S)}</div>
+      ${group('Любимые жанры',p.favGenres,'favGenres','sel-on',GENRES_S,'',true)}
+      ${group('Не нравятся жанры',p.disGenres,'disGenres','neg-on',GENRES_S,'neg')}
+      ${group('Любимые темы',p.favThemes,'favThemes','th-on',THEMES_S,'theme')}
+      ${group('Не нравятся темы',p.disThemes,'disThemes','th-neg',THEMES_S,'theme-neg')}
       <div class="sec-label">Что важно — своими словами</div>
       <textarea class="profile-notes" ${mine?'':'readonly'} placeholder="${mine?'Что ищешь в аниме, что бесит...':'Пока пусто'}" onchange="saveProfileNotes(this.value)">${esc(p.notes)}</textarea>
     </div>`;
@@ -2375,7 +2116,7 @@ function renderTools(){
     </div>
     <div class="tool-card">
       <div class="tool-title">🧠 Запрос для ИИ</div>
-      <div class="tool-sub">Скопируй и кинь в чат вместе с JSON (вкладка «Синхра» → «Скачать JSON») — получишь рекомендации вне базы.</div>
+      <div class="tool-sub">Скопируй и кинь в чат вместе с JSON (раздел «Синхронизация» → «Скачать JSON») — получишь рекомендации вне базы.</div>
       <textarea id="ai-prompt" class="ai-box">${esc(aiPrompt())}</textarea>
       <div class="mini-actions"><button class="btn btn-primary btn-sm" onclick="copyText('ai-prompt')">Скопировать</button><button class="btn btn-sm" onclick="exportFile()">Скачать JSON</button></div>
     </div>
@@ -2415,7 +2156,7 @@ function exportFile(){
 }
 function renderSync(){
   const cfg=getCfg(),room=getRoom(),isFile=location.protocol==='file:';
-  const missing=live().filter(a=>!a.poster||!a.malId).length;
+  const missing=live().filter(a=>!a.poster||!a.malId||!a.description).length;
   let main='';
   if(!cfg){
     main=`<div class="sync-card" style="grid-column:1/-1">
@@ -2448,7 +2189,7 @@ function renderSync(){
       <input class="f-input" id="room-code" placeholder="https://...#join=... или код" style="margin-bottom:8px">
       <button class="btn btn-primary" onclick="joinRoom()">Подключиться</button>
     </div>
-    <div class="sync-card" style="grid-column:1/-1;padding:10px 16px"><div class="sync-desc" style="margin:0">Firebase: <b style="color:var(--tx)">${esc(cfg.projectId||cfg.databaseURL)}</b> ${BUILTIN_FB_CONFIG&&!lsGet(LS.cfg)?'(встроенный)':`· <a href="#" style="color:var(--tm)" onclick="forgetCfg();return false">забыть конфиг</a>`}</div></div>`;
+    <div class="sync-card" style="grid-column:1/-1;padding:10px 16px"><div class="sync-desc" style="margin:0">Firebase: <b style="color:var(--tx)">${esc(cfg.projectId||cfg.databaseURL)}</b> ${BUILTIN_FB_CONFIG&&!lsGet(LS.cfg)?'(встроенный)':`· <button class="text-button" onclick="forgetCfg()">забыть конфиг</button>`}</div></div>`;
   }else{
     const link=inviteLink(),f=friendPresence();
     main=`<div class="sync-card" style="grid-column:1/-1">
@@ -2470,8 +2211,8 @@ function renderSync(){
     <div class="sync-card"><div class="sync-icon">⬇</div><div class="sync-title">Скачать JSON</div><div class="sync-desc">Вся база файлом: на всякий случай или чтобы скормить ИИ за рекомендациями.</div><button class="btn btn-primary" style="width:100%" onclick="exportFile()">Скачать аниме-база-v6.json</button></div>
     <div class="sync-card"><div class="sync-icon">⬆</div><div class="sync-title">Загрузить JSON</div><div class="sync-desc">Файл любой версии (v2–v6) заменит базу${room?' — у обоих':''}. Текущая уйдёт в бэкап.</div><button class="btn" style="width:100%" onclick="$('imp').click()">Выбрать файл…</button></div>
     <div class="sync-card" style="grid-column:1/-1;border-color:${missing?'var(--go)':'var(--b1)'}">
-      <div class="sync-icon">🖼️</div><div class="sync-title">Подтянуть постеры и данные</div>
-      <div class="sync-desc">С Шикимори (если он недоступен — с MyAnimeList через Jikan): постер, год, тип, число серий, оценка, жанры и темы (если пустые). Ищет по русскому названию, ~0.7 с на тайтл; у кого уже есть ID — одним запросом. Первый результат может промахнуться — поправишь кликом по постеру. <strong style="color:var(--tx)">Без данных: ${missing} из ${live().length}</strong></div>
+      <div class="sync-icon">🖼️</div><div class="sync-title">Подтянуть описания, постеры и данные</div>
+      <div class="sync-desc">С Шикимори (если он недоступен — с MyAnimeList через Jikan): описание, постер, год, тип, число серий, оценка, жанры и темы (если пустые). Ищет по русскому названию, ~0.7 с на тайтл; у кого уже есть ID — одним запросом. Первый результат может промахнуться — поправишь кликом по постеру. <strong style="color:var(--tx)">Без данных: ${missing} из ${live().length}</strong></div>
       <div id="bulk-progress-wrap" style="display:none;margin-bottom:10px">
         <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:14px"><span id="bulk-status">Подготовка…</span><span id="bulk-count" style="font-family:var(--head);color:var(--put)">0/0</span></div>
         <div class="bar-track" style="height:8px"><div id="bulk-bar" class="bar-fill k" style="width:0%;transition:width .2s"></div></div>
@@ -2490,6 +2231,7 @@ render();
 if(!me)renderOnboarding();
 startSync();
 setInterval(()=>{if(!isEditing()&&(ui.tab==='feed'))scheduleRender();updateSyncPill()},60000);
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
